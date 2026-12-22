@@ -1,25 +1,28 @@
-# CXT2 documentation website
+<h1 align="center">
+  <img src="https://raw.githubusercontent.com/context2/contextgw/main/docs/img/logo-light.svg?v=3#gh-light-mode-only" width="40" height="40" align="absmiddle" alt="">
+  <img src="https://raw.githubusercontent.com/context2/contextgw/main/docs/img/logo-dark.svg?v=3#gh-dark-mode-only" width="40" height="40" align="absmiddle" alt="">
+  Context Gateway documentation
+</h1>
 
-The source of [contextgw.cxt2.xyz](https://contextgw.cxt2.xyz), the documentation site for Context Gateway. It is built with
-Docusaurus 3.
+<p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>, built with Docusaurus.</p>
+
+## Run
+
+```bash
+npm ci
+npm start    # copies the generated pages, then serves with live reload
+```
+
+The site's pages are in this repository. The specification, changelog, plugin descriptions and marketplace catalogue come from
+[context2/contextgw](https://github.com/context2/contextgw): `npm run sync` reads them from GitHub, or from a local checkout when
+`CONTEXTGW_DIR` is set (`CONTEXTGW_DIR=../contextgw npm start`).
 
 ## Requirements
 
 - Node.js 20 or newer
 - npm
 
-## Run locally
-
-```bash
-npm ci
-npm start          # copies the generated pages, then serves with live reload
-```
-
 Search is built from the production output, so test it with `npm run build && npm run serve`.
-
-The site's pages come from this repository. The specification, changelog, plugin descriptions and marketplace catalogue come from
-[context2/contextgw](https://github.com/context2/contextgw): `npm run sync` reads them from GitHub, or from a local checkout when
-`CONTEXTGW_DIR` is set (`CONTEXTGW_DIR=../contextgw npm start`).
 
 ## Commands
 
@@ -63,3 +66,7 @@ A broken link or broken Markdown link fails the build. A broken anchor only warn
 
 Vercel builds this repository with `npm run build` and publishes `build/`. Pushes to `main` deploy to
 [contextgw.cxt2.xyz](https://contextgw.cxt2.xyz).
+
+## License
+
+Proprietary: all rights reserved by CXT2.
