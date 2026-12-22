@@ -1,0 +1,9 @@
+node_modules/
+build/
+.docusaurus/
+# Copied from the repository root by scripts/sync.mjs.
+docs/reference/specification.md
+docs/releases.md
+src/data/plugin-info.json
+src/data/catalog.json
+.env

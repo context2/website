@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/connectors", "destination": "/marketplace" },
+    { "source": "/plugins", "destination": "/marketplace" },
+    { "source": "/plugins/:slug", "destination": "/marketplace/:slug" }
+  ]
+}
