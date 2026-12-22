@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="https://raw.githubusercontent.com/context2/contextgw/main/docs/img/logo-light.svg?v=3#gh-light-mode-only" width="40" height="40" align="absmiddle" alt="">
   <img src="https://raw.githubusercontent.com/context2/contextgw/main/docs/img/logo-dark.svg?v=3#gh-dark-mode-only" width="40" height="40" align="absmiddle" alt="">
-  Context Gateway documentation
+  Context Gateway Documentation
 </h1>
 
 <p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>, built with Docusaurus.</p>
