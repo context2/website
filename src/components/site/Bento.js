@@ -10,7 +10,7 @@ const DOCS = [
 
 function Tile({ area, i, icon: Icon, title, text, to, children }) {
   return (
-    <article className={`${styles.tile} cx-reveal`} style={{ gridArea: area, '--i': i }}>
+    <article className={`${styles.tile} ${styles[`area-${area}`]} cx-reveal`} style={{ '--i': i }}>
       <div className={styles.copy}>
         <h3><Icon size={18} className={styles.icon} /><Link to={to} className={styles.cover}>{title}</Link></h3>
         <p>{text}</p>

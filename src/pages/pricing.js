@@ -41,14 +41,14 @@ const FAQ = [
 export default function Pricing() {
   return (
     <Layout title="Pricing" description="Context Gateway Cloud plans: Basic at $0, Standard at $49 and Ultimate at $399 a month per organization. Compare limits and features." image="img/og/pricing.jpg" jsonLd={softwareLd}>
-      <PageHero center eyebrow="Pricing" title="Simple plans that grow with your agents."
+      <PageHero eyebrow="Pricing" title="Simple plans that grow with your agents."
         lead="Start on Basic at no cost. Move up when you need more spaces, documents and searches. Prices are per organization, per month, in US dollars." />
 
       <Section labelledBy="plans-title">
         <h2 id="plans-title" className="sr-only">Plans</h2>
         <ul className={styles.plans}>
-          {plans.map((p) => (
-            <li key={p.id}>
+          {plans.map((p, i) => (
+            <li key={p.id} className="cx-reveal" style={{ '--i': i }}>
               <Card className={`${styles.plan} ${p.id === 'basic' ? styles.featured : ''}`}>
                 <div className={styles.planHead}>
                   <h3>{p.name}</h3>
