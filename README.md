@@ -4,10 +4,7 @@
   CXT2 Website
 </h1>
 
-<p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>: the CXT2 company site and the Context Gateway documentation, built with Docusaurus.</p>
-
-The company pages (home, products, pricing, security, company, contact, changelog, terms, privacy) have their own header and footer.
-The documentation (`/docs`) and the Marketplace (`/marketplace`) keep the Docusaurus layout, with the same fonts, colours and footer.
+<p align="center">The CXT2 company site and the Context Gateway documentation.</p>
 
 ## Run
 
