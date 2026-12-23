@@ -2,6 +2,7 @@
 const useCases = [
   {
     slug: 'support-agents',
+    tagline: 'Answers scoped to each customer',
     name: 'Support agents',
     icon: 'Support',
     title: 'Support agents that answer from the right customer\'s knowledge',
@@ -35,6 +36,7 @@ const useCases = [
   },
   {
     slug: 'knowledge-assistants',
+    tagline: 'Source permissions, kept',
     name: 'Knowledge assistants',
     icon: 'Users',
     title: 'Company knowledge assistants that respect who may read what',
@@ -69,6 +71,7 @@ const useCases = [
   },
   {
     slug: 'coding-assistants',
+    tagline: 'Private repositories over MCP',
     name: 'Coding assistants',
     icon: 'Code',
     title: 'Coding assistants over private repositories and docs',
@@ -100,6 +103,7 @@ const useCases = [
   },
   {
     slug: 'compliance-and-audit',
+    tagline: 'Prove what an agent read',
     name: 'Compliance and audit',
     icon: 'Audit',
     title: 'Compliance and audit: proving what an agent read, and when',
@@ -131,6 +135,7 @@ cx audit-verify`,
   },
   {
     slug: 'multi-tenant-saas',
+    tagline: 'One organization per customer',
     name: 'Multi-tenant SaaS',
     icon: 'Orgs',
     title: 'Multi-tenant SaaS: isolated context for every customer',
@@ -164,6 +169,7 @@ spaces:
   },
   {
     slug: 'agent-tools',
+    tagline: 'Guarded A2A and MCP access',
     name: 'Agent-to-agent and MCP tools',
     icon: 'Agents',
     title: 'Agent-to-agent and MCP tool access, with guardrails',

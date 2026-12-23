@@ -1,24 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import { useColorMode } from '@docusaurus/theme-common';
 import * as Nav from '@radix-ui/react-navigation-menu';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Icons from './icons';
-import { ChevronDown, Cloud, Marketplace, Menu, Moon, Server, Sun, X } from './icons';
+import { ArrowRight, ChevronDown, Cloud, Marketplace, Menu, Moon, Plans, Server, Sun, X } from './icons';
+import { connectorCount } from './Marquee';
 import { useCases } from '@site/src/data/useCases';
 import Logo from './Logo';
 import { CONSOLE } from './links';
 import styles from './Header.module.css';
 
 const PRODUCTS = [
-  [Cloud, 'Context Gateway Cloud', 'Managed for you. Sign up and connect an agent.', '/products#cloud'],
-  [Server, 'Context Gateway self-hosted', 'Run it on your own infrastructure.', '/products#self-hosted'],
-  [Marketplace, 'Marketplace', 'Connectors, parsers and guardrails.', '/marketplace'],
+  [Cloud, 'Context Gateway Cloud', 'Managed by us. Sign up and connect.', '/products#cloud'],
+  [Server, 'Context Gateway self-hosted', 'Your servers, your PostgreSQL.', '/products#self-hosted'],
+  [Marketplace, 'Marketplace', `${connectorCount} connectors, parsers, guardrails.`, '/marketplace'],
+  [Plans, 'Pricing', 'From $0 a month per organization.', '/pricing'],
 ];
-const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.short, `/use-cases/${u.slug}`]);
-const MENUS = [['Products', '/products', PRODUCTS], ['Use cases', '/use-cases', CASES]];
-const LINKS = [['Pricing', '/pricing'], ['Security', '/security'], ['Docs', '/docs/'], ['Company', '/company']];
+const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.tagline, `/use-cases/${u.slug}`]);
+const DRAWER = [['Products', PRODUCTS], ['Use cases', CASES]];
+const LINKS = [['Security', '/security'], ['Docs', '/docs/'], ['Company', '/company']];
+
+// One menu row: the console's icon tile, a title and one short line
+function Option({ icon: Icon, title, text, to, active }) {
+  return (
+    <li>
+      <Nav.Link asChild active={active}>
+        <Link to={to} className={styles.option}>
+          <span className={styles.optionIcon}><Icon size={18} /></span>
+          <span className={styles.optionText}><b>{title}</b><small>{text}</small></span>
+        </Link>
+      </Nav.Link>
+    </li>
+  );
+}
 
 function ThemeToggle() {
   const { colorMode, setColorMode } = useColorMode();
@@ -31,8 +47,32 @@ function ThemeToggle() {
   );
 }
 
+// Up and down arrows move between the links of an open menu, Home and End jump to the first and last
+function moveFocus(e) {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step && e.key !== 'Home' && e.key !== 'End') return;
+  const links = [...e.currentTarget.querySelectorAll('a')];
+  const at = links.indexOf(document.activeElement);
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? links.length - 1 : (at + step + links.length) % links.length;
+  e.preventDefault();
+  links[next]?.focus();
+}
+
+// Left and right arrows move between the top-level items
+function moveAcross(e) {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const items = [...e.currentTarget.querySelectorAll(':scope > li > button, :scope > li > a')];
+  const at = items.indexOf(e.target);
+  if (at < 0) return;
+  e.preventDefault();
+  items[(at + step + items.length) % items.length].focus();
+}
+
 export default function Header() {
   const { pathname } = useLocation();
+  const triggers = { products: useRef(null), 'use-cases': useRef(null) };
+  const back = (name) => () => { triggers[name].current?.focus(); setTimeout(() => triggers[name].current?.focus(), 200); };
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
   const current = (to) => (pathname === to.replace(/\/$/, '') || pathname.startsWith(to.replace(/\/$/, '') + '/') ? 'page' : undefined);
@@ -41,30 +81,51 @@ export default function Header() {
       <div className={styles.inner}>
         <Link to="/" className={styles.brand} aria-label="CXT2 home"><Logo /></Link>
 
-        <Nav.Root className={styles.nav} aria-label="Main">
-          <Nav.List className={styles.list}>
-            {MENUS.map(([label, base, items]) => (
-              <Nav.Item key={label} className={styles.item}>
-                <Nav.Trigger className={styles.link} aria-current={current(base)}>
-                  {label} <ChevronDown size={12} className={styles.caret} />
-                </Nav.Trigger>
-                <Nav.Content className={`${styles.dropdown} ${items.length > 3 ? styles.wide : ''}`}>
-                  <ul>
-                    {items.map(([Icon, title, text, to]) => (
-                      <li key={to}>
-                        <Nav.Link asChild>
-                          <Link to={to} className={styles.option}>
-                            <span className={styles.optionIcon}><Icon size={18} /></span>
-                            <span><b>{title}</b><small>{text}</small></span>
-                          </Link>
-                        </Nav.Link>
-                      </li>
-                    ))}
+        <Nav.Root className={styles.nav} aria-label="Main" delayDuration={80} skipDelayDuration={400}>
+          <Nav.List className={styles.list} onKeyDown={moveAcross}>
+            <Nav.Item value="products" className={styles.item}>
+              <Nav.Trigger ref={triggers.products} className={styles.link} aria-current={current('/products')}>
+                Products <ChevronDown size={12} className={styles.caret} />
+              </Nav.Trigger>
+              <Nav.Content className={`${styles.content} ${styles.products}`} onKeyDown={moveFocus} onEscapeKeyDown={back('products')}>
+                <ul className={styles.options}>
+                  {PRODUCTS.map(([Icon, title, text, to]) => (
+                    <Option key={to} icon={Icon} title={title} text={text} to={to} active={pathname === to.split('#')[0]} />
+                  ))}
+                </ul>
+                <div className={styles.feature}>
+                  <p className={styles.featureLabel}>Get started</p>
+                  <p className={styles.featureTitle}>Basic is $0 a month.</p>
+                  <p className={styles.featureText}>Upload files, issue a token and connect an agent over MCP.</p>
+                  <Nav.Link asChild><a href={CONSOLE} className={styles.featureCta}>Start free <ArrowRight size={14} /></a></Nav.Link>
+                  <ul className={styles.quick}>
+                    <li><Nav.Link asChild><Link to="/docs/get-started/quickstart">Quickstart</Link></Nav.Link></li>
+                    <li><Nav.Link asChild><Link to="/docs/reference/rest-api">API reference</Link></Nav.Link></li>
                   </ul>
-                  {items.length > 3 && <Link to={base} className={styles.all}>All use cases</Link>}
-                </Nav.Content>
-              </Nav.Item>
-            ))}
+                </div>
+              </Nav.Content>
+            </Nav.Item>
+            <Nav.Item value="use-cases" className={styles.item}>
+              <Nav.Trigger ref={triggers['use-cases']} className={styles.link} aria-current={current('/use-cases')}>
+                Use cases <ChevronDown size={12} className={styles.caret} />
+              </Nav.Trigger>
+              <Nav.Content className={`${styles.content} ${styles.cases}`} onKeyDown={moveFocus} onEscapeKeyDown={back('use-cases')}>
+                <ul className={`${styles.options} ${styles.two}`}>
+                  {CASES.map(([Icon, title, text, to]) => (
+                    <Option key={to} icon={Icon} title={title} text={text} to={to} active={pathname === to} />
+                  ))}
+                </ul>
+                <div className={styles.foot}>
+                  <span>Each with the configuration it needs, from the docs.</span>
+                  <Nav.Link asChild><Link to="/use-cases" className={styles.footLink}>All use cases <ArrowRight size={14} /></Link></Nav.Link>
+                </div>
+              </Nav.Content>
+            </Nav.Item>
+            <Nav.Item className={styles.item}>
+              <Nav.Link asChild active={Boolean(current('/pricing'))}>
+                <Link to="/pricing" className={styles.link} aria-current={current('/pricing')}>Pricing</Link>
+              </Nav.Link>
+            </Nav.Item>
             {LINKS.map(([label, to]) => (
               <Nav.Item key={to} className={styles.item}>
                 <Nav.Link asChild active={Boolean(current(to))}>
@@ -72,7 +133,11 @@ export default function Header() {
                 </Nav.Link>
               </Nav.Item>
             ))}
+            <Nav.Indicator className={styles.indicator}><span /></Nav.Indicator>
           </Nav.List>
+          <div className={styles.viewportPos}>
+            <Nav.Viewport className={styles.viewport} />
+          </div>
         </Nav.Root>
 
         <div className={styles.end}>
@@ -91,7 +156,7 @@ export default function Header() {
                   <Dialog.Close className={styles.icon} aria-label="Close menu"><X size={20} /></Dialog.Close>
                 </div>
                 <nav aria-label="Mobile">
-                  {MENUS.map(([label, , items]) => (
+                  {DRAWER.map(([label, items]) => (
                     <div key={label}>
                       <p className={styles.group}>{label}</p>
                       <ul className={styles.drawerList}>
