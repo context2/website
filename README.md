@@ -1,10 +1,13 @@
 <h1 align="center">
   <img src="static/img/logo-light.svg?v=3#gh-light-mode-only" width="40" height="40" align="absmiddle" alt="">
   <img src="static/img/logo-dark.svg?v=3#gh-dark-mode-only" width="40" height="40" align="absmiddle" alt="">
-  Context Gateway Documentation
+  CXT2 website
 </h1>
 
-<p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>, built with Docusaurus.</p>
+<p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>: the CXT2 company site and the Context Gateway documentation, built with Docusaurus.</p>
+
+The company pages (home, products, pricing, security, company, contact, changelog, terms, privacy) have their own header and footer.
+The documentation (`/docs`) and the Marketplace (`/marketplace`) keep the Docusaurus layout, with the same fonts, colours and footer.
 
 ## Run
 
@@ -43,11 +46,15 @@ A broken link or broken Markdown link fails the build. A broken anchor only warn
 | `docs/` | Documentation pages |
 | `sidebars.js` | The sidebar; add every new page here |
 | `docusaurus.config.js` | Site settings, navbar and footer |
-| `src/pages/` | The landing page and the Marketplace |
+| `src/pages/` | The company pages and the Marketplace |
+| `src/components/site/` | The company pages' layout, header, footer and shared pieces |
+| `src/data/plans.js` | The Cloud plans; keep it in step with `src/cp/catalog.py` in contextgw-cp |
+| `src/css/tokens.css` | Design tokens (colour, type, space, radius), shared with the documentation |
 | `src/components/`, `src/plugins/` | Page components, and the plugins that build the Marketplace pages and the home page's topic list |
 | `src/data/` | The Marketplace catalog; `catalog.json` is written by `scripts/catalog.py`, `plugin-info.json` by sync |
-| `src/css/custom.css` | Theme colours and global styles |
-| `static/` | Files copied as they are, such as the logo |
+| `src/css/custom.css` | The documentation's styles |
+| `static/` | Files copied as they are: logos, icons, Open Graph images, `robots.txt` |
+| `scripts/brand-assets.mjs` | Regenerates the icons and Open Graph images (PNG and JPEG need macOS `sips`) |
 | `scripts/sync.mjs` | Generates the specification and releases pages |
 
 ## Generated pages
