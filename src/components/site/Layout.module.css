@@ -1,0 +1,2 @@
+.site { --ifm-paragraph-margin-bottom: 0; --ifm-heading-margin-bottom: 0; --ifm-h3-font-size: var(--t-md); --ifm-heading-line-height: var(--lh-snug); display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--c-bg); color: var(--c-text); font-size: var(--t-base); line-height: var(--lh-body); }
+.main { flex: 1; outline: none; }

@@ -1,0 +1,2 @@
+.body { padding: var(--s-6) 0 var(--section); }
+.notice { max-width: 720px; margin: 0 0 var(--s-4) !important; padding: 12px 16px; border: 1px solid var(--c-border); border-left: 3px solid var(--c-warn); border-radius: var(--r-control); background: var(--c-subtle); font-size: 14px; color: var(--c-muted); }

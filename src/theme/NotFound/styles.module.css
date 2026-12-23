@@ -1,0 +1,4 @@
+.page { padding: var(--section) var(--gutter); text-align: center; }
+.code { font-family: var(--font-mono); font-size: 14px; color: var(--c-faint); }
+.page h1 { margin: var(--s-2) 0 0; font-size: var(--t-2xl); font-weight: 500; letter-spacing: var(--track-tight); }
+.lead { margin-top: var(--s-2) !important; color: var(--c-muted); }

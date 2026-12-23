@@ -1,14 +1,23 @@
 const { themes } = require('prism-react-renderer');
 
 const repo = 'https://github.com/context2/contextgw';
+const url = 'https://contextgw.cxt2.xyz';
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'CXT2',
+  url,
+  logo: `${url}/img/icon-512.png`,
+  sameAs: ['https://github.com/context2'],
+};
 
 /** @type {import('@docusaurus/types').Config} */
 module.exports = {
-  title: 'Context Gateway',
-  titleDelimiter: '/',
+  title: 'CXT2',
+  titleDelimiter: '·',
   tagline: 'Permission-aware context for AI agents',
-  favicon: 'img/logo.svg',
-  url: 'https://contextgw.cxt2.xyz',
+  favicon: 'img/favicon.ico',
+  url,
   baseUrl: '/',
   organizationName: 'context2',
   projectName: 'contextgw',
@@ -16,7 +25,15 @@ module.exports = {
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
   markdown: { format: 'detect', mermaid: true, hooks: { onBrokenMarkdownLinks: 'throw' } },
-  plugins: [require.resolve('./src/plugins/plugin-pages.js'), require.resolve('./src/plugins/docs-index.js')],
+  headTags: [
+    { tagName: 'link', attributes: { rel: 'icon', type: 'image/svg+xml', href: '/img/favicon.svg' } },
+    { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png' } },
+    { tagName: 'link', attributes: { rel: 'manifest', href: '/site.webmanifest' } },
+    { tagName: 'meta', attributes: { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' } },
+    { tagName: 'meta', attributes: { name: 'theme-color', content: '#000000', media: '(prefers-color-scheme: dark)' } },
+    { tagName: 'script', attributes: { type: 'application/ld+json' }, innerHTML: JSON.stringify(organization) },
+  ],
+  plugins: [require.resolve('./src/plugins/plugin-pages.js'), require.resolve('./src/plugins/docs-index.js'), require.resolve('./src/plugins/changelog.js')],
   themes: [
     '@docusaurus/theme-mermaid',
     ['@easyops-cn/docusaurus-search-local', { hashed: true, indexBlog: false, docsRouteBasePath: '/docs', searchBarPosition: 'left' }],
@@ -25,40 +42,26 @@ module.exports = {
     docs: { sidebarPath: require.resolve('./sidebars.js'), editUrl: 'https://github.com/context2/website/edit/main/' },
     blog: false,
     theme: { customCss: require.resolve('./src/css/custom.css') },
+    sitemap: { lastmod: 'date', changefreq: null, priority: null, ignorePatterns: ['/search', '/404'] },
   }]],
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
     docs: { sidebar: { autoCollapseCategories: true, hideable: true } },
+    image: 'img/og/default.jpg',
+    metadata: [{ name: 'twitter:card', content: 'summary_large_image' }],
     navbar: {
-      title: 'Context Gateway',
-      logo: { alt: 'Context Gateway', src: 'img/logo-light.svg', srcDark: 'img/logo-dark.svg' },
+      title: 'CXT2',
+      logo: { alt: 'CXT2', src: 'img/logo-light.svg', srcDark: 'img/logo-dark.svg', href: '/' },
       items: [
-        { to: '/docs/get-started/quickstart', label: 'Quickstart', position: 'right' },
-        { to: '/docs/', label: 'Docs', position: 'right', activeBaseRegex: '^/docs(?!/reference|/get-started/quickstart)' },
-        { to: '/docs/reference', label: 'Reference', position: 'right' },
-        { to: '/marketplace', label: 'Marketplace', position: 'right' },
+        { to: '/docs/', label: 'Docs', position: 'left', activeBaseRegex: '^/docs(?!/reference|/releases)' },
+        { to: '/docs/reference', label: 'Reference', position: 'left', activeBaseRegex: '^/docs/reference' },
+        { to: '/marketplace', label: 'Marketplace', position: 'left' },
+        { to: '/docs/releases', label: 'Releases', position: 'left' },
+        { to: '/', label: 'Home', position: 'right', activeBaseRegex: '^/$' },
+        { to: '/pricing', label: 'Pricing', position: 'right' },
         { href: repo, label: 'GitHub', position: 'right' },
+        { href: 'https://console.cxt2.xyz', label: 'Start free', position: 'right', className: 'navbar-cta' },
       ],
-    },
-    footer: {
-      links: [
-        { title: 'Learn', items: [
-          { label: 'Quickstart', to: '/docs/get-started/quickstart' },
-          { label: 'Concepts', to: '/docs/concepts' },
-          { label: 'Guides', to: '/docs/guides' },
-        ] },
-        { title: 'Run it', items: [
-          { label: 'Install', to: '/docs/installation/overview' },
-          { label: 'Operate', to: '/docs/operate' },
-          { label: 'Reference', to: '/docs/reference' },
-        ] },
-        { title: 'Project', items: [
-          { label: 'GitHub', href: repo },
-          { label: 'Issues', href: `${repo}/issues` },
-          { label: 'License', href: `${repo}/blob/main/LICENSE` },
-        ] },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} CXT2.`,
     },
     prism: { theme: themes.github, darkTheme: themes.dracula, additionalLanguages: ['bash', 'json', 'yaml', 'python', 'rego', 'toml'] },
   },
