@@ -6,6 +6,10 @@
 .trigger:focus-visible { outline: 2px solid var(--c-link); outline-offset: 4px; border-radius: 4px; }
 .plus { flex-shrink: 0; color: var(--c-muted); transition: transform .2s var(--ease); }
 .trigger[data-state='open'] .plus { transform: rotate(45deg); }
-.content[data-state='closed'] { display: none; }
-.answer { padding: 0 0 20px; max-width: 680px; font-size: 15px; line-height: 1.65; color: var(--c-muted); }
+.content { display: grid !important; grid-template-rows: 1fr; transition: grid-template-rows .28s var(--ease), visibility .28s; }
+.content[data-state='closed'] { grid-template-rows: 0fr; visibility: hidden; }
+.answer { min-height: 0; overflow: hidden; max-width: 680px; font-size: 15px; line-height: 1.65; color: var(--c-muted); }
 .answer a { color: var(--c-link); }
+.answer > * { padding-bottom: 20px; }
+.content[data-state='closed'] .answer { opacity: 0; }
+.answer { transition: opacity .28s ease; }

@@ -1,16 +1,16 @@
 import React from 'react';
-import { PiEye, PiHandshake, PiLockKey, PiQuotes, PiTextAa } from 'react-icons/pi';
+import { Docs, Globe, Lock, Quote, Verified } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
 import { Actions, Button, Card, Head, PageHero, Section } from '@site/src/components/site/ui';
 import { GITHUB } from '@site/src/components/site/links';
 import styles from './inner.module.css';
 
 const VALUES = [
-  [PiLockKey, 'Permission first', 'An agent should never see a document its person could not open. We build access control into every query, not around it.'],
-  [PiQuotes, 'Show the source', 'An answer is only as good as the evidence behind it. Every passage the gateway returns says where it came from.'],
-  [PiEye, 'Say what it does', 'We describe how the software behaves, including its limits, so you can decide whether it fits.'],
-  [PiTextAa, 'Plain language', 'Product text, documentation and terms are written to be read, not to impress.'],
-  [PiHandshake, 'Open interfaces', 'The gateway implements CXI, a vendor-neutral specification for serving context, published under the Apache 2.0 license.'],
+  [Lock, 'Permission first', 'An agent should never see a document its person could not open. We build access control into every query, not around it.'],
+  [Quote, 'Show the source', 'An answer is only as good as the evidence behind it. Every passage the gateway returns says where it came from.'],
+  [Verified, 'Say what it does', 'We describe how the software behaves, including its limits, so you can decide whether it fits.'],
+  [Docs, 'Plain language', 'Product text, documentation and terms are written to be read, not to impress.'],
+  [Globe, 'Open interfaces', 'The gateway implements CXI, a vendor-neutral specification for serving context, published under the Apache 2.0 license.'],
 ];
 
 export default function Company() {
@@ -35,7 +35,7 @@ export default function Company() {
           {VALUES.map(([Icon, title, text]) => (
             <li key={title}>
               <Card>
-                <span className={styles.icon}><Icon size={20} aria-hidden="true" /></span>
+                <span className={styles.icon}><Icon size={20} /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </Card>

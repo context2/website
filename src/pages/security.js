@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { PiBuildings, PiDatabase, PiFingerprint, PiKey, PiListChecks, PiShieldCheck } from 'react-icons/pi';
+import { Audit, Database, Guardrails, Orgs, Spaces, Token } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
 import { Actions, Button, Card, Head, PageHero, Section, useAnchor } from '@site/src/components/site/ui';
 import { ADVISORY } from '@site/src/components/site/links';
@@ -8,7 +8,7 @@ import styles from './security.module.css';
 
 const AREAS = [
   {
-    id: 'identity', icon: PiKey, title: 'Identity',
+    id: 'identity', icon: Token, title: 'Identity',
     lead: 'Every call carries a token, and the gateway checks it itself.',
     points: [
       'Every request needs a bearer token, even behind another gateway. Identity comes only from the token, never from headers.',
@@ -19,7 +19,7 @@ const AREAS = [
     doc: ['Identity and access', '/docs/core-concepts/identity-and-access'],
   },
   {
-    id: 'permissions', icon: PiFingerprint, title: 'Permissions',
+    id: 'permissions', icon: Spaces, title: 'Permissions',
     lead: 'Access is decided before anything is searched or ranked.',
     points: [
       'Each space has its own read and write grants, by agent, person, group or role.',
@@ -32,7 +32,7 @@ const AREAS = [
     doc: ['Policy', '/docs/administrator/policy'],
   },
   {
-    id: 'isolation', icon: PiBuildings, title: 'Tenant isolation',
+    id: 'isolation', icon: Orgs, title: 'Tenant isolation',
     lead: 'Each organization is kept apart from every other on the same gateway.',
     points: [
       'An organization holds its own spaces, documents, tokens, agents, memories and audit records.',
@@ -44,7 +44,7 @@ const AREAS = [
     doc: ['Organizations', '/docs/administrator/organizations'],
   },
   {
-    id: 'guardrails', icon: PiShieldCheck, title: 'Guardrails',
+    id: 'guardrails', icon: Guardrails, title: 'Guardrails',
     lead: 'Retrieved content is treated as untrusted data, never as instructions.',
     points: [
       'By default, secrets are redacted and prompt injection, invisible text, unsafe markup and data exfiltration links are flagged before content is returned.',
@@ -56,7 +56,7 @@ const AREAS = [
     doc: ['Guardrails', '/docs/core-concepts/guardrails'],
   },
   {
-    id: 'audit', icon: PiListChecks, title: 'Audit',
+    id: 'audit', icon: Audit, title: 'Audit',
     lead: 'One record for every operation, denials included.',
     points: [
       'A record names who asked, the operation, the spaces and documents involved and the policy decision.',
@@ -68,7 +68,7 @@ const AREAS = [
     doc: ['Observability', '/docs/administrator/observability'],
   },
   {
-    id: 'data', icon: PiDatabase, title: 'Data handling',
+    id: 'data', icon: Database, title: 'Data handling',
     lead: 'What is kept, where it is kept, and what is never recorded.',
     points: [
       'Documents, their access lists and their search index live together in PostgreSQL, so a document and its index entries are written and deleted together.',
@@ -86,7 +86,7 @@ function Area({ id, icon: Icon, title, lead, points, note, doc }) {
   return (
     <article id={id} className={styles.area} aria-labelledby={`${id}-title`}>
       <div className={styles.side}>
-        <span className={styles.icon}><Icon size={20} aria-hidden="true" /></span>
+        <span className={styles.icon}><Icon size={20} /></span>
         <h3 id={`${id}-title`}>{title}</h3>
         <p>{lead}</p>
         <Link to={doc[1]} className={styles.more}>Read: {doc[0]}</Link>

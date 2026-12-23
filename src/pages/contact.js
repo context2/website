@@ -1,14 +1,14 @@
 import React from 'react';
-import { PiBug, PiGithubLogo, PiShieldWarning } from 'react-icons/pi';
+import { Bug, GitHub, ShieldWarning } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
 import { Card, Fill, Head, PageHero, Section } from '@site/src/components/site/ui';
 import { ADVISORY, GITHUB, ISSUES } from '@site/src/components/site/links';
 import styles from './inner.module.css';
 
 const CHANNELS = [
-  [PiGithubLogo, 'GitHub', 'Our repositories, releases and the Context Gateway specification.', GITHUB, 'github.com/context2'],
-  [PiBug, 'Issues', 'Report a bug or ask for a feature in the public issue tracker.', ISSUES, 'Open an issue'],
-  [PiShieldWarning, 'Security', 'Report a vulnerability privately. Please do not open a public issue for it.', ADVISORY, 'Report privately'],
+  [GitHub, 'GitHub', 'Our repositories, releases and the Context Gateway specification.', GITHUB, 'github.com/context2'],
+  [Bug, 'Issues', 'Report a bug or ask for a feature in the public issue tracker.', ISSUES, 'Open an issue'],
+  [ShieldWarning, 'Security', 'Report a vulnerability privately. Please do not open a public issue for it.', ADVISORY, 'Report privately'],
 ];
 
 export default function Contact() {
@@ -23,7 +23,7 @@ export default function Contact() {
           {CHANNELS.map(([Icon, title, text, href, label]) => (
             <li key={title}>
               <Card>
-                <span className={styles.icon}><Icon size={20} aria-hidden="true" /></span>
+                <span className={styles.icon}><Icon size={20} /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <p className={styles.small}><a href={href}>{label}</a></p>

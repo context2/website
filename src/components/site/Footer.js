@@ -6,7 +6,7 @@ import styles from './Footer.module.css';
 
 const COLUMNS = [
   ['Product', [
-    ['Context Gateway Cloud', '/products#cloud'], ['Self-hosted', '/products#self-hosted'], ['Pricing', '/pricing'],
+    ['Context Gateway Cloud', '/products#cloud'], ['Self-hosted', '/products#self-hosted'], ['Use cases', '/use-cases'], ['Pricing', '/pricing'],
     ['Security', '/security'], ['Sign in', CONSOLE],
   ]],
   ['Developers', [

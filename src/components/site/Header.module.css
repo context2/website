@@ -9,11 +9,20 @@
 .link { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: var(--c-muted); text-decoration: none; cursor: pointer; transition: background-color .12s ease, color .12s ease; }
 .link:hover, .link[data-state='open'] { color: var(--c-title); background: var(--c-raised); text-decoration: none; }
 .link[aria-current='page'] { color: var(--c-title); }
+.link::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 1.5px; border-radius: 1px; background: var(--c-title); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+.link { position: relative; }
+.link[aria-current='page']::after, .link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+.link:hover { background: transparent !important; }
+.link[data-state='open'] { background: var(--c-raised); }
 .caret { transition: transform .15s ease; }
 .link[data-state='open'] .caret { transform: rotate(180deg); }
 
 .dropdown { position: absolute; top: calc(100% + 8px); left: -8px; width: 340px; padding: 6px; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-card); box-shadow: var(--c-shadow-lg); animation: drop .16s var(--ease); }
 .dropdown ul { margin: 0; padding: 0; list-style: none; }
+.wide { width: 620px; }
+.wide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.all { display: block; margin: 4px 4px 2px; padding: 10px; border-top: 1px solid var(--c-border); font-size: 13px; font-weight: 500; color: var(--c-link); text-decoration: none; }
+.all:hover { text-decoration: none; color: var(--c-title); }
 .option { display: flex; gap: 12px; padding: 10px; border-radius: var(--r-control); color: var(--c-text); text-decoration: none; }
 .option:hover, .option:focus-visible { background: var(--c-subtle); color: var(--c-title); text-decoration: none; }
 .option b { display: block; font-size: 14px; font-weight: 500; color: var(--c-title); }
@@ -50,7 +59,7 @@
 @keyframes fade { from { opacity: 0; } }
 @keyframes slide { from { transform: translateX(24px); opacity: 0; } }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .nav, .signin { display: none; }
   .menuButton { display: inline-grid; }
 }

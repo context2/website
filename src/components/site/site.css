@@ -1,0 +1,17 @@
+/* Motion shared by the company pages. Everything here moves only transform and opacity, and stays still for reduced motion. */
+@keyframes cx-reveal {
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes cx-page {
+  from { opacity: 0.4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cx-reveal {
+      animation: cx-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
+    }
+  }
+  .cx-page { animation: cx-page 0.28s ease-out; }
+}

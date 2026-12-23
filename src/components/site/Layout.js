@@ -6,6 +6,8 @@ import LayoutProvider from '@theme/Layout/Provider';
 import SkipToContent from '@theme/SkipToContent';
 import ErrorPageContent from '@theme/ErrorPageContent';
 import Header from './Header';
+import MotionProvider from './Motion';
+import './site.css';
 import Footer from './Footer';
 import styles from './Layout.module.css';
 
@@ -23,13 +25,15 @@ export default function SiteLayout({ title, description, image = 'img/og/default
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
       </Head>
       <SkipToContent />
-      <div className={styles.site}>
-        <Header />
-        <main id={SkipToContentFallbackId} className={styles.main} tabIndex={-1}>
-          <ErrorBoundary fallback={(params) => <ErrorPageContent {...params} />}>{children}</ErrorBoundary>
-        </main>
-        <Footer />
-      </div>
+      <MotionProvider>
+        <div className={styles.site}>
+          <Header />
+          <main id={SkipToContentFallbackId} className={`${styles.main} cx-page`} tabIndex={-1}>
+            <ErrorBoundary fallback={(params) => <ErrorPageContent {...params} />}>{children}</ErrorBoundary>
+          </main>
+          <Footer />
+        </div>
+      </MotionProvider>
     </LayoutProvider>
   );
 }

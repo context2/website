@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
-import { PiCloud, PiHardDrives } from 'react-icons/pi';
+import { Cloud, Server } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
 import { Actions, Button, Card, Check, Head, PageHero, Section } from '@site/src/components/site/ui';
 import { CONSOLE, CONTROL } from '@site/src/components/site/links';
@@ -51,7 +51,7 @@ export default function Products() {
       <Section id="cloud" labelledBy="cloud-title">
         <div className={styles.split}>
           <div>
-            <span className={styles.badge}><PiCloud size={16} aria-hidden="true" /> Managed</span>
+            <span className={styles.badge}><Cloud size={16} /> Managed</span>
             <Head id="cloud-title" title="Context Gateway Cloud"
               lead="The quickest way to give agents permission-aware context. Nothing to install: sign up, add documents and connect an agent over MCP or REST." />
             <Actions>
@@ -70,7 +70,7 @@ export default function Products() {
       <Section id="self-hosted" tone="subtle" labelledBy="self-title">
         <div className={styles.split}>
           <div>
-            <span className={styles.badge}><PiHardDrives size={16} aria-hidden="true" /> Your infrastructure</span>
+            <span className={styles.badge}><Server size={16} /> Your infrastructure</span>
             <Head id="self-title" title="Context Gateway self-hosted"
               lead="Run the gateway next to your data, behind your own sign-in, with every setting in your hands. The same API and the same documentation as the cloud." />
             <Actions>
