@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="static/img/logo-light.svg?v=3#gh-light-mode-only" width="40" height="40" align="absmiddle" alt="">
   <img src="static/img/logo-dark.svg?v=3#gh-dark-mode-only" width="40" height="40" align="absmiddle" alt="">
-  CXT2 website
+  CXT2 Website
 </h1>
 
 <p align="center">The source of <a href="https://contextgw.cxt2.xyz">contextgw.cxt2.xyz</a>: the CXT2 company site and the Context Gateway documentation, built with Docusaurus.</p>
