@@ -14,7 +14,7 @@ const organization = {
 /** @type {import('@docusaurus/types').Config} */
 module.exports = {
   title: 'CXT2',
-  titleDelimiter: '·',
+  titleDelimiter: '|',
   tagline: 'Permission-aware context for AI agents',
   favicon: 'img/favicon.ico',
   url,
