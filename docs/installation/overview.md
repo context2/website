@@ -25,7 +25,7 @@ Context Gateway is a Python application. It needs PostgreSQL with pgvector, exte
 
 ## The image
 
-`ghcr.io/context2/contextgw:<version>` is one self-contained image, tagged with the version (for example `0.7.8`), the minor (`0.7`) and `latest`, for `linux/amd64` and `linux/arm64`.
+`ghcr.io/context2/cxt2/gateway:<version>` is one self-contained image, tagged with the version (for example `0.7.8`), the minor (`0.7`) and `latest`, for `linux/amd64` and `linux/arm64`.
 
 - It runs the gateway plus Valkey, NATS, Open Policy Agent and, when `OTLP_ENDPOINT` is set, the OpenTelemetry Collector. Those listen on `127.0.0.1` only and are started by an entrypoint under `tini`. If any process exits, the container exits with its code, so the orchestrator restarts it.
 - It runs as non-root uid 10001 and works with a read-only root filesystem. It writes only to `/data` and `/tmp`.
@@ -41,7 +41,7 @@ docker run -d --name contextgw -p 8080:8080 \
   -e BLOB_URL=https://<account-id>.r2.cloudflarestorage.com/<bucket> \
   -e BLOB_ACCESS_KEY=*** \
   -e BLOB_SECRET_KEY=*** \
-  ghcr.io/context2/contextgw:latest
+  ghcr.io/context2/cxt2/gateway:latest
 ```
 
 To listen on another port, set `PORT` and publish that port: `-e PORT=80 -p 80:80`. Docker lets the image's unprivileged user bind any port inside the container.
@@ -70,7 +70,7 @@ The image's `values.yaml` sets only the sample spaces. To use your own, mount it
 docker run -d --name contextgw -p 8080:8080 \
   -e DB_DSN=... \
   -v "$PWD/values.yaml:/app/values.yaml:ro" \
-  ghcr.io/context2/contextgw:latest
+  ghcr.io/context2/cxt2/gateway:latest
 ```
 
 Or mount it elsewhere and set `GATEWAY_VALUES`: `-v "$PWD/values.yaml:/config/values.yaml:ro" -e GATEWAY_VALUES=/config/values.yaml`.
