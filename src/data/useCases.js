@@ -66,7 +66,7 @@ const useCases = [
         site: acme.sharepoint.com:/sites/engineering
         groups: {"Finance Team": finance}`,
     },
-    features: [['Where document access lists come from', '/docs/core-concepts/identity-and-access'], ['Connectors', '/docs/userguide/connectors'], ['Identity provider', '/docs/administrator/identity-provider'], ['Retrieval', '/docs/core-concepts/retrieval']],
+    features: [['Where document access lists come from', '/docs/core-concepts/identity-and-access'], ['Groups', '/docs/cloud/groups'], ['Connectors', '/docs/userguide/connectors'], ['Identity provider', '/docs/administrator/identity-provider'], ['Retrieval', '/docs/core-concepts/retrieval']],
     plugins: ['connector-confluence', 'connector-sharepoint', 'connector-google-drive', 'connector-notion', 'connector-slack', 'policy-opa'],
   },
   {
@@ -164,7 +164,7 @@ spaces:
     org: acme
     read: ["*"]`,
     },
-    features: [['Organizations', '/docs/administrator/organizations'], ['Control plane', '/docs/administrator/control-plane'], ['Limits', '/docs/administrator/limits'], ['Uploads and push ingest', '/docs/userguide/documents']],
+    features: [['Organizations', '/docs/administrator/organizations'], ['Organizations and plans', '/docs/cloud/organizations-and-plans'], ['Control plane', '/docs/administrator/control-plane'], ['Limits', '/docs/administrator/limits'], ['Uploads and push ingest', '/docs/userguide/documents']],
     plugins: ['connector-upload', 'store-postgres', 'limits-shared-rate-limits', 'guardrail-secrets-redaction'],
   },
   {
@@ -194,7 +194,7 @@ spaces:
   }
 }'`,
     },
-    features: [['A2A', '/docs/userguide/a2a'], ['MCP', '/docs/userguide/mcp'], ['Guardrails', '/docs/core-concepts/guardrails'], ['AI gateways', '/docs/userguide/ai-gateways']],
+    features: [['A2A', '/docs/userguide/a2a'], ['MCP', '/docs/userguide/mcp'], ['Guardrails', '/docs/core-concepts/guardrails'], ['Organization guardrails', '/docs/cloud/organization-guardrails'], ['AI gateways', '/docs/userguide/ai-gateways']],
     plugins: ['guardrail-prompt-injection-scan', 'guardrail-invisible-text', 'guardrail-exfiltration-links', 'guardrail-markup-sanitizer', 'guardrail-injection-classifier', 'connector-web'],
   },
 ];

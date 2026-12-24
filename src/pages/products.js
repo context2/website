@@ -9,12 +9,14 @@ import { softwareLd } from '@site/src/components/site/structured';
 import styles from './inner.module.css';
 
 const CLOUD = [
-  'Sign up in the console and your organization is ready',
-  'Upload documents into spaces and say who may read them',
-  'Issue tokens to agents, or let MCP clients sign in with OAuth',
-  'Invite people into your organization as members or developers',
-  'Plan, usage and invoices in your account',
-  'We run, update and scale the gateway',
+  ['Up to 3 organizations, each with its own plan', '/docs/cloud/organizations-and-plans'],
+  ['Groups of users, agents and sub-groups for space access', '/docs/cloud/groups'],
+  ['Request limits and a content chain for each organization', '/docs/cloud/organization-guardrails'],
+  ['Plan and usage for each organization, as plain figures', '/docs/cloud/plan-and-usage'],
+  ['Console pages that update by themselves', '/docs/cloud/live-updates'],
+  ['Invite members; only the account owner manages billing', '/docs/cloud/organizations-and-plans'],
+  ['Registered agents appear in your account\'s directory', null],
+  ['We run, update and scale the gateway', null],
 ];
 const SELF = [
   'One container image, with Docker, Docker Compose or Kubernetes',
@@ -29,6 +31,9 @@ const ROWS = [
   ['Where content is stored', 'The managed service', 'Your PostgreSQL database'],
   ['How people sign in', 'A CXT2 account', 'Your OpenID Connect provider'],
   ['Connectors', 'File uploads on Basic and Standard; every connector on Ultimate', 'Every connector'],
+  ['Organizations', 'Up to 3, each with its own plan', 'As many as you configure, nested'],
+  ['Groups on space access', 'Your organization\'s groups, users and agents, picked from lists', 'Picked from lists, or typed as grants'],
+  ['Guardrails', 'Request limits and a content chain per organization, within the plan; secret masking always on', 'One gateway-wide chain you configure'],
   ['Modules and plugins', 'Chosen and installed by us', 'Installed by you, from the console or the image'],
   ['Intelligence features', 'Included on Ultimate', 'Optional, configured by you'],
   ['Limits', 'Set by your plan', 'Set by you'],
@@ -62,7 +67,7 @@ export default function Products() {
           </div>
           <Card>
             <h3 className={styles.cardTitle}>What you get</h3>
-            <ul className={styles.checks}>{CLOUD.map((c) => <Check key={c}>{c}</Check>)}</ul>
+            <ul className={styles.checks}>{CLOUD.map(([c, to]) => <Check key={c}>{to ? <Link to={to}>{c}</Link> : c}</Check>)}</ul>
           </Card>
         </div>
       </Section>

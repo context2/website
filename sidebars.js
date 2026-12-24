@@ -20,6 +20,9 @@ module.exports = {
     group('Connect', ['userguide/mcp', 'userguide/rest', 'userguide/a2a', 'userguide/ai-gateways']),
     group('Tutorials', ['tutorials/guard-llm-traffic', 'tutorials/delegated-access', 'tutorials/agent-memory']),
   ]),
+  area('Cloud', 'Organizations, plans, groups and guardrails on Context Gateway Cloud.', '/cloud', [
+    'cloud/organizations-and-plans', 'cloud/plan-and-usage', 'cloud/groups', 'cloud/organization-guardrails', 'cloud/live-updates',
+  ]),
   area('Operate', 'Run the gateway for your organisation.', '/operate', [
     'administrator/console', 'administrator/tokens', 'administrator/identity-provider', 'administrator/policy',
     'administrator/guardrails', 'administrator/limits', 'administrator/storage', 'administrator/intelligence', 'administrator/organizations', 'administrator/control-plane', 'administrator/observability',

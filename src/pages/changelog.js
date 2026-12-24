@@ -16,6 +16,13 @@ export default function Changelog() {
     <Layout title="Changelog" description="Every Context Gateway release, newest first, with what was added, changed and fixed." image="img/og/default.jpg">
       <PageHero eyebrow="Changelog" title="What is new in Context Gateway."
         lead="Every release, newest first. The full notes, with every endpoint and setting, are in the documentation.">
+        {releases[0] && (
+          <dl className={styles.latest}>
+            <div><dt>Latest version</dt><dd>{releases[0].version}</dd></div>
+            <div><dt>Released</dt><dd><time dateTime={releases[0].date}>{day(releases[0].date)}</time></dd></div>
+            <div><dt>Releases</dt><dd>{releases.length}</dd></div>
+          </dl>
+        )}
         <div className={styles.actions}><Button to="/docs/releases" variant="secondary">Full release notes</Button></div>
       </PageHero>
       <Section labelledBy="releases">

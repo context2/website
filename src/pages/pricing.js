@@ -29,7 +29,9 @@ function included(p) {
 
 const FAQ = [
   ['How do I start?', <>Sign up in the <a href={CONSOLE}>console</a>. A new organization starts on the Basic plan, which costs $0, so you can add documents and connect an agent before you choose a paid plan.</>],
-  ['Is the price per account or per organization?', <>Per organization. Each organization has its own plan, and your account can hold up to three organizations. You choose and change each one's plan in your account at <a href={CONTROL}>control.cxt2.xyz</a>.</>],
+  ['Is the price per account or per organization?', <>Per organization. Your account can hold up to three organizations, and each one has its own plan. You choose and change each one's plan in your account at <a href={CONTROL}>control.cxt2.xyz</a>.</>],
+  ['Who pays, and what about invited members?', <>Only the account owner manages billing and pays, for each organization separately. People you invite join an organization as members, developers or admins, and never pay. They see the organization's plan and usage read-only. See <Link to="/docs/cloud/organizations-and-plans">Organizations and plans</Link>.</>],
+  ['Where do I see what an organization has used?', <>Each organization has a Plan and usage tab in the console, with what is used against every limit, as plain figures. See <Link to="/docs/cloud/plan-and-usage">Plan and usage</Link>.</>],
   ['How does Ultimate charge for searches?', <>Ultimate is $399 a month, plus {cents(plans[2].per1k)} for every 1,000 searches made in that month, added to the month's invoice. Basic and Standard have no usage charges.</>],
   ['What happens when I reach a limit?', <>The gateway refuses the request with a quota error that says which limit was reached and when to try again. Nothing is added to your bill. Daily limits are counted per organization and day.</>],
   ['What is a space, and what are context tokens?', <>A space is a collection of documents with its own read and write permissions. Context tokens measure the content the gateway returns to your agents, so the daily allowance caps how much text agents receive. See <Link to="/docs/core-concepts/concepts">Concepts</Link>.</>],

@@ -16,3 +16,6 @@
 .more button:hover { background: var(--c-btn-soft); border-color: var(--c-line-hover); }
 .more button:focus-visible { outline: 0; box-shadow: 0 0 0 3px var(--c-ring); }
 @media (max-width: 700px) { .release { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+.latest { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-4) 0 0; }
+.latest dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--c-faint); }
+.latest dd { margin: 4px 0 0; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--c-title); font-variant-numeric: tabular-nums; }

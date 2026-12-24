@@ -84,7 +84,7 @@ export default function Header() {
   const current = (to) => (pathname === to.replace(/\/$/, '') || pathname.startsWith(to.replace(/\/$/, '') + '/') ? 'page' : undefined);
   return (
     <header className={styles.bar}>
-      <Link to="/changelog" className={styles.announce}><b>New in 0.12</b> Child organizations and invites <ArrowRight size={13} /></Link>
+      <Link to="/changelog" className={styles.announce}><b>New in 0.14</b> Groups and organization guardrails <ArrowRight size={13} /></Link>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand} aria-label="CXT2 home"><Logo /></Link>
 

@@ -8,6 +8,7 @@ import Bento from '@site/src/components/site/Bento';
 import HowItWorks from '@site/src/components/site/HowItWorks';
 import CodeTabs from '@site/src/components/site/CodeTabs';
 import UseCaseList from '@site/src/components/site/UseCaseList';
+import WhatsNew from '@site/src/components/site/WhatsNew';
 import Guardrails from '@site/src/components/site/Guardrails';
 import { Cloud, Server } from '@site/src/components/site/icons';
 import { CONSOLE } from '@site/src/components/site/links';
@@ -63,7 +64,7 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <Link to="/changelog" className={styles.pill}><span>New in 0.12</span> Child organizations and invites <i aria-hidden="true">→</i></Link>
+            <Link to="/changelog" className={styles.pill}><span>New in 0.14</span> Groups and organization guardrails <i aria-hidden="true">→</i></Link>
             <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
             <p className={styles.sub}>
               Context Gateway sits between your agents and your documents. It answers with cited passages,
@@ -102,6 +103,10 @@ export default function Home() {
         </Container>
         <Marquee />
       </section>
+
+      <Section labelledBy="new">
+        <WhatsNew />
+      </Section>
 
       <Section labelledBy="what">
         <div className={styles.split}>

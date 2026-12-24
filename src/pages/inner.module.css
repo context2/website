@@ -36,3 +36,5 @@
 .facts dd { margin: 2px 0 0; font-size: 15px; color: var(--c-title); }
 .cards p.small { margin-top: auto !important; padding-top: var(--s-2); }
 .cards p.small a { font-weight: 500; }
+.checks a { color: inherit; text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 3px; }
+.checks a:hover { text-decoration-color: currentColor; }
