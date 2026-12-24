@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from './Layout';
-import { Actions, Button, Container, Head, Section } from './ui';
+import { Actions, Button, Container, Head, Section, Soon } from './ui';
 import UseCaseList from './UseCaseList';
 import PluginIcon from '@site/src/components/PluginIcon';
 import { Agents, ArrowRight, Docs, Guardrails } from './icons';
@@ -56,6 +56,7 @@ export default function UseCase({ slug }) {
         <Container>
           <nav className={styles.crumbs} aria-label="Breadcrumb"><Link to="/use-cases">Use cases</Link><span aria-hidden="true">/</span></nav>
           <span className={styles.icon}><Icon size={22} /></span>
+          {u.coming && <p className={styles.soonLine}><Soon version={u.coming} /> Planned for Context Gateway {u.coming}. Not available yet.</p>}
           <h1 className={styles.title}>{u.title}</h1>
           <p className={styles.scenario}>{u.scenario}</p>
           <Actions>
@@ -113,7 +114,7 @@ export default function UseCase({ slug }) {
 
       <section className={styles.cta} aria-labelledby="cta">
         <Container className={styles.ctaInner}>
-          <div><h2 id="cta">Try it with your own documents.</h2><p>Basic is $0. Upload files, issue a token and connect an agent.</p></div>
+          <div><h2 id="cta">{u.coming ? 'Start with Context Gateway today.' : 'Try it with your own documents.'}</h2><p>{u.coming ? `Skills arrive in ${u.coming} on Standard and Ultimate. Spaces, groups and MCP work now.` : 'Basic is $0. Upload files, issue a token and connect an agent.'}</p></div>
           <Actions><Button href={CONSOLE} size="lg">Start free</Button><Button to="/docs/get-started/quickstart" variant="secondary" size="lg">Quickstart</Button></Actions>
         </Container>
       </section>

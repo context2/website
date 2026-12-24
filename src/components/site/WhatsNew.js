@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { usePluginData } from '@docusaurus/useGlobalData';
-import { Code, Guardrails, Plans, Refresh, Users } from './icons';
+import { Code, Guardrails, Plans, Refresh, Skills, Users } from './icons';
+import { Soon } from './ui';
 import styles from './WhatsNew.module.css';
 
 const ITEMS = [
@@ -41,6 +42,11 @@ export default function WhatsNew() {
           </li>
         ))}
       </ul>
+      <Link to="/use-cases/skills-registry" className={`${styles.next} cx-reveal`}>
+        <span className={styles.nextIcon}><Skills size={20} /></span>
+        <span className={styles.nextText}><b>Coming next: Skills registry <Soon /></b><small>Publish agent skills once, scan every version before it is served, and let permitted agents load them over MCP.</small></span>
+        <span className={styles.nextMore}>Read the plan</span>
+      </Link>
     </div>
   );
 }

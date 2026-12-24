@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@site/src/components/site/Layout';
-import { Button, Card, Check, Head, PageHero, Section } from '@site/src/components/site/ui';
+import { Button, Card, Check, Head, PageHero, Section, Soon } from '@site/src/components/site/ui';
 import Faq from '@site/src/components/site/Faq';
 import { CONSOLE, CONTROL } from '@site/src/components/site/links';
 import { softwareLd } from '@site/src/components/site/structured';
@@ -89,6 +89,7 @@ export default function Pricing() {
               ))}
               <tr><th scope="row">Connectors</th>{plans.map((p) => <td key={p.id}>{connectors(p)}</td>)}</tr>
               <tr><th scope="row">Memory</th>{plans.map((p) => <td key={p.id}>{p.features.memory ? 'Included' : '—'}</td>)}</tr>
+              <tr><th scope="row">Skills registry <Soon /></th>{plans.map((p) => <td key={p.id}>{p.id === 'free' ? '—' : p.id === 'pro' ? 'Included, with intelligent features' : 'Included'}</td>)}</tr>
               <tr><th scope="row">Intelligence</th>{plans.map((p) => <td key={p.id}>{p.features.intelligence ? 'Included' : '—'}</td>)}</tr>
               <tr><th scope="row">Permissions, guardrails and audit log</th>{plans.map((p) => <td key={p.id}>Included</td>)}</tr>
               <tr><th scope="row">MCP, REST and A2A</th>{plans.map((p) => <td key={p.id}>Included</td>)}</tr>

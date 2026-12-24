@@ -7,7 +7,7 @@ import {
   PiKeyFill, PiList, PiLockFill, PiMagnifyingGlass, PiMagnifyingGlassDuotone, PiMoonFill, PiPlugsConnectedDuotone, PiPlus,
   PiPuzzlePieceDuotone, PiRobotDuotone, PiSealCheckDuotone, PiShieldCheckDuotone, PiShieldWarningFill, PiStackDuotone,
   PiStorefrontDuotone, PiSunFill, PiTreeStructureFill, PiUserFill, PiUsersDuotone, PiWarningCircle, PiX, PiXCircleDuotone,
-  PiArrowsLeftRight, PiTerminalWindowFill, PiBugFill, PiEnvelopeFill, PiPulseDuotone, PiQuotesFill, PiEyeSlashFill,
+  PiArrowsLeftRight, PiToolboxDuotone, PiTerminalWindowFill, PiBugFill, PiEnvelopeFill, PiPulseDuotone, PiQuotesFill, PiEyeSlashFill,
 } from 'react-icons/pi';
 
 const icon = (Phosphor) => {
@@ -35,6 +35,7 @@ export const Support = icon(PiHeadsetDuotone);
 export const Verified = icon(PiSealCheckDuotone);
 export const CircleCheck = icon(PiCheckCircleDuotone);
 export const CircleX = icon(PiXCircleDuotone);
+export const Skills = icon(PiToolboxDuotone);
 
 // Objects: fill
 export const Token = icon(PiKeyFill);

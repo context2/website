@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { Audit, Database, Guardrails, Orgs, Spaces, Token } from '@site/src/components/site/icons';
+import { Audit, Database, Guardrails, Orgs, Skills, Spaces, Token } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
-import { Actions, Button, Card, Head, PageHero, Section, useAnchor } from '@site/src/components/site/ui';
+import { Actions, Button, Card, Head, PageHero, Section, Soon, useAnchor } from '@site/src/components/site/ui';
 import { ADVISORY } from '@site/src/components/site/links';
 import styles from './security.module.css';
 
@@ -70,6 +70,17 @@ const AREAS = [
     doc: ['Observability', '/docs/administrator/observability'],
   },
   {
+    id: 'skills', icon: Skills, title: 'Skills are scanned', soon: true,
+    lead: 'With the skills registry in Context Gateway 0.15, every skill will be checked before an agent can load it.',
+    points: [
+      'Skills from public sources can contain risky instructions, and agents tend to follow what a skill says.',
+      'Each version will be scanned through the guardrails for secrets, prompt-injection text, hidden characters, exfiltration patterns, destructive commands, obfuscation and path tricks.',
+      'Each version will get a pass, warn or block result, with the file, the line and a plain reason. A blocked version will never be served.',
+      'Each organization will set its own scanning policy. The gateway will serve a skill\'s text and never run its scripts.',
+    ],
+    doc: ['Skills', '/docs/cloud/skills'],
+  },
+  {
     id: 'data', icon: Database, title: 'Data handling',
     lead: 'What is kept, where it is kept, and what is never recorded.',
     points: [
@@ -83,13 +94,14 @@ const AREAS = [
   },
 ];
 
-function Area({ id, icon: Icon, title, lead, points, note, doc }) {
+function Area({ id, icon: Icon, title, lead, points, note, doc, soon }) {
   useAnchor(id);
   return (
     <article id={id} className={styles.area} aria-labelledby={`${id}-title`}>
       <div className={styles.side}>
         <span className={styles.icon}><Icon size={20} /></span>
         <h3 id={`${id}-title`}>{title}</h3>
+        {soon && <Soon />}
         <p>{lead}</p>
         <Link to={doc[1]} className={styles.more}>Read: {doc[0]}</Link>
       </div>

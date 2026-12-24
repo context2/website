@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import * as Icons from './icons';
+import { Soon } from './ui';
 import { useCases } from '@site/src/data/useCases';
 import styles from './UseCaseList.module.css';
 
@@ -14,7 +15,7 @@ export default function UseCaseList({ exclude }) {
           <li key={u.slug} className="cx-reveal" style={{ '--i': i }}>
             <Link to={`/use-cases/${u.slug}`} className={styles.row}>
               <span className={styles.icon}><Icon size={20} /></span>
-              <span className={styles.text}><b>{u.title}</b><small>{u.short}</small></span>
+              <span className={styles.text}><b>{u.title}{u.coming && <> <Soon version={u.coming} /></>}</b><small>{u.short}</small></span>
               <Icons.ArrowRight size={16} className={styles.arrow} />
             </Link>
           </li>

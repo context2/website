@@ -18,3 +18,11 @@
 @media (max-width: 1180px) { .list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .list { grid-template-columns: minmax(0, 1fr); } }
+.next { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-top: 12px; padding: 16px 20px; border: 1px dashed color-mix(in srgb, var(--c-from) 40%, var(--c-border)); border-radius: var(--r-card); background: color-mix(in srgb, var(--c-from) 4%, var(--c-card)); color: var(--c-text); text-decoration: none; transition: border-color .2s ease; }
+.next:hover { border-color: color-mix(in srgb, var(--c-from) 70%, var(--c-border)); text-decoration: none; }
+.next:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; }
+.nextIcon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-bg); color: var(--c-title); }
+.nextText b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--c-title); }
+.nextText small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--c-muted); }
+.nextMore { font-size: 13.5px; font-weight: 500; color: var(--c-link); white-space: nowrap; }
+@media (max-width: 640px) { .next { grid-template-columns: 40px minmax(0, 1fr); } .nextMore { display: none; } }

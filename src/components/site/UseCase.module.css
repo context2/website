@@ -67,3 +67,4 @@
   .beam { width: 2px; height: 16px; justify-self: center; }
   .plugins { grid-template-columns: minmax(0, 1fr); }
 }
+.soonLine { display: flex; align-items: center; gap: 10px; margin-top: var(--s-2) !important; font-size: 13.5px; color: var(--c-muted); }

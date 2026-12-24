@@ -83,3 +83,8 @@ export function Prose({ children, className }) {
 export function Fill({ children }) {
   return <mark className={styles.fill}>[{children}]</mark>;
 }
+
+// Marks something announced but not released yet
+export function Soon({ version = '0.15' }) {
+  return <span className={styles.soon}>Coming in {version}</span>;
+}

@@ -197,6 +197,39 @@ spaces:
     features: [['A2A', '/docs/userguide/a2a'], ['MCP', '/docs/userguide/mcp'], ['Guardrails', '/docs/core-concepts/guardrails'], ['Organization guardrails', '/docs/cloud/organization-guardrails'], ['AI gateways', '/docs/userguide/ai-gateways']],
     plugins: ['guardrail-prompt-injection-scan', 'guardrail-invisible-text', 'guardrail-exfiltration-links', 'guardrail-markup-sanitizer', 'guardrail-injection-classifier', 'connector-web'],
   },
+  {
+    slug: 'skills-registry',
+    tagline: 'Share agent skills centrally',
+    name: 'Skills registry',
+    coming: '0.15',
+    icon: 'Skills',
+    title: 'A skills registry for every agent in the organization',
+    short: 'Publish agent skills once, with permissions, versions and audit. Coming in Context Gateway 0.15.',
+    scenario: 'A platform team writes skills for its agents: how to release a service, how to triage an incident, how to answer a billing question. Today they live in repositories and on laptops. The team wants one place where skills are published once, checked, versioned, and loaded by every permitted agent.',
+    problem: 'Copied skills drift, nobody knows which agent loaded which version, and a skill taken from a public source can carry risky instructions that an agent will follow.',
+    steps: [
+      ['Publish a skill', 'A skill will be a folder with a SKILL.md (name, description and instructions) and optional reference files, in the open Agent Skills format. Admins and developers will publish it from the console or a Git repository.'],
+      ['Scan it before it is served', 'Each version will be checked for secrets, prompt-injection text, hidden characters, exfiltration patterns, destructive commands, obfuscation and path tricks. It will get a pass, warn or block result, with the file, the line and a plain reason. A blocked version will never be served.'],
+      ['Decide who may use it', 'Skills will use the same read and write lists as spaces: the organization\'s groups, people and agents, or Everyone. Another organization will never see them.'],
+      ['Load it over MCP, in steps', 'Agents will list and search skills by name and description, fetch the instructions of the one they need, and read a reference file only when they need it, over the MCP connection they already use.'],
+      ['Audit every load', 'Versions will be numbered and hashed, and every load will be recorded in the audit log, so you can see which agent used which version.'],
+    ],
+    diagram: { sources: ['Console upload', 'Git repository', 'New version'], checks: ['Security scan', 'Pass, warn or block', 'Read lists and audit'], client: 'Agents over MCP' },
+    snippet: {
+      title: 'SKILL.md',
+      language: 'markdown',
+      code: `---
+name: release-a-service
+description: Release a service to production with a canary and a rollback plan.
+---
+
+1. Confirm the change is merged and the build is green.
+2. Start the canary and watch the error rate for ten minutes.
+3. Roll back with the release job if the error rate rises.`,
+    },
+    features: [['Skills (coming in 0.15)', '/docs/cloud/skills'], ['Groups', '/docs/cloud/groups'], ['MCP', '/docs/userguide/mcp'], ['Organization guardrails', '/docs/cloud/organization-guardrails']],
+    plugins: ['guardrail-secrets-redaction', 'guardrail-prompt-injection-scan', 'guardrail-invisible-text', 'guardrail-exfiltration-links'],
+  },
 ];
 
 module.exports = { useCases };

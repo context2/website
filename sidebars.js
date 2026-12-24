@@ -21,7 +21,7 @@ module.exports = {
     group('Tutorials', ['tutorials/guard-llm-traffic', 'tutorials/delegated-access', 'tutorials/agent-memory']),
   ]),
   area('Cloud', 'Organizations, plans, groups and guardrails on Context Gateway Cloud.', '/cloud', [
-    'cloud/organizations-and-plans', 'cloud/plan-and-usage', 'cloud/groups', 'cloud/organization-guardrails', 'cloud/live-updates',
+    'cloud/organizations-and-plans', 'cloud/plan-and-usage', 'cloud/groups', 'cloud/organization-guardrails', 'cloud/live-updates', 'cloud/skills',
   ]),
   area('Operate', 'Run the gateway for your organisation.', '/operate', [
     'administrator/console', 'administrator/tokens', 'administrator/identity-provider', 'administrator/policy',

@@ -18,7 +18,7 @@ const PRODUCTS = [
   [Marketplace, 'Marketplace', `${connectorCount} connectors, parsers, guardrails.`, '/marketplace'],
   [Plans, 'Pricing', 'From $0 a month per organization.', '/pricing'],
 ];
-const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.tagline, `/use-cases/${u.slug}`]);
+const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.coming ? `${u.tagline}. Coming in ${u.coming}` : u.tagline, `/use-cases/${u.slug}`]);
 const PLATFORM = [
   [Guardrails, 'Guardrails', 'Redact secrets, flag injection.', '/docs/core-concepts/guardrails'],
   [Spaces, 'Permissions', 'Access decided before ranking.', '/docs/core-concepts/identity-and-access'],
