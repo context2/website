@@ -32,6 +32,7 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 |---|---|---|
 | `capabilities` | none | read |
 | `list_spaces` | none | read |
+| `ask` | `question`, `spaces`, `top_k` | read |
 | `search` | `query`, `spaces`, `top_k`, `token_budget`, `filters`, `mode` | read |
 | `fetch_document` | `document_id`, `section`, `token_budget` | read |
 | `get_related` | `chunk_id`, `top_k` | read |
@@ -43,6 +44,13 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `remember` | `messages` | write |
 | `recall` | `query`, `top_k` | read |
 | `forget` | `memory_id` | destructive |
+| `discover` | `query`, `top_k` | read, intelligence |
+| `recommend` | `task`, `kind` | read, intelligence |
+| `check_evidence` | `question`, `document_ids` | read, intelligence |
+| `assess_risk` | `text` | read, intelligence |
+| `expand_query` | `query` | read, intelligence |
+| `next_step` | `task`, `done` | read, intelligence |
+| `check_action` | `tool_name`, `arguments` | read, intelligence |
 | `test_source` | `source` | admin, read |
 | `create_space` | `space_id`, `name`, `read`, `write`, `description`, `sources` | admin, write |
 | `connect_source` | `space_id`, `source` | admin, write |
@@ -51,11 +59,16 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `list_sources` | `space_id` | admin, read |
 | `sync_space` | `space_id`, `force` | admin, write |
 
-The last seven are listed when the console is on, and need a developer or admin, or a token with the `cx:spaces` or `cx:*`
-permission, which changes only spaces it may write to. A `source` is what the console's
-space form saves, such as `{"type": "github", "repo": "acme/docs", "token": "env:GITHUB_TOKEN"}`; secrets are only ever
-`env:` references. Connecting a source that cannot start (a missing setting) fails at once, and a connected space
-syncs in the background.
+Each caller is offered only the tools it may use. The intelligence tools are listed when intelligence is on. The last
+seven are listed when the console is on, and need a developer or admin, or a token with the `cx:spaces` or `cx:*`
+permission, which changes only spaces it may write to. They run the console's own checks and return its errors.
+
+`read` and `write` take `"*"` for everyone, or `agent:<name>` (a registered agent), `user:<email>` or `group:<name>`.
+A customer of a hosted gateway names only its own groups, people and registered agents, or `"*"`. A `source` is what the
+console's space form saves, such as `{"type": "github", "repo": "acme/docs", "token": "env:GITHUB_TOKEN"}`; secrets are
+only ever `env:` references. On a hosted gateway a customer cannot save tokens yet or connect a folder on the gateway,
+so it connects sources that need neither. Connecting a source that cannot start (a missing setting) fails at once, and
+a connected space syncs in the background.
 
 `augment`, `ask_table`, `health` and `usage` are not MCP tools. For `expand`, `diversity` and `max_per_document`, use [REST](rest.md).
 
@@ -66,6 +79,6 @@ syncs in the background.
 
 ## Errors
 
-Tool errors carry the same problem details JSON as REST, with `code` and `request_id`. Authentication fails at the HTTP layer.
+Tool errors carry the same problem details JSON as REST, with `code` and `request_id`. Authentication fails at the HTTP layer. A plan limit answers `quota_exceeded`, such as `Your plan allows up to 5 spaces.`, and a connector the plan lacks answers `plan_required`.
 
 Behind a gateway, see [AI gateways](ai-gateways.md). Start with [Connect an agent](../get-started/connect-an-agent.md).
