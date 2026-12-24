@@ -36,9 +36,14 @@ module.exports = function changelog(context) {
   const file = path.join(context.siteDir, 'docs/releases.md');
   return {
     name: 'changelog',
-    getPathsToWatch: () => [file],
+    getPathsToWatch: () => [file, path.join(context.siteDir, 'src/data/release-*.md')],
     async contentLoaded({ actions }) {
       const releases = fs.existsSync(file) ? parse(fs.readFileSync(file, 'utf8')) : [];
+      // A release announced here before its notes reach the synced changelog leads the list until they do
+      for (const extra of fs.readdirSync(path.join(context.siteDir, 'src/data')).filter((f) => /^release-.+\.md$/.test(f))) {
+        const [release] = parse(fs.readFileSync(path.join(context.siteDir, 'src/data', extra), 'utf8'));
+        if (release && !releases.some((r) => r.version === release.version)) releases.unshift({ ...release, link: '/docs/cloud/skills' });
+      }
       actions.setGlobalData({ releases });
     },
   };

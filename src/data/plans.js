@@ -2,17 +2,17 @@
 const plans = [
   {
     id: 'free', name: 'Basic', price: 0, per1k: 0, description: 'Try it on your own.',
-    limits: { orgs: 3, spaces: 1, tokens: 3, documents: 200, requests_per_minute: 30, searches_per_day: 200, context_tokens_per_day: 50000, intelligence_calls_per_day: 0 },
+    limits: { orgs: 3, spaces: 1, tokens: 3, documents: 200, requests_per_minute: 30, searches_per_day: 200, context_tokens_per_day: 50000, intelligence_calls_per_day: 0, skills: 0, skill_bytes: 0 },
     features: { intelligence: false, memory: true, connectors: 'uploads' },
   },
   {
     id: 'basic', name: 'Standard', price: 49, per1k: 0, description: 'For small teams.',
-    limits: { orgs: 3, spaces: 3, tokens: 10, documents: 2000, requests_per_minute: 60, searches_per_day: 2000, context_tokens_per_day: 500000, intelligence_calls_per_day: 0 },
+    limits: { orgs: 3, spaces: 3, tokens: 10, documents: 2000, requests_per_minute: 60, searches_per_day: 2000, context_tokens_per_day: 500000, intelligence_calls_per_day: 0, skills: 50, skill_bytes: 200000000 },
     features: { intelligence: false, memory: true, connectors: 'uploads' },
   },
   {
     id: 'pro', name: 'Ultimate', price: 399, per1k: 20, description: 'For teams in production.',
-    limits: { orgs: 3, spaces: 50, tokens: 200, documents: 100000, requests_per_minute: 600, searches_per_day: 100000, context_tokens_per_day: 20000000, intelligence_calls_per_day: 5000 },
+    limits: { orgs: 3, spaces: 50, tokens: 200, documents: 100000, requests_per_minute: 600, searches_per_day: 100000, context_tokens_per_day: 20000000, intelligence_calls_per_day: 5000, skills: 500, skill_bytes: 2000000000 },
     features: { intelligence: true, memory: true, connectors: 'all' },
   },
 ];

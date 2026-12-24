@@ -18,7 +18,7 @@ const PRODUCTS = [
   [Marketplace, 'Marketplace', `${connectorCount} connectors, parsers, guardrails.`, '/marketplace'],
   [Plans, 'Pricing', 'From $0 a month per organization.', '/pricing'],
 ];
-const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.coming ? `${u.tagline}. Coming in ${u.coming}` : u.tagline, `/use-cases/${u.slug}`]);
+const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.tagline, `/use-cases/${u.slug}`]);
 const PLATFORM = [
   [Guardrails, 'Guardrails', 'Redact secrets, flag injection.', '/docs/core-concepts/guardrails'],
   [Spaces, 'Permissions', 'Access decided before ranking.', '/docs/core-concepts/identity-and-access'],
@@ -84,7 +84,7 @@ export default function Header() {
   const current = (to) => (pathname === to.replace(/\/$/, '') || pathname.startsWith(to.replace(/\/$/, '') + '/') ? 'page' : undefined);
   return (
     <header className={styles.bar}>
-      <Link to="/changelog" className={styles.announce}><b>New in 0.14</b> Request Limits and Everyone for spaces <ArrowRight size={13} /></Link>
+      <Link to="/changelog" className={styles.announce}><b>New in 0.15</b> Skills registry with built-in security scanning <ArrowRight size={13} /></Link>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand} aria-label="CXT2 home"><Logo /></Link>
 

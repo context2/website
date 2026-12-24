@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import { Audit, Database, Guardrails, Orgs, Skills, Spaces, Token } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
-import { Actions, Button, Card, Head, PageHero, Section, Soon, useAnchor } from '@site/src/components/site/ui';
+import { Actions, Button, Card, Head, PageHero, Section, useAnchor } from '@site/src/components/site/ui';
 import { ADVISORY } from '@site/src/components/site/links';
 import styles from './security.module.css';
 
@@ -70,14 +70,15 @@ const AREAS = [
     doc: ['Observability', '/docs/administrator/observability'],
   },
   {
-    id: 'skills', icon: Skills, title: 'Skills are scanned', soon: true,
-    lead: 'With the skills registry in Context Gateway 0.15, every skill will be checked before an agent can load it.',
+    id: 'skills', icon: Skills, title: 'Skills are scanned',
+    lead: 'Every skill version is checked before an agent can load it.',
     points: [
       'Skills from public sources can contain risky instructions, and agents tend to follow what a skill says.',
-      'Each version will be scanned through the guardrails for secrets, prompt-injection text, hidden characters, exfiltration patterns, destructive commands, obfuscation and path tricks.',
-      'Each version will get a pass, warn or block result, with the file, the line and a plain reason. A blocked version will never be served.',
-      'Each organization will set its own scanning policy. The gateway will serve a skill\'s text and never run its scripts.',
+      'Each version is scanned on publish, import, upload and update for secrets, prompt-injection text, hidden characters, exfiltration patterns, destructive commands, obfuscation, path tricks, wider tool access than the last version, hooks, borrowed names and look-alike names.',
+      'Each version gets a pass, warn or block result, with the file, the line and a plain reason. A blocked version is quarantined and never served.',
+      'Each organization sets its own policy: the levels that block and warn, trusted hosts, rules on or off, and audited suppressions. Some rules are locked on. The gateway serves a skill\'s text and never runs its scripts.',
     ],
+    note: 'No findings is not proof of safety. The scan catches known patterns; review skills from sources you do not know.',
     doc: ['Skills', '/docs/cloud/skills'],
   },
   {
@@ -94,14 +95,13 @@ const AREAS = [
   },
 ];
 
-function Area({ id, icon: Icon, title, lead, points, note, doc, soon }) {
+function Area({ id, icon: Icon, title, lead, points, note, doc }) {
   useAnchor(id);
   return (
     <article id={id} className={styles.area} aria-labelledby={`${id}-title`}>
       <div className={styles.side}>
         <span className={styles.icon}><Icon size={20} /></span>
         <h3 id={`${id}-title`}>{title}</h3>
-        {soon && <Soon />}
         <p>{lead}</p>
         <Link to={doc[1]} className={styles.more}>Read: {doc[0]}</Link>
       </div>

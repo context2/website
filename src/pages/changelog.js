@@ -38,7 +38,7 @@ export default function Changelog() {
                     <time dateTime={r.date}>{day(r.date)}</time>
                   </div>
                   <div className={styles.body}>
-                    <h3><Link to={`/docs/releases#${r.anchor}`}>Version {r.version}</Link></h3>
+                    <h3><Link to={r.link || `/docs/releases#${r.anchor}`}>Version {r.version}</Link></h3>
                     <ul className={styles.kinds}>
                       {KINDS.filter((k) => r.counts[k]).map((k) => <li key={k} data-kind={k}>{r.counts[k]} {k.toLowerCase()}</li>)}
                     </ul>

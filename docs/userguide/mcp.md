@@ -58,6 +58,11 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `disconnect_source` | `space_id`, `name` | admin, destructive |
 | `list_sources` | `space_id` | admin, read |
 | `sync_space` | `space_id`, `force` | admin, write |
+| `list_skills` | `cursor`, `limit` | read, skills |
+| `search_skills` | `query`, `top_k` | read, skills |
+| `get_skill` | `name`, `version` | read, skills |
+| `read_skill_file` | `name`, `path`, `version` | read, skills |
+| `sync_skills` | `names` | read, skills |
 
 Each caller is offered only the tools it may use. The intelligence tools are listed when intelligence is on. The last
 seven are listed when the console is on, and need a developer or admin, or a token with the `cx:spaces` or `cx:*`
@@ -75,6 +80,7 @@ a connected space syncs in the background.
 
 ## Resources and prompts
 
+- Skills: `skill://index` lists every file of every skill you may load, `skill://<organization>/<skill>/<path>` is one file, and the `use_skill` prompt. The skills tools and these are listed when the skills registry is on; on a hosted gateway that is the Standard and Ultimate plans, and Basic answers `Skills are on the Standard plan and above.`. See [Skills](../cloud/skills.md).
 - Resource `cx://{space_id}/{document_id}` (Markdown): attach a document you may read. The id may contain `/`.
 - Prompt `cited_answer`: arguments `question` and optional comma-separated `spaces`. It returns the top 5 passages as cited context with the question.
 

@@ -1,55 +1,93 @@
 ---
 title: Skills
-description: A central registry of agent skills for each organization, with permissions, versions, security scanning and audit. Coming in Context Gateway 0.15.
+description: A central registry of agent skills for each organization, with permissions, versions, security scanning, audit and usage.
 ---
 
-:::info Coming in 0.15
-Skills are planned for Context Gateway 0.15 and are not available yet. This page describes how they will work; details may change before the release.
-:::
-
-A skill is a set of instructions an agent follows for one kind of task, such as releasing a service or triaging an incident. The skills registry will give each organization one place to publish its skills, decide who may use them, and see which agents loaded which version.
+A skill is a set of instructions an agent follows for one kind of task, such as releasing a service or triaging an incident. The skills registry gives each organization one place to publish its skills, decide who may use them, scan every version, and see which agents loaded which one.
 
 ## What a skill is
 
-A skill will be a folder in the open Agent Skills format:
+A skill is a folder in the open Agent Skills format:
 
 - a `SKILL.md` file with a name, a description and the instructions;
 - optional reference files and scripts.
 
-Publishing will check the `SKILL.md` header and refuse one that is not valid. The gateway will only serve a skill's text; it will never run a skill's scripts.
+The header is checked against the Agent Skills format when you publish, and the gateway only serves a skill's text: it never runs a skill's scripts.
 
-## How it will work
+## Publish a skill
 
-1. **Publish.** Admins and developers will publish a skill from the console, by uploading a folder, or from a Git repository. Each version will be numbered and hashed, and `latest` will be the default.
-2. **Scan.** Each version will be checked before it is served (see [Safety](#safety)).
-3. **Load over MCP, in steps.** An agent will list or search skills by name and description, fetch the instructions of the one it needs, and read a reference file only when it needs it. This keeps the content an agent receives small. Skills will come over the same MCP connection the agent already uses for documents.
-4. **Audit.** Every load will be recorded in the audit log, so you can see which agent used which skill and version.
+Developers and admins publish from the console as text (a `SKILL.md`), a folder, a zip, or a GitHub or GitLab folder, up to 50 skills in one go. Files and archives are checked before anything is stored, and publishing the same content again makes no new version.
 
-## Who can use a skill
+- Versions are immutable and numbered, and each carries a digest.
+- `latest` is the newest version that may be served. A rollback pins an older version until the next publish.
+- An admin can delete, restore and purge a skill.
 
-Skills will use the same read and write lists as spaces: the organization's own [groups](groups.md), people and registered agents, or Everyone (`*`). Skills of one organization will never be visible to another.
+## Who may use a skill
+
+Access follows the same grants as spaces: Everyone, or the organization's own [groups](groups.md), people and registered agents.
+
+| To | You need |
+|---|---|
+| Load a skill | A read grant |
+| Publish a version | The developer or admin role and a write grant |
+| Delete, restore or purge | The admin role |
+
+A skill of one organization is never visible to another.
+
+## Load skills over MCP
+
+Agents load skills over the MCP connection they already use, in steps, so they only receive what they need:
+
+| Tool | What it returns |
+|---|---|
+| `list_skills` | The name and description of each skill you may use, a page at a time |
+| `search_skills` | Ranked skills for a task, described in plain words |
+| `get_skill` | One skill's instructions, its file list and its security verdict |
+| `read_skill_file` | One reference file, when the agent needs it |
+| `sync_skills` | A lock list of versions and a link to one zip of them, for a local skills folder |
+
+Skills are also offered as `skill://` resources and through the `use_skill` prompt, which loads a skill by name for the agent to follow. For agents that read skills from a folder, `/cx/v1/skills/bundle` returns one zip with a lock file, and `cx skills sync <folder>` mirrors your skills into a local folder and rewrites only what changed. See [MCP](../userguide/mcp.md).
+
+## Usage
+
+Every load is recorded in the audit log, and the console shows which agents loaded which skill and how often. Skill pages update by themselves; see [Live updates](live-updates.md).
+
+## Security scanning
+
+Skills from public sources can contain risky instructions, and agents tend to follow what a skill tells them. So every version is scanned through the guardrails when it is published, imported, uploaded or updated. The scan is static, with 33 rules for:
+
+- secrets and passwords
+- prompt-injection text and fake system messages
+- hidden characters, hidden markup and look-alike letters
+- exfiltration: downloads piped into a shell, sites you have not trusted, credential stores, leaking links
+- destructive commands, raised privileges and persistence
+- obfuscated content, such as large encoded blobs or text decoded and then run
+- path tricks, links and oversized archives in uploads
+- wider tool access than the previous version, and hooks that run commands
+- borrowed names, look-alike names and descriptions that push to be used first
+
+Each version gets a **pass**, **warn** or **block** result, and each finding names the file, the line and a plain reason. A blocked version is quarantined and never served.
+
+Each organization sets its own policy: the level that blocks (high by default) and the level that warns (medium by default), trusted hosts, which rules run, and suppressions for single findings, each one audited. Some rules are locked and always run. Results are decided again when the policy changes, and every version is rescanned when the rules are updated.
+
+:::caution
+No findings is not proof of safety. The scan catches known patterns. Review a skill from a source you do not know before your agents use it.
+:::
 
 ## Plans
 
-| Where | Skills |
-|---|---|
-| Basic | Not included |
-| Standard | Included |
-| Ultimate | Included, with intelligent features: a deeper security review, recommending skills for a task, spotting stale or duplicate skills, and improving descriptions |
-| Self-hosted | On by default |
+| Where | Skills | Skill storage |
+|---|---|---|
+| Basic | Not included. The console and the MCP tools say `Skills are on the Standard plan and above.` | |
+| Standard | Up to 50 | 200 MB |
+| Ultimate | Up to 500 | 2 GB |
+| Open source and self-hosted | On by default, no limits | |
 
-Plan prices do not change. See [Organizations and plans](organizations-and-plans.md).
+Ultimate adds smart features for skills:
 
-## Safety
+- **Deep security review**, which can only raise a version's verdict, never lower it.
+- **Skill recommendation** for a task.
+- **Quality review**: stale, duplicate and overlapping skills.
+- **Description improvement**, so agents pick the right skill.
 
-Skills from public sources can contain risky instructions, and agents tend to trust what a skill tells them. So every version will be scanned through the guardrails before it is served, with static checks for:
-
-- secrets
-- prompt-injection text
-- hidden characters
-- exfiltration patterns, such as links that would send data to another host
-- destructive commands
-- obfuscated content
-- path tricks
-
-Each version will get a **pass**, **warn** or **block** result, with the file, the line and a plain reason. A blocked version will never be served. Each organization will set its own scanning policy, next to its other [organization guardrails](organization-guardrails.md).
+See [Organizations and plans](organizations-and-plans.md).

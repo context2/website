@@ -60,15 +60,15 @@ curl -s "https://gateway.example.com/cx/v1/memories?query=deploy&top_k=5" \\
 
 export default function Home() {
   return (
-    <Layout description="CXT2 makes Context Gateway: cited, guardrailed answers for AI agents from your own documents, filtered to what each person and agent may read. Managed cloud or self-hosted." image="img/og/home.jpg" jsonLd={softwareLd}>
+    <Layout description="CXT2 makes Context Gateway: cited, guardrailed answers and security-scanned skills for AI agents, filtered to what each person and agent may read. Managed cloud or self-hosted." image="img/og/home.jpg" jsonLd={softwareLd}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <Link to="/changelog" className={styles.pill}><span>New in 0.14</span> Request Limits and Everyone for spaces <i aria-hidden="true">→</i></Link>
+            <Link to="/changelog" className={styles.pill}><span>New in 0.15</span> Skills registry with built-in security scanning <i aria-hidden="true">→</i></Link>
             <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
             <p className={styles.sub}>
-              Context Gateway sits between your agents and your documents. It answers with cited passages,
-              filtered to what each agent and the person it works for may read, and writes an audit line for every request.
+              Context Gateway sits between your agents and your knowledge. It answers with cited passages and serves your
+              organization's scanned skills, filtered to what each agent and the person it works for may read, with an audit line for every request.
             </p>
             <Actions center>
               <Button href={CONSOLE} size="lg">Start free</Button>

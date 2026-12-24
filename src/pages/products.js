@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import { Cloud, Server } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
-import { Actions, Button, Card, Check, Head, PageHero, Section, Soon } from '@site/src/components/site/ui';
+import { Actions, Button, Card, Check, Head, PageHero, Section } from '@site/src/components/site/ui';
 import { CONSOLE, CONTROL } from '@site/src/components/site/links';
 import { softwareLd } from '@site/src/components/site/structured';
 import styles from './inner.module.css';
@@ -17,7 +17,7 @@ const CLOUD = [
   ['Invite members; only the account owner manages billing', '/docs/cloud/organizations-and-plans'],
   ['Registered agents appear in your account\'s directory', null],
   ['We run, update and scale the gateway', null],
-  ['A skills registry on Standard and Ultimate', '/docs/cloud/skills', true],
+  ['A skills registry with security scanning, on Standard and Ultimate', '/docs/cloud/skills'],
 ];
 const SELF = [
   'One container image, with Docker, Docker Compose or Kubernetes',
@@ -35,7 +35,7 @@ const ROWS = [
   ['Organizations', 'Up to 3, each with its own plan', 'As many as you configure, nested'],
   ['Groups on space access', 'Your organization\'s groups, users and agents, or Everyone, picked from lists', 'Picked from lists, or typed as grants'],
   ['Guardrails', 'Request limits and a content chain per organization, within the plan; secret masking always on', 'One gateway-wide chain you configure'],
-  ['Skills registry', 'Standard and Ultimate; Ultimate adds intelligent features. Not on Basic', 'On by default', true],
+  ['Skills registry', 'Standard (50 skills, 200 MB) and Ultimate (500 skills, 2 GB, plus smart reviews). Not on Basic', 'On by default, no limits'],
   ['Modules and plugins', 'Chosen and installed by us', 'Installed by you, from the console or the image'],
   ['Intelligence features', 'Included on Ultimate', 'Optional, configured by you'],
   ['Limits', 'Set by your plan', 'Set by you'],
@@ -69,7 +69,7 @@ export default function Products() {
           </div>
           <Card>
             <h3 className={styles.cardTitle}>What you get</h3>
-            <ul className={styles.checks}>{CLOUD.map(([c, to, soon]) => <Check key={c}>{to ? <Link to={to}>{c}</Link> : c}{soon && <> <Soon /></>}</Check>)}</ul>
+            <ul className={styles.checks}>{CLOUD.map(([c, to]) => <Check key={c}>{to ? <Link to={to}>{c}</Link> : c}</Check>)}</ul>
           </Card>
         </div>
       </Section>
@@ -104,8 +104,8 @@ export default function Products() {
             <caption className="sr-only">Context Gateway Cloud compared with self-hosted</caption>
             <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col">Cloud</th><th scope="col">Self-hosted</th></tr></thead>
             <tbody>
-              {ROWS.map(([label, cloud, self, soon]) => (
-                <tr key={label}><th scope="row">{label}{soon && <> <Soon /></>}</th><td>{cloud}</td><td>{self}</td></tr>
+              {ROWS.map(([label, cloud, self]) => (
+                <tr key={label}><th scope="row">{label}</th><td>{cloud}</td><td>{self}</td></tr>
               ))}
             </tbody>
           </table>
