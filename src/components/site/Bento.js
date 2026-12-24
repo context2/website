@@ -5,7 +5,7 @@ import styles from './Bento.module.css';
 
 const DOCS = [
   ['service-deployment', 'engineering', true], ['payments-runbook', 'engineering', true], ['on-call-policy', 'company', true],
-  ['q3-forecast', 'finance', false], ['security-incident-review', 'engineering · acl', false],
+  ['q3-forecast', 'finance', false], ['security-incident-review', 'engineering, acl', false],
 ];
 
 function Tile({ area, i, icon: Icon, title, text, to, children }) {
@@ -58,7 +58,7 @@ export default function Bento() {
         text="Agents remember what a person tells them. Nobody else sees it, and forget removes it.">
         <div className={styles.memory}>
           <span className={styles.op}>remember</span><p>I deploy with canary releases</p>
-          <span className={styles.owner}><Agents size={13} /> dev-assistant · alice</span>
+          <span className={styles.owner}><Agents size={13} /> dev-assistant for alice</span>
         </div>
       </Tile>
 
@@ -76,7 +76,7 @@ export default function Bento() {
         <div className={styles.tree}>
           <span data-on><Network size={12} /> acme</span>
           <span data-on data-child>acme-eu</span>
-          <span><Lock size={11} /> globex · not found</span>
+          <span><Lock size={11} /> globex, not found</span>
         </div>
       </Tile>
 

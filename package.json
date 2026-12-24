@@ -4,7 +4,7 @@
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "start": "npm run sync && docusaurus start",
-    "build": "npm run sync && docusaurus build && node scripts/check-titles.mjs",
+    "build": "npm run sync && docusaurus build && node scripts/check-titles.mjs && node scripts/check-text.mjs",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear"
   },

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 // ASCII motion from the console (console/src/ui/Ascii.tsx): character fields in the accent gradient, paused off screen and still for reduced motion.
-const RAMP = ' .·:-=+*#%';
+const RAMP = ' ..:-=+*#%';
 
 function still() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
