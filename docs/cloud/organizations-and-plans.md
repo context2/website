@@ -29,7 +29,7 @@ Every organization has its own plan: Basic, Standard or Ultimate. The limits app
 | Connectors | File uploads | File uploads | Every connector |
 | Intelligence | No | No | Yes, 5,000 calls a day |
 
-A request over a limit is refused with `quota_exceeded` (HTTP 429, with `Retry-After`), and a feature the plan does not include with `plan_required` (HTTP 402). Both name the limit or feature and the plan. See [Plan and usage](plan-and-usage.md) for what each organization has used.
+A request over a limit is refused with `quota_exceeded` (HTTP 429, with `Retry-After`), and a feature the plan does not include with `plan_required` (HTTP 402). The message names the limit, such as `Your plan allows up to 3 spaces.`. An organization's admin can set tighter request limits; see [Organization guardrails](organization-guardrails.md). See [Plan and usage](plan-and-usage.md) for what each organization has used.
 
 ## Members
 

@@ -5,25 +5,27 @@ description: Set an organization's request limits and the checks that run on its
 
 On Context Gateway Cloud, each organization has its own guardrails. They apply only to that organization's own requests and content.
 
-## Who can change them
+## Where they are
 
-An organization's admin edits them on the **Guardrails** page, which opens **Request limits** and **Content chain**. Members see the settings read-only. Every change is recorded in the audit log.
+For a hosted organization, the console's **Controls** group holds two pages: **Guardrails**, with what always runs and the content chain, and **Request Limits**. An organization's admin changes them; members see them read-only and are asked to contact an admin. Every change is recorded in the audit log.
 
 ## Request limits
 
+The **Request Limits** page has two tabs. **Limits** is the form, and **Usage** shows today's use against each limit.
+
 | Limit | Applies to |
 |---|---|
-| Requests per minute | The organization, and each agent |
-| Tokens per day | Each agent |
-| Tokens per answer | Each answer |
-| Searches per day | The organization |
-| Limits for one agent | A single registered agent |
+| Requests per minute | The whole organization |
+| Requests per minute per agent | Each agent on its own |
+| Tokens per day per agent | The content each agent receives in a day |
+| Tokens per answer | The most content in one answer |
+| Searches per day | The whole organization |
 
-Each limit can be set at or below the plan, which is shown beside every field. A value above the plan is refused with "Your plan allows up to N.".
+A changed value saves by itself; there is no save button. Each limit can be set at or below the plan, which is shown beside the field, and a value above it is refused with "Your plan allows up to N.". **Reset** returns every limit to the plan's value.
 
 ## Content chain
 
-The admin picks which checks run on answers, in what order and with which settings:
+On the **Guardrails** page, the admin picks which checks run on answers, in what order and with which settings:
 
 - personal data masking
 - IP address masking

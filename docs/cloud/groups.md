@@ -25,6 +25,6 @@ Deleting a group takes it off the spaces and groups that name it. It is refused 
 
 ## What a hosted organization can pick
 
-On Context Gateway Cloud, a space's access lists offer only the organization's own groups, users and registered agents. There is no free text, no `*` and no roles, and the groups on an access token are only the organization's groups. A signed-in person always shows as `user:`, never `agent:`.
+On Context Gateway Cloud, a space's read and write lists offer the organization's own groups, users and registered agents, and **Everyone** (`*`). There is no free text and no `role:` grants, and the groups on an access token are only the organization's groups. A signed-in person always shows as `user:`, never `agent:`.
 
 Self-hosted installs also accept typed grants. See [Identity and access](../core-concepts/identity-and-access.md).

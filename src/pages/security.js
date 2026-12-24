@@ -40,7 +40,7 @@ const AREAS = [
       'Anything in another organization is invisible: not found, not listed and not counted.',
       'On the managed service, the organization is enforced on every call, and a token without one never gains wider access.',
       'A suspended organization refuses every call and keeps its data.',
-      'On the managed service, an access list offers only the organization\'s own groups, users and registered agents. There is no free text, no wildcard and no roles.',
+      'On the managed service, a space\'s read and write lists offer the organization\'s own groups, users and registered agents, and Everyone. There is no free text and no role grants.',
     ],
     doc: ['Organizations', '/docs/administrator/organizations'],
   },

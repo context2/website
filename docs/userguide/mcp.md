@@ -66,8 +66,9 @@ permission, which changes only spaces it may write to. They run the console's ow
 `read` and `write` take `"*"` for everyone, or `agent:<name>` (a registered agent), `user:<email>` or `group:<name>`.
 A customer of a hosted gateway names only its own groups, people and registered agents, or `"*"`. A `source` is what the
 console's space form saves, such as `{"type": "github", "repo": "acme/docs", "token": "env:GITHUB_TOKEN"}`; secrets are
-only ever `env:` references. On a hosted gateway a customer cannot save tokens yet or connect a folder on the gateway,
-so it connects sources that need neither. Connecting a source that cannot start (a missing setting) fails at once, and
+only ever `env:` references. On a hosted gateway a customer cannot save tokens yet, connect a folder on the gateway or connect a source that
+reads one of the gateway's environment variables, so it connects sources that need none of these; testing a source also
+checks the plan's connectors. Connecting a source that cannot start (a missing setting) fails at once, and
 a connected space syncs in the background.
 
 `augment`, `ask_table`, `health` and `usage` are not MCP tools. For `expand`, `diversity` and `max_per_document`, use [REST](rest.md).

@@ -1,14 +1,15 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import { usePluginData } from '@docusaurus/useGlobalData';
-import { Guardrails, Plans, Refresh, Users } from './icons';
+import { Code, Guardrails, Plans, Refresh, Users } from './icons';
 import styles from './WhatsNew.module.css';
 
 const ITEMS = [
-  [Users, '0.14.0', 'Groups', 'Group users, agents and other groups, nest them five levels deep, and pick them for read and write on a space.', '/docs/cloud/groups'],
-  [Guardrails, '0.14.1', 'Guardrails per organization', 'Request limits at or below the plan, and a content chain you order and switch on or off. Secret masking and access checks always run.', '/docs/cloud/organization-guardrails'],
-  [Plans, '0.14.0', 'Plan and usage', 'Each organization shows what it used against every limit of its plan, as plain figures.', '/docs/cloud/plan-and-usage'],
-  [Refresh, '0.14.0', 'Live updates', 'Console pages refresh by themselves when spaces, members, usage or plans change.', '/docs/cloud/live-updates'],
+  [Plans, '0.14.8', 'Request Limits saves itself', 'Set each limit at or below the plan and it is saved; the Usage tab shows today\'s use against each one.', '/docs/cloud/organization-guardrails'],
+  [Guardrails, '0.14.5', 'A Controls group', 'Guardrails and Request Limits sit together in the console, with the content chain and what always runs.', '/docs/cloud/organization-guardrails'],
+  [Users, '0.14.12', 'Everyone for spaces', 'A hosted organization can let Everyone read or write a space, beside its own groups, people and agents.', '/docs/cloud/groups'],
+  [Code, '0.14.11', 'Safer MCP tools', 'Space and source tools run under the tool deadline, refuse folders and environment variables of the gateway, and explain plan limits plainly.', '/docs/userguide/mcp'],
+  [Refresh, '0.14.0', 'Groups and live updates', 'Nested groups of users and agents for space access, and console pages that refresh by themselves.', '/docs/cloud/groups'],
 ];
 const day = (iso) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '');
 
@@ -21,7 +22,7 @@ export default function WhatsNew() {
       <div className={styles.head}>
         <div>
           <p className={styles.label}>What is new</p>
-          <h2 id="new" className={styles.title}>Groups, organization guardrails and live consoles.</h2>
+          <h2 id="new" className={styles.title}>Controls for every organization, and safer MCP tools.</h2>
         </div>
         {latest && (
           <Link to="/changelog" className={styles.latest}>

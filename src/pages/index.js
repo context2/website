@@ -64,7 +64,7 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <Link to="/changelog" className={styles.pill}><span>New in 0.14</span> Groups and organization guardrails <i aria-hidden="true">→</i></Link>
+            <Link to="/changelog" className={styles.pill}><span>New in 0.14</span> Request Limits and Everyone for spaces <i aria-hidden="true">→</i></Link>
             <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
             <p className={styles.sub}>
               Context Gateway sits between your agents and your documents. It answers with cited passages,

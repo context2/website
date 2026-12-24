@@ -11,7 +11,7 @@ import styles from './inner.module.css';
 const CLOUD = [
   ['Up to 3 organizations, each with its own plan', '/docs/cloud/organizations-and-plans'],
   ['Groups of users, agents and sub-groups for space access', '/docs/cloud/groups'],
-  ['Request limits and a content chain for each organization', '/docs/cloud/organization-guardrails'],
+  ['Request limits that save by themselves, and a content chain, per organization', '/docs/cloud/organization-guardrails'],
   ['Plan and usage for each organization, as plain figures', '/docs/cloud/plan-and-usage'],
   ['Console pages that update by themselves', '/docs/cloud/live-updates'],
   ['Invite members; only the account owner manages billing', '/docs/cloud/organizations-and-plans'],
@@ -32,7 +32,7 @@ const ROWS = [
   ['How people sign in', 'A CXT2 account', 'Your OpenID Connect provider'],
   ['Connectors', 'File uploads on Basic and Standard; every connector on Ultimate', 'Every connector'],
   ['Organizations', 'Up to 3, each with its own plan', 'As many as you configure, nested'],
-  ['Groups on space access', 'Your organization\'s groups, users and agents, picked from lists', 'Picked from lists, or typed as grants'],
+  ['Groups on space access', 'Your organization\'s groups, users and agents, or Everyone, picked from lists', 'Picked from lists, or typed as grants'],
   ['Guardrails', 'Request limits and a content chain per organization, within the plan; secret masking always on', 'One gateway-wide chain you configure'],
   ['Modules and plugins', 'Chosen and installed by us', 'Installed by you, from the console or the image'],
   ['Intelligence features', 'Included on Ultimate', 'Optional, configured by you'],
