@@ -4,7 +4,6 @@
 .section { position: relative; padding: var(--section) 0; }
 .section + .section { border-top: 1px solid var(--c-border); }
 .subtle { background: var(--c-subtle); }
-.grid { background-color: var(--c-subtle); background-image: linear-gradient(var(--c-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid-line) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; }
 .tight { padding: var(--s-8) 0; }
 
 .head { max-width: 720px; margin-bottom: var(--s-6); }
@@ -39,7 +38,7 @@
 .check.off { color: var(--c-faint); }
 .check.off svg { color: var(--c-faint); }
 
-.pageHero { padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0 var(--s-6); border-bottom: 1px solid var(--c-border); background-color: var(--c-subtle); background-image: linear-gradient(var(--c-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid-line) 1px, transparent 1px); background-size: 56px 56px; background-position: center -1px; }
+.pageHero { padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0 var(--s-6); border-bottom: 1px solid var(--c-border); background-color: var(--c-bg); background-image: radial-gradient(60% 120% at 12% 0%, color-mix(in srgb, var(--c-blue) 16%, transparent), transparent 70%), radial-gradient(50% 100% at 92% 0%, color-mix(in srgb, var(--c-mint) 14%, transparent), transparent 70%); }
 .pageHero .head { margin-bottom: 0; }
 .pageHero + .section { border-top: 0; }
 
@@ -53,3 +52,6 @@
 .prose a { color: var(--c-link); }
 .prose code { padding: .1em .35em; border-radius: var(--r-chip); background: var(--c-raised); font-family: var(--font-mono); font-size: .86em; }
 .fill { padding: 0 .25em; border-radius: 4px; background: color-mix(in srgb, var(--c-warn) 18%, transparent); color: var(--c-title); font-weight: 500; }
+
+/* A dark band in either theme, for the sections that should stand out */
+.dark { --c-bg: #05060a; --c-card: #0d0f16; --c-subtle: #0a0c12; --c-border: #1d2130; --c-line: #2a2f42; --c-line-hover: #4a516b; --c-title: #fff; --c-text: #ededef; --c-muted: #a1a8bd; --c-accent: #00fabe; --c-link: #9db4ff; --c-deny: rgb(248 113 113); --c-from: #2f55ff; --c-mid: #2fb7e8; --c-to: #5ff2b0; --c-gradient: linear-gradient(90deg, #2f55ff, #2fb7e8 55%, #5ff2b0); background: radial-gradient(60% 80% at 50% 0%, rgb(0 68 244 / 28%), transparent 70%), #05060a; color: var(--c-text); }

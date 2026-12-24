@@ -8,7 +8,7 @@ import Bento from '@site/src/components/site/Bento';
 import HowItWorks from '@site/src/components/site/HowItWorks';
 import CodeTabs from '@site/src/components/site/CodeTabs';
 import UseCaseList from '@site/src/components/site/UseCaseList';
-import { AsciiField } from '@site/src/components/Ascii';
+import Guardrails from '@site/src/components/site/Guardrails';
 import { Cloud, Server } from '@site/src/components/site/icons';
 import { CONSOLE } from '@site/src/components/site/links';
 import { softwareLd } from '@site/src/components/site/structured';
@@ -61,16 +61,15 @@ export default function Home() {
   return (
     <Layout description="CXT2 makes Context Gateway: cited, guardrailed answers for AI agents from your own documents, filtered to what each person and agent may read. Managed cloud or self-hosted." image="img/og/home.jpg" jsonLd={softwareLd}>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={styles.field} aria-hidden="true"><AsciiField variant="wave" cols={150} rows={26} fps={10} /></div>
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <Link to="/changelog" className={styles.pill}><span>New in 0.12</span> Child organizations and invites <i aria-hidden="true">→</i></Link>
-            <h1 id="hero-title" className={styles.title}>Context for AI agents that respects who is asking.</h1>
+            <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
             <p className={styles.sub}>
               Context Gateway sits between your agents and your documents. It answers with cited passages,
               filtered to what each agent and the person it works for may read, and writes an audit line for every request.
             </p>
-            <Actions>
+            <Actions center>
               <Button href={CONSOLE} size="lg">Start free</Button>
               <Button to="/docs/get-started/quickstart" variant="secondary" size="lg">Quickstart</Button>
             </Actions>
@@ -81,6 +80,17 @@ export default function Home() {
             </dl>
           </div>
           <div className={styles.demo}><HeroDemo /></div>
+        </Container>
+      </section>
+
+      <section className={styles.stats} aria-label="At a glance">
+        <Container>
+          <dl>
+            <div><dt>{connectorCount}+</dt><dd>connectors for the sources you already use</dd></div>
+            <div><dt>3</dt><dd>protocols on one gateway: MCP, REST and A2A</dd></div>
+            <div><dt>0</dt><dd>unreadable documents that can change a result</dd></div>
+            <div><dt>1</dt><dd>hash-chained audit line for every request</dd></div>
+          </dl>
         </Container>
       </section>
 
@@ -99,6 +109,12 @@ export default function Home() {
           <p className={styles.aside}>Without it, every agent team rebuilds the same pieces, and each copy decides access a little differently. The gateway does it once, the same way for every agent and protocol.</p>
         </div>
         <Bento />
+      </Section>
+
+      <Section tone="dark" labelledBy="rails">
+        <Head id="rails" eyebrow="Guardrails" title="What a document says never becomes an order to your agent."
+          lead="Documents are untrusted input. Every passage is checked on the way out, so a leaked key, a planted instruction or a data-stealing link stops at the gateway." />
+        <Guardrails />
       </Section>
 
       <Section tone="subtle" labelledBy="how">

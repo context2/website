@@ -5,7 +5,7 @@ import { useColorMode } from '@docusaurus/theme-common';
 import * as Nav from '@radix-ui/react-navigation-menu';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Icons from './icons';
-import { ArrowRight, ChevronDown, Cloud, Marketplace, Menu, Moon, Plans, Server, Sun, X } from './icons';
+import { ArrowRight, Audit, ChevronDown, Cloud, Guardrails, Marketplace, Memory, Menu, Moon, Plans, Server, Spaces, Sun, X } from './icons';
 import { connectorCount } from './Marquee';
 import { useCases } from '@site/src/data/useCases';
 import Logo from './Logo';
@@ -19,6 +19,12 @@ const PRODUCTS = [
   [Plans, 'Pricing', 'From $0 a month per organization.', '/pricing'],
 ];
 const CASES = useCases.map((u) => [Icons[u.icon], u.name, u.tagline, `/use-cases/${u.slug}`]);
+const PLATFORM = [
+  [Guardrails, 'Guardrails', 'Redact secrets, flag injection.', '/docs/core-concepts/guardrails'],
+  [Spaces, 'Permissions', 'Access decided before ranking.', '/docs/core-concepts/identity-and-access'],
+  [Audit, 'Audit log', 'Hash-chained, one line a request.', '/docs/administrator/observability'],
+  [Memory, 'Memory', 'Per agent and per person.', '/docs/userguide/memory'],
+];
 const DRAWER = [['Products', PRODUCTS], ['Use cases', CASES]];
 const LINKS = [['Security', '/security'], ['Docs', '/docs/'], ['Company', '/company']];
 
@@ -78,6 +84,7 @@ export default function Header() {
   const current = (to) => (pathname === to.replace(/\/$/, '') || pathname.startsWith(to.replace(/\/$/, '') + '/') ? 'page' : undefined);
   return (
     <header className={styles.bar}>
+      <Link to="/changelog" className={styles.announce}><b>New in 0.12</b> Child organizations and invites <ArrowRight size={13} /></Link>
       <div className={styles.inner}>
         <Link to="/" className={styles.brand} aria-label="CXT2 home"><Logo /></Link>
 
@@ -88,11 +95,22 @@ export default function Header() {
                 Products <ChevronDown size={12} className={styles.caret} />
               </Nav.Trigger>
               <Nav.Content className={`${styles.content} ${styles.products}`} onKeyDown={moveFocus} onEscapeKeyDown={back('products')}>
+                <div>
+                <p className={styles.colLabel}>Products</p>
                 <ul className={styles.options}>
                   {PRODUCTS.map(([Icon, title, text, to]) => (
                     <Option key={to} icon={Icon} title={title} text={text} to={to} active={pathname === to.split('#')[0]} />
                   ))}
                 </ul>
+                </div>
+                <div>
+                <p className={styles.colLabel}>Platform</p>
+                <ul className={styles.options}>
+                  {PLATFORM.map(([Icon, title, text, to]) => (
+                    <Option key={to} icon={Icon} title={title} text={text} to={to} />
+                  ))}
+                </ul>
+                </div>
                 <div className={styles.feature}>
                   <p className={styles.featureLabel}>Get started</p>
                   <p className={styles.featureTitle}>Basic is $0 a month.</p>
@@ -110,6 +128,7 @@ export default function Header() {
                 Use cases <ChevronDown size={12} className={styles.caret} />
               </Nav.Trigger>
               <Nav.Content className={`${styles.content} ${styles.cases}`} onKeyDown={moveFocus} onEscapeKeyDown={back('use-cases')}>
+                <p className={styles.colLabel}>Built for</p>
                 <ul className={`${styles.options} ${styles.two}`}>
                   {CASES.map(([Icon, title, text, to]) => (
                     <Option key={to} icon={Icon} title={title} text={text} to={to} active={pathname === to} />

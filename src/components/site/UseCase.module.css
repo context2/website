@@ -1,4 +1,4 @@
-.hero { padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0 var(--s-6); border-bottom: 1px solid var(--c-border); background-color: var(--c-subtle); background-image: linear-gradient(var(--c-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid-line) 1px, transparent 1px); background-size: 64px 64px; background-position: center -1px; }
+.hero { padding: clamp(3rem, 2rem + 4vw, 5.5rem) 0 var(--s-6); border-bottom: 1px solid var(--c-border); background-color: var(--c-bg); background-image: radial-gradient(60% 120% at 12% 0%, color-mix(in srgb, var(--c-blue) 16%, transparent), transparent 70%), radial-gradient(50% 100% at 92% 0%, color-mix(in srgb, var(--c-mint) 14%, transparent), transparent 70%); }
 .crumbs { display: flex; gap: 8px; margin-bottom: var(--s-3); font-size: 13.5px; color: var(--c-faint); }
 .crumbs a { color: var(--c-muted); }
 .icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--c-border); border-radius: 12px; background: var(--c-card); color: var(--c-title); box-shadow: var(--c-shadow); }
@@ -20,7 +20,7 @@
 .side { min-width: 0; position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: var(--s-2); }
 .code :global(.theme-code-block) { margin: 0; border-radius: var(--r-card); background: var(--c-card); }
 
-.diagram { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.1fr) 24px minmax(0, 0.9fr); align-items: center; padding: 20px; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-card); background-image: radial-gradient(var(--c-grid-line) 1px, transparent 1px); background-size: 14px 14px; }
+.diagram { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.1fr) 24px minmax(0, 0.9fr); align-items: center; padding: 20px; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-card); }
 .col { display: grid; gap: 6px; min-width: 0; }
 .colLabel { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--c-faint); }
 .box, .check { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 7px 9px; border: 1px solid var(--c-border); border-radius: 8px; background: var(--c-bg); font-size: 12px; color: var(--c-title); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
