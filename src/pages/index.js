@@ -67,8 +67,8 @@ export default function Home() {
             <Link to="/changelog" className={styles.pill}><span>New in 0.15</span> Skills registry with built-in security scanning <i aria-hidden="true">→</i></Link>
             <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
             <p className={styles.sub}>
-              Context Gateway sits between your agents and your knowledge. It answers with cited passages and serves your
-              organization's scanned skills, filtered to what each agent and the person it works for may read, with an audit line for every request.
+              One gateway between your agents and your knowledge. Cited answers and scanned skills, limited to what each
+              person may read, with every request audited.
             </p>
             <Actions center>
               <Button href={CONSOLE} size="lg">Start free</Button>
