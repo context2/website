@@ -5,11 +5,10 @@
 .toggle button:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 0; }
 .canvas { width: 100%; }
 .svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
-.narrow { display: none; }
-.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; fill: var(--c-muted); }
-.title { font-size: 12.5px; font-weight: 500; fill: var(--c-muted); }
+.label { font-family: var(--font-mono); letter-spacing: .14em; fill: var(--c-muted); }
+.title { font-weight: 500; fill: var(--c-muted); }
 .node rect { fill: var(--c-card); stroke: var(--c-line); stroke-width: 1; }
-.node text { font-size: 14px; fill: var(--c-title); }
+.node text { fill: var(--c-title); }
 .icon { color: var(--c-muted); }
 .node.active rect { stroke: var(--c-blue); }
 .node.active .icon { color: var(--c-link); }
@@ -22,8 +21,3 @@
   .link.on { animation: travel 1.4s linear infinite; }
 }
 @keyframes travel { to { stroke-dashoffset: -20; } }
-@media (max-width: 760px) {
-  .wide { display: none; }
-  .narrow { display: block; }
-  .node text { font-size: 15px; }
-}
