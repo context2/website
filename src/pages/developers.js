@@ -1,0 +1,139 @@
+import React from 'react';
+import Link from '@docusaurus/Link';
+import Layout from '@site/src/components/site/Layout';
+import Feature from '@site/src/components/site/Feature';
+import List from '@site/src/components/site/List';
+import CodeTabs from '@site/src/components/site/CodeTabs';
+import { Actions, BoxLink, Button, CommandBox, Head, PageHero, Section } from '@site/src/components/site/ui';
+import { Code, Docs, Network, Server, Skills, Terminal } from '@site/src/components/site/icons';
+import { CONSOLE } from '@site/src/components/site/links';
+import { softwareLd } from '@site/src/components/site/structured';
+import inner from './inner.module.css';
+import styles from './developers.module.css';
+
+const ENDPOINTS = [
+  ['/mcp', 'Streamable HTTP with tools, resources and prompts: search, fetch_document, remember, recall, the skill tools and a cited answer prompt.'],
+  ['/cx/v1', 'REST with an OpenAPI 3.1 description: search, augment, documents, memories, skills and administration.'],
+  ['/a2a', 'JSON-RPC message/send with an agent card, so another agent can ask in plain language.'],
+];
+
+const TOOLS = [
+  ['list_skills, search_skills', 'Find the skills the caller may load.'],
+  ['get_skill, read_skill_file', 'Read a skill and the files it refers to.'],
+  ['sync_skills', 'Mirror the permitted skills, with only what changed.'],
+  ['use_skill prompt, skill:// resources', 'Load a skill straight into a conversation.'],
+];
+
+const CODE = [
+  {
+    label: 'MCP', file: 'mcp.json', language: 'json',
+    code: `{
+  "mcpServers": {
+    "context-gateway": {
+      "type": "http",
+      "url": "https://gateway.example.com/mcp",
+      "headers": { "Authorization": "Bearer <your key>" }
+    }
+  }
+}`,
+    note: 'A client without a key is sent to sign in, and then appears under Apps in the console.',
+  },
+  {
+    label: 'Search', file: 'POST /cx/v1/search', language: 'bash',
+    code: `curl -s https://gateway.example.com/cx/v1/search \\
+  -H "Authorization: Bearer $KEY" -H 'content-type: application/json' \\
+  -d '{"query": "how do I roll back a deployment?",
+       "spaces": ["engineering"], "top_k": 5, "token_budget": 2000}'`,
+    note: 'Results are filtered to what the caller may read before they are ranked.',
+  },
+  {
+    label: 'Memory', file: 'POST /cx/v1/memories', language: 'bash',
+    code: `curl -s https://gateway.example.com/cx/v1/memories -H "Authorization: Bearer $KEY" \\
+  -H 'content-type: application/json' -d '{"messages": "I deploy with canary releases"}'
+
+curl -s "https://gateway.example.com/cx/v1/memories?query=deploy&top_k=5" \\
+  -H "Authorization: Bearer $KEY"`,
+    note: 'A memory belongs to the exact agent and person in the key. Nobody else sees it.',
+  },
+  {
+    label: 'Skills', file: 'cx skills sync', language: 'bash',
+    code: `# Mirror the skills you may load into a local skills folder
+cx skills sync ./skills
+
+# Or fetch them as one zip with a lock file
+curl -s https://gateway.example.com/cx/v1/skills/bundle \\
+  -H "Authorization: Bearer $KEY" -o skills.zip`,
+    note: 'Only what changed is rewritten, so the folder stays in step with the registry.',
+  },
+];
+
+const DOCS = [
+  [Docs, 'Quickstart', 'Run the gateway, create a space and connect an agent.', '/docs/get-started/quickstart'],
+  [Code, 'REST API', 'Every endpoint, with requests and responses.', '/docs/reference/rest-api'],
+  [Terminal, 'Command line', 'The cx tool: sign-in links, skills sync and more.', '/docs/reference/cli'],
+  [Network, 'CXI specification', 'The open specification the gateway implements, under Apache 2.0.', '/docs/reference/specification'],
+  [Server, 'Install', 'Docker, Docker Compose, Kubernetes or from source.', '/docs/installation/overview'],
+  [Skills, 'Plugins', 'Write a connector, parser or guardrail of your own.', '/docs/developers/plugins'],
+];
+
+export default function Developers() {
+  return (
+    <Layout title="Developers" description="Connect agents to Context Gateway over MCP, REST and A2A, load shared skills, keep memory per person, and self-host the gateway." image="img/og/default.jpg" jsonLd={softwareLd}>
+      <PageHero eyebrow="Developers" title="Give your agents the same knowledge your people use."
+        lead="One gateway, three protocols, one set of permissions. Your agents search the same spaces people ask in the console, load the skills your organization publishes, and every call is in the audit log."
+        visual="traces-window" visualAlt="Traces in the console: requests by an agent, one opened to show a timeline of its steps."
+        overlay="connect" overlayAlt="The Connect page: name the agent and choose its access."
+        boxes={<><CommandBox command="docker run -p 8080:8080 ghcr.io/context2/cxt2/gateway:latest" label="Copy the docker command" /><BoxLink to="/docs/get-started/connect-an-agent" strong sub="Key, client, first answer">Connect an agent</BoxLink><BoxLink href={CONSOLE} sub="Hosted. Basic is $0 a month.">Start free</BoxLink></>} />
+
+      <Section labelledBy="endpoints-title" flush>
+        <div className={styles.endpoints}>
+          <div>
+            <Head id="endpoints-title" eyebrow="Protocols" title="MCP, REST and A2A, with the same key and the same rules." />
+            <ul className={styles.list}>
+              {ENDPOINTS.map(([path, text]) => <li key={path}><code>{path}</code><span>{text}</span></li>)}
+            </ul>
+          </div>
+          <CodeTabs tabs={CODE} />
+        </div>
+      </Section>
+
+      <Feature id="connect" eyebrow="Connect" title="Three steps from key to first answer."
+        shot="connect" alt="The Connect page, step one: name the agent and choose its access, from read only to everything short of admin."
+        lead="In the console, create a key and choose its access, pick a client, then copy a setup with the key filled in. Check the connection and try a prompt without leaving the page.">
+        <List items={[
+          ['Access presets.', 'Read only, read and write, builder or everything short of admin, with groups, expiry and limits under More options.'],
+          ['Acting for a person.', 'Pick the user an agent acts for; it then sees only what both may read.'],
+          ['Sign-in for desktop assistants.', 'Clients that support MCP sign-in need no key, and can be removed under Apps.'],
+        ]} />
+      </Feature>
+
+      <Section id="skills" labelledBy="skills-title">
+        <div className={styles.endpoints}>
+          <div>
+            <Head id="skills-title" eyebrow="Skills registry" title="Load your organization's skills over the connection you already have."
+              lead="Skills follow the Agent Skills format: a folder with a SKILL.md. They are versioned, checked before they are served and granted like spaces." />
+            <Actions><Button to="/products#skills" variant="secondary">How the registry works</Button></Actions>
+          </div>
+          <ul className={styles.tools}>
+            {TOOLS.map(([name, text]) => <li key={name}><code>{name}</code><span>{text}</span></li>)}
+          </ul>
+        </div>
+      </Section>
+
+      <Feature id="agents" reverse eyebrow="Observe" title="See what your agents did."
+        shot="traces-row" alt="A trace with a timeline of its steps, from the access check to the guardrail check."
+        lead="Every call is in the audit log without its content, and each request opens as a trace with a timeline of its steps.">
+        <List items={[
+          ['Agents page.', 'Each agent with its permissions, requests today and what it remembers.'],
+          ['Audit log.', 'Filter by who, operation, space and document, and export.'],
+          ['OpenTelemetry.', 'Self-hosted, send traces to your own collector.'],
+        ]} />
+      </Feature>
+
+      <Section labelledBy="docs-title">
+        <Head id="docs-title" eyebrow="Documentation" title="Where to go next." />
+        <div className={styles.docs}>{DOCS.map(([, title, text, to]) => <BoxLink key={title} to={to} sub={text}>{title}</BoxLink>)}</div>
+      </Section>
+    </Layout>
+  );
+}

@@ -1,6 +1,9 @@
 ---
 title: Installation overview
+description: Run Context Gateway yourself from source, with Docker Compose or on Kubernetes, and what to check before production.
 ---
+
+This section is for running Context Gateway yourself. To use the hosted service instead, start at [Context Gateway Cloud](../cloud/organizations-and-plans.md).
 
 Context Gateway is a Python application. It needs PostgreSQL with pgvector, external. Other components are opt-in.
 
@@ -25,7 +28,7 @@ Context Gateway is a Python application. It needs PostgreSQL with pgvector, exte
 
 ## The image
 
-`ghcr.io/context2/cxt2/gateway:<version>` is one self-contained image, tagged with the version (for example `0.7.8`), the minor (`0.7`) and `latest`, for `linux/amd64` and `linux/arm64`.
+`ghcr.io/context2/cxt2/gateway:<version>` is one self-contained image, tagged with the version (for example `0.17.1`), the minor (`0.17`) and `latest`, for `linux/amd64` and `linux/arm64`.
 
 - It runs the gateway plus Valkey, NATS, Open Policy Agent and, when `OTLP_ENDPOINT` is set, the OpenTelemetry Collector. Those listen on `127.0.0.1` only and are started by an entrypoint under `tini`. If any process exits, the container exits with its code, so the orchestrator restarts it.
 - It runs as non-root uid 10001 and works with a read-only root filesystem. It writes only to `/data` and `/tmp`.
@@ -114,5 +117,7 @@ Run one replica per bucket. Replicas sharing a bucket overwrite each other's fil
 - The gateway signs its own tokens, and anyone who can read its key set can mint them. Keep the key in a secret and share it between replicas. Set up [single sign-on](../administrator/console.md#sign-in) for people. See [Identity](../administrator/identity-provider.md).
 - Provide PostgreSQL with pgvector. See [Storage](../administrator/storage.md).
 - Review guardrails and limits. See [Guardrails](../administrator/guardrails.md) and [Limits](../administrator/limits.md).
+- Serve it over HTTPS, behind a proxy or ingress that terminates TLS, and set `identity.resource` to the public `https` address.
+- Plan for data at rest. The gateway does not encrypt what it stores: PostgreSQL holds documents, chunks and vectors, and `/data` (or the bucket) holds uploads, the audit log, console settings and the signing keys. Whether that is encrypted depends on the disks, the database service and the bucket you provide, so turn encryption on there if you need it.
 
 Context Gateway is before 1.0, so APIs and configuration may change.

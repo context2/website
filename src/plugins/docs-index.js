@@ -14,12 +14,14 @@ module.exports = function docsIndex(context) {
   return {
     name: 'docs-index',
     async contentLoaded({ actions }) {
-      const sections = sidebars.docs.map((root) => {
+      // Only the areas with a landing page; loose pages and nested groups are flattened into their area
+      const flat = (items) => items.flatMap((item) => (typeof item === 'string' ? [item] : item.items ? flat(item.items) : item.id ? [item.id] : []));
+      const sections = sidebars.docs.filter((root) => root && root.link && root.link.slug).map((root) => {
         const key = root.link.slug.slice(1);
         const groups = [{ label: null, pages: [] }];
         root.items.forEach((item) => {
           if (typeof item === 'string') groups[0].pages.push(page(item));
-          else groups.push({ label: item.label, pages: item.items.map(page) });
+          else if (item.items) groups.push({ label: item.label, pages: flat(item.items).map(page) });
         });
         return { key, title: root.label, text: root.link.description, to: `/docs${root.link.slug}`, groups: groups.filter((g) => g.pages.length) };
       });

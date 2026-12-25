@@ -86,7 +86,7 @@ Connectors, discovery, parsers and LLM plugins never call cloud metadata or link
 
 ## Change in the console
 
-The Guardrails page shows the layers every request passes and the Content Chain as it runs, read-only. Manage Guardrails (from that page) orders the chain, removes guardrails and has a searchable list of every available guardrail with a switch. Saving applies at once, and the saved chain replaces `pipeline.guardrails` at startup. A guardrail that needs a module or a setting stays off until it is available. The Request Limits layer has an Edit settings button, described in [Console](console.md#guardrails-and-security).
+The Guardrails page shows the layers every request passes and the Content chain as it runs, read-only, with the Always on checks. **Manage guardrails** (from that page) orders the chain, removes guardrails and has a searchable list of every available guardrail with a switch. Saving applies at once, and the saved chain replaces `pipeline.guardrails` at startup. A guardrail that needs a module or a setting stays off until it is available. The request layer has an **Edit settings** button for requests per minute, tokens per day and the shared counter store, described in [Console](console.md#guardrails-and-security). On a hosted gateway each organization has its own content chain and limits instead; see [Organization guardrails](../cloud/organization-guardrails.md). Checks on skills are on the [Skill security](skill-security.md) page.
 
 | Endpoint | Purpose |
 |---|---|
@@ -95,7 +95,7 @@ The Guardrails page shows the layers every request passes and the Content Chain 
 
 ### Templates
 
-Not sure what to turn on? The Templates menu on Manage Guardrails starts with ready-made chains, redaction first and flags after. Preview one, apply it, then change it as you like. A template that needs a module says which. Save the chain in use as a template of your own, and delete it later (`POST` and `DELETE /cx/v1/admin/console/guardrails/templates`). A space's Guardrails tab applies a template to that space alone.
+Not sure what to turn on? The Templates menu on Manage guardrails starts with ready-made chains, redaction first and flags after. Preview one, apply it, then change it as you like. A template that needs a module says which. Save the chain in use as a template of your own, and delete it later (`POST` and `DELETE /cx/v1/admin/console/guardrails/templates`). A space's Guardrails tab applies a template to that space alone.
 
 | Template | For | Chain |
 |---|---|---|

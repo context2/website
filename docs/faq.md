@@ -1,12 +1,13 @@
 ---
 title: FAQ
+description: Answers to common questions about using, hosting, securing and extending Context Gateway.
 ---
 
 ## General
 
 ### What is Context Gateway?
 
-A service that answers AI agents' knowledge requests with cited, permission-filtered, guardrailed passages sized to a token budget, and keeps per-user memory. See the [introduction](introduction.md).
+One place for a company's knowledge. People collect documents into spaces, search them, share them and publish skills in the console. Agents and assistants use the same spaces and skills, with the same permissions, and get cited, permission-filtered, guardrailed passages sized to a token budget. See the [introduction](introduction.md).
 
 ### What is CXI?
 
@@ -24,6 +25,24 @@ The code is proprietary: CXT2 keeps all rights, and the [license](https://github
 
 No. It runs behind one, or on its own. Its chat passthrough adds context and forwards to a single configured upstream.
 
+## Using it
+
+### Do I need to be technical to use it?
+
+No. In the console you upload files, search in the Playground, share spaces and connect a desktop assistant by signing in. See [Use Context Gateway](use/find-your-way.md).
+
+### Can an assistant see documents I cannot?
+
+No. An assistant that signed in as you sees only what you may read. An agent acting for you sees only what both it and you may read.
+
+### Who can see my searches?
+
+An organization's admins see in the audit log who searched and which spaces and documents were involved. The words of the question and the content returned are never recorded.
+
+### What is the difference between Context Gateway Cloud and self-hosting?
+
+Context Gateway Cloud is run by CXT2: you sign up at [console.cxt2.xyz](https://console.cxt2.xyz), and each organization has a plan. Self-hosting means you run the software with Docker Compose or Kubernetes, with no plans. See [Organizations and plans](cloud/organizations-and-plans.md) and [Installation](installation/overview.md).
+
 ## Setup
 
 ### Do I need an LLM or an external service?
@@ -32,7 +51,7 @@ It needs PostgreSQL with pgvector, which can run on your own host or a managed s
 
 ### Which gateways work with it?
 
-Any that can proxy MCP or HTTP and forward the caller's token. The repository includes stacks for agentgateway, Kong and WSO2 AI Gateway. See [AI gateways](userguide/ai-gateways.md).
+Any that can proxy MCP or HTTP and forward the caller's token. The repository includes stacks for agentgateway, Kong and one more AI gateway. See [AI gateways](userguide/ai-gateways.md).
 
 ### Which stores are supported?
 
@@ -66,11 +85,15 @@ A person whose single sign-on provider gives them the role `admin`, or a token m
 
 ### Do guardrails stop prompt injection?
 
-No. They flag and sanitise what they recognise, and adaptive attacks evade detectors. Treat retrieved text as untrusted and control data flow in your agent. See [Guardrails](core-concepts/guardrails.md#building-agents-on-cx).
+No. They flag and sanitise what they recognise, and adaptive attacks evade detectors. Treat retrieved text as untrusted and control data flow in your agent. See [Guardrails](core-concepts/guardrails.md#building-agents-on-retrieved-content).
 
 ### Are secrets removed from the index?
 
 Secrets redaction runs on text as it is returned. The store holds the source text, so protect the store and the audit log like the sources themselves.
+
+### Is my data encrypted?
+
+Traffic to Context Gateway Cloud uses HTTPS. The gateway itself does not encrypt what it stores: whether stored data is encrypted depends on the disks, database and bucket it runs on. On a self-hosted gateway, that is the storage you provide. The boundary between organizations is enforced on every request, secret masking always runs on answers, and skills are checked before agents load them.
 
 ### Does the audit log contain content or queries?
 

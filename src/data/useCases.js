@@ -1,6 +1,52 @@
 // The use case pages. Every claim and snippet here is from the documentation in docs/; keep them in step.
 const useCases = [
   {
+    slug: 'team-knowledge',
+    tagline: 'Ask your own documents',
+    name: 'Team knowledge',
+    icon: 'Ask',
+    title: 'A team knowledge base people can ask in plain language',
+    short: 'Upload the handbook, runbooks and policies, share them in spaces, and let people ask.',
+    scenario: 'A team keeps its handbook, runbooks and policies in files spread over several drives. New people ask the same questions every week, and the answers live in a few people\'s heads.',
+    problem: 'A shared drive finds files, not answers. An assistant with every file pasted in answers everyone from everything, including documents some of them should not see.',
+    steps: [
+      ['Make a space and add documents', 'Create a space in the console and upload files, or connect a source. Each document keeps who may read it.'],
+      ['Share it with the right people', 'Name the groups, people and agents that may read and write the space. Nobody else sees it, or knows it is there.'],
+      ['Ask in the Playground', 'People type a question and get the passages that answer it, with the document and space each one came from.'],
+      ['See why these results', 'Insights under the results show which spaces were searched and why, and how many passages access rules held back.'],
+    ],
+    diagram: { sources: ['Handbook', 'Runbooks', 'Policies'], checks: ['Space readers', 'Document access', 'Sources shown'], client: 'People in the console' },
+    shot: { name: 'playground-results', alt: 'Playground results with four cited passages for the question how do I roll back a deployment, each with its space and document.' },
+    features: [['Spaces and documents', '/docs/use/spaces-and-documents'], ['Share a space', '/docs/use/share-a-space'], ['Ask in the Playground', '/docs/use/ask-in-the-playground'], ['Groups', '/docs/cloud/groups']],
+    plugins: ['connector-upload', 'connector-google-drive', 'connector-confluence', 'connector-sharepoint', 'connector-notion', 'guardrail-pii-redaction'],
+  },
+  {
+    slug: 'shared-skills',
+    tagline: 'Instructions everyone reuses',
+    name: 'Shared skills',
+    icon: 'Skills',
+    title: 'Shared skills that every permitted agent loads the same way',
+    short: 'Publish instructions once, check them before they are served, version them and choose who may use them.',
+    scenario: 'Several teams use assistants for the same jobs: release notes, refund replies, filling in forms. Each person keeps a private copy of the instructions, and the copies drift apart.',
+    problem: 'Instructions pasted into each assistant cannot be updated in one place, nobody checks them for secrets or risky commands, and nobody knows who uses which version.',
+    steps: [
+      ['Publish once', 'Write a skill in the console, upload a folder or zip, or import a GitHub or GitLab folder. Publishing the same content again adds nothing new.'],
+      ['Check before serving', '33 checks read every version before an agent can load it: secrets, hidden text, orders to agents, risky commands, encoded payloads and more. A blocked version is never served.'],
+      ['Choose who may use it', 'Grant a skill to everyone, groups, people or agents in your organization. Another organization never sees it.'],
+      ['Load it over MCP', 'Agents list, search and read skills over the MCP connection they already use, or mirror them into a local folder with cx skills sync.'],
+    ],
+    diagram: { sources: ['SKILL.md', 'Scripts', 'References'], checks: ['33 checks', 'Access grants', 'Numbered versions'], client: 'Agents over MCP' },
+    shot: { name: 'skill-security', alt: 'The Security tab of the pdf-forms skill, with a Warning result and three findings linked to their file and line.' },
+    snippet: {
+      title: 'Terminal',
+      language: 'bash',
+      code: `# Mirror the skills you may load into a local folder
+cx skills sync ./skills`,
+    },
+    features: [['Publish a skill', '/docs/use/publish-a-skill'], ['Skill security', '/docs/administrator/skill-security'], ['Connect an assistant', '/docs/use/connect-an-assistant']],
+    plugins: [],
+  },
+  {
     slug: 'support-agents',
     tagline: 'Answers scoped to each customer',
     name: 'Support agents',

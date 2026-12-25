@@ -1,58 +1,65 @@
-/* CXT2 design tokens, taken from the Context Gateway console so the site, the docs and the product read as one brand. */
+/* CXT2 design tokens: a near-black canvas, hairline borders, small radii, the logo's electric blue and mint. Shared by the site and the docs. */
 :root {
-  /* Colour: neutral greys, an ink action colour and the logo's blue and mint */
-  --c-bg: #ffffff;
-  --c-subtle: #f6f6f7;
+  /* Colour (light theme) */
+  --c-bg: #fbfbfc;
+  --c-subtle: #f3f4f6;
   --c-card: #ffffff;
-  --c-raised: #ececef;
-  --c-inset: #f6f6f7;
-  --c-border: #ececee;
-  --c-line: #dcdce0;
-  --c-line-hover: #b9b9c0;
-  --c-title: #0a0a0b;
-  --c-text: #18181b;
-  --c-muted: #5d5d66;
-  --c-faint: #6e6e78;
-  --c-link: #2f55d4;
-  --c-accent: #0044f4;
-  --c-blue: #0044f4;
-  --c-mint: #00fabe;
-  --c-hot: #ecf2ff;
+  --c-raised: #eceef1;
+  --c-inset: #f3f4f6;
+  --c-border: #e3e5e9;
+  --c-line: #d6d9df;
+  --c-line-hover: #aeb3bc;
+  --c-grid: rgb(10 12 16 / 7%);
+  --c-title: #0a0b0d;
+  --c-text: #1d1f23;
+  --c-muted: #555a64;
+  --c-faint: #676c76;
+  --c-link: #1f4fe0;
+  --c-accent: #1f4fe0;
+  --c-blue: #1f4fe0;
+  --c-blue-soft: rgb(31 79 224 / 10%);
+  --c-mint: #00a07a;
+  --c-mint-text: #00795c;
+  --c-hot: #ecf1ff;
   --c-hot-text: #10245c;
-  --c-btn: #0a0a0b;
-  --c-btn-hover: #2a2a2e;
+  --c-btn: #0a0b0d;
+  --c-btn-hover: #2a2c31;
   --c-btn-text: #ffffff;
-  --c-btn-soft: #f2f2f4;
-  --c-ring: rgb(10 10 11 / 20%);
-  --c-ok: rgb(22 163 74);
-  --c-warn: rgb(202 138 4);
-  --c-deny: rgb(220 38 38);
-  --c-from: #1735f4;
+  --c-btn-soft: #eef0f3;
+  --c-ring: #1f4fe0;
+  --c-ok: rgb(21 128 61);
+  --c-warn: rgb(161 98 7);
+  --c-deny: rgb(185 28 28);
+  --c-from: #1f4fe0;
   --c-mid: #0284c7;
-  --c-to: #059669;
+  --c-to: #00a07a;
   --c-gradient: linear-gradient(90deg, var(--c-from), var(--c-mid) 55%, var(--c-to));
-  --c-grid-line: rgb(10 10 11 / 5%);
-  --c-shadow: 0 1px 2px rgb(10 10 11 / 4%), 0 8px 24px -12px rgb(10 10 11 / 12%);
-  --c-shadow-lg: 0 24px 64px -24px rgb(10 10 11 / 22%);
+  --c-grid-line: var(--c-grid);
+  --c-shadow: 0 1px 2px rgb(10 12 16 / 5%), 0 10px 30px -14px rgb(10 12 16 / 16%);
+  --c-shadow-lg: 0 30px 80px -30px rgb(10 12 16 / 30%), 0 2px 6px rgb(10 12 16 / 6%);
+  --c-streak-a: rgb(31 79 224 / 42%);
+  --c-streak-b: rgb(0 190 150 / 34%);
+  --c-streak-c: rgb(120 160 255 / 22%);
+  --c-dither: rgb(255 255 255 / 55%);
 
-  /* Type: Inter for text, JetBrains Mono for code, a fluid scale from 360px to 1440px */
-  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  /* Type: Geist for text, Geist Mono for code and labels, a fluid scale from 360px to 1440px */
+  --font-sans: 'Geist Variable', Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --t-xs: 0.75rem;
   --t-sm: 0.8125rem;
   --t-base: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
   --t-md: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --t-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --t-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   --t-xl: clamp(1.375rem, 1.22rem + 0.7vw, 1.75rem);
-  --t-2xl: clamp(1.75rem, 1.45rem + 1.35vw, 2.625rem);
-  --t-3xl: clamp(2.25rem, 1.7rem + 2.5vw, 4rem);
-  --lh-tight: 1.08;
-  --lh-snug: 1.3;
+  --t-2xl: clamp(1.4rem, 0.03rem + 2.7vw, 2.45rem);
+  --t-3xl: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  --lh-tight: 1;
+  --lh-snug: 1.25;
   --lh-body: 1.6;
-  --track-tight: -0.035em;
-  --track-snug: -0.02em;
+  --track-tight: -0.045em;
+  --track-snug: -0.025em;
 
-  /* Space: an 8px grid */
+  /* Space: an 8px rhythm */
   --s-1: 0.5rem;
   --s-2: 1rem;
   --s-3: 1.5rem;
@@ -62,49 +69,62 @@
   --s-8: 4rem;
   --s-10: 5rem;
   --s-12: 6rem;
-  --section: clamp(4rem, 2.8rem + 5vw, 7.5rem);
-  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --max: 1200px;
+  --section: clamp(3.5rem, 2rem + 4vw, 6rem);
+  --gutter: clamp(1rem, 4.45vw, 4rem);
+  --max: 1312px;
+  /* Inner padding of every cell, card and column that sits against a line */
+  --cell: 32px;
 
   /* Shape and motion */
-  --r-chip: 6px;
-  --r-control: 10px;
-  --r-card: 16px;
-  --r-panel: 20px;
+  --r-chip: 4px;
+  --r-control: 6px;
+  --r-card: 8px;
+  --r-panel: 8px;
   --r-pill: 999px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --nav-h: 3.5rem;
+  --nav-h: 4rem;
 }
 
 html[data-theme='dark'] {
-  --c-bg: #000000;
-  --c-subtle: #0b0b0c;
-  --c-card: #0f0f11;
-  --c-raised: #141416;
-  --c-inset: #0b0b0c;
-  --c-border: #1d1d21;
-  --c-line: #2a2a30;
-  --c-line-hover: #45454d;
-  --c-title: #ffffff;
-  --c-text: #ededef;
-  --c-muted: #a1a1aa;
-  --c-faint: #8b8b93;
-  --c-link: #9db4ff;
-  --c-accent: #00fabe;
-  --c-hot: #10202a;
-  --c-hot-text: #a9bfe8;
-  --c-btn: #f4f4f5;
-  --c-btn-hover: #ffffff;
-  --c-btn-text: #0a0a0b;
-  --c-btn-soft: #17171a;
-  --c-ring: rgb(255 255 255 / 28%);
+  --c-bg: #050607;
+  --c-subtle: #090a0c;
+  --c-card: #0c0d10;
+  --c-raised: #14161a;
+  --c-inset: #090a0c;
+  --c-border: #1c1f24;
+  --c-line: #262a31;
+  --c-line-hover: #434852;
+  --c-grid: rgb(255 255 255 / 7%);
+  --c-title: #fafafa;
+  --c-text: #e6e7e9;
+  --c-muted: #a3a7af;
+  --c-faint: #8d929b;
+  --c-link: #93b2ff;
+  --c-accent: #3d6bff;
+  --c-blue: #3d6bff;
+  --c-blue-soft: rgb(61 107 255 / 14%);
+  --c-mint: #2ff5c4;
+  --c-mint-text: #5ff7cf;
+  --c-hot: #0e1626;
+  --c-hot-text: #b8c9f2;
+  --c-btn: #ffffff;
+  --c-btn-hover: #e6e7e9;
+  --c-btn-text: #050607;
+  --c-btn-soft: #15171b;
+  --c-ring: #93b2ff;
   --c-ok: rgb(74 222 128);
   --c-warn: rgb(250 204 21);
   --c-deny: rgb(248 113 113);
-  --c-from: #2f55ff;
+  --c-from: #3d6bff;
   --c-mid: #2fb7e8;
-  --c-to: #5ff2b0;
-  --c-grid-line: rgb(255 255 255 / 6%);
-  --c-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 60%);
-  --c-shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 80%);
+  --c-to: #2ff5c4;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 50%), 0 10px 30px -14px rgb(0 0 0 / 70%);
+  --c-shadow-lg: 0 40px 100px -30px rgb(0 0 0 / 90%), 0 0 0 1px rgb(255 255 255 / 3%);
+  --c-streak-a: rgb(61 107 255 / 62%);
+  --c-streak-b: rgb(47 245 196 / 40%);
+  --c-streak-c: rgb(140 175 255 / 34%);
+  --c-dither: rgb(0 0 0 / 55%);
 }
+
+@media (max-width: 1024px) { :root { --cell: 24px; } }
+@media (max-width: 560px) { :root { --cell: 20px; } }

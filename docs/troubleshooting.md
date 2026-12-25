@@ -1,6 +1,9 @@
 ---
 title: Troubleshooting
+description: Find the cause of authentication, access, search, ingestion, plan, skills and installation problems.
 ---
+
+Using the console? Each page of [Use Context Gateway](use/find-your-way.md) ends with the common problems for that task. This page is for developers and administrators.
 
 Errors are RFC 9457 problem details with a `code` and a `request_id`. Use the `request_id` to find the matching audit record in `storage.audit` (default `.contextgw/audit.jsonl`). The full list is in [Flags and errors](reference/flags-and-errors.md).
 
@@ -118,6 +121,18 @@ Settings changed in the console are saved in the data directory (spaces in `.con
 | Health shows `events: connecting` | NATS is unreachable. Search keeps working and events resume when it returns |
 | `/cx/v1/health/ready` answers 503 | PostgreSQL is unreachable; the body says which. Check `DB_DSN` |
 | A document is found by keyword but never by meaning | Its vector is missing. Run `cx store check --repair` |
+
+## Plans, skills and sign-in
+
+| Symptom | Cause and fix |
+|---|---|
+| `quota_exceeded` (429), "Your plan allows up to N ..." | A hosted organization reached a plan limit. `Retry-After` says when a daily or per-minute limit frees up. Held amounts (spaces, documents, tokens, skills) free up only when something is removed or the plan changes |
+| `plan_required` (402), such as "Skills are on the Standard plan and above." | The organization's plan does not include the feature |
+| "You can create up to 3 organizations." | The account's organization cap, `identity.sso.tenants.max_orgs` |
+| `get_skill` refuses a version: "This version is blocked by a security check." | The version is quarantined. See its findings in the console, fix them and publish again, or accept a finding with a reason. See [Skill security](administrator/skill-security.md) |
+| An agent lists no skills | `skills.enabled` is off, the token lacks `cx:search` or `cx:read`, or no skill's `read` list matches the caller |
+| An MCP client never offers to sign in | The `401` challenge must name the public `https` address: set `identity.resource` behind a proxy, and check that `/.well-known/oauth-protected-resource` is reachable |
+| A new agent does not route its searches | Auto discovery needs intelligence and its `context_discovery` feature on, and on a hosted gateway a plan with intelligence |
 
 ## Kubernetes
 

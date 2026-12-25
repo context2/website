@@ -62,7 +62,7 @@ curl -s localhost:8080/cx/v1/health
 Expected result:
 
 ```json
-{"status":"ok","version":"0.7.8","components":{"store":"postgres","postgres":"ok", ...}}
+{"status":"ok","version":"0.17.1","components":{"store":"postgres","postgres":"ok", ...}}
 ```
 
 ## 5. Get a token and search

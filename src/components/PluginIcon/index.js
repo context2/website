@@ -7,11 +7,11 @@ import {
 } from 'react-icons/pi';
 import {
   SiAirtable, SiAsana, SiBitbucket, SiBookstack, SiBox, SiBraintrust, SiCanvas, SiClickup, SiCloudflare, SiConfluence, SiDiscord,
-  SiDiscourse, SiDropbox, SiEgnyte, SiGithub, SiGitlab, SiGmail, SiGooglecloud, SiGoogledrive, SiHubspot, SiHuggingface, SiJira,
-  SiLinear, SiModelcontextprotocol, SiNatsdotio, SiNotion, SiOnnx, SiOpentelemetry, SiOutline, SiPostgresql, SiTestrail,
+  SiDiscourse, SiDropbox, SiEgnyte, SiGithub, SiGitlab, SiGmail, SiGooglecloud, SiGoogledrive, SiHubspot, SiJira,
+  SiLinear, SiModelcontextprotocol, SiNatsdotio, SiNotion, SiOpentelemetry, SiOutline, SiPostgresql, SiTestrail,
   SiWikipedia, SiZendesk, SiZoom, SiZulip,
 } from 'react-icons/si';
-import { TbBrandAws, TbBrandOnedrive, TbBrandOpenai } from 'react-icons/tb';
+import { TbBrandAws, TbBrandOnedrive } from 'react-icons/tb';
 import styles from './styles.module.css';
 
 // The console's plugin pictures (console/src/ui/PluginIcon.tsx): the vendor's own mark when it has one, otherwise a smooth line icon of what the plugin does.
@@ -20,9 +20,7 @@ const BRANDS = {
   mcp: [SiModelcontextprotocol], github: [SiGithub], 'github-issues': [SiGithub], gitlab: [SiGitlab, '#fc6d26'], confluence: [SiConfluence, '#2684ff'],
   jira: [SiJira, '#2684ff'], notion: [SiNotion], slack: [FaSlack, '#e01e5a'], 'google-drive': [SiGoogledrive, '#4285f4'],
   s3: [TbBrandAws, '#ff9900'], zendesk: [SiZendesk], postgres: [SiPostgresql, '#4169e1'],
-  nats: [SiNatsdotio, '#27aae1'], otel: [SiOpentelemetry, '#f5a800'], openai: [TbBrandOpenai], tiktoken: [TbBrandOpenai], onnx: [SiOnnx],
-  'sentence-transformers': [SiHuggingface, '#ff9d00'],
-  linear: [SiLinear, '#5e6ad2'], asana: [SiAsana, '#f06a6a'], clickup: [SiClickup, '#7b68ee'], hubspot: [SiHubspot, '#ff7a59'],
+  nats: [SiNatsdotio, '#27aae1'], otel: [SiOpentelemetry, '#f5a800'],   linear: [SiLinear, '#5e6ad2'], asana: [SiAsana, '#f06a6a'], clickup: [SiClickup, '#7b68ee'], hubspot: [SiHubspot, '#ff7a59'],
   bitbucket: [SiBitbucket, '#0052cc'], dropbox: [SiDropbox, '#0061ff'], box: [SiBox, '#0061d5'], gmail: [SiGmail, '#ea4335'],
   discord: [SiDiscord, '#5865f2'], zoom: [SiZoom, '#0b5cff'], airtable: [SiAirtable, '#18bfff'], discourse: [SiDiscourse],
   outline: [SiOutline], bookstack: [SiBookstack, '#0288d1'], wikipedia: [SiWikipedia], canvas: [SiCanvas, '#e72429'],
@@ -55,16 +53,8 @@ const BY_KIND = {
   guardrail: 'guard', policy: 'guard', embedder: 'chip', reranker: 'sort', chunker: 'chunks', tokenizer: 'chunks',
   rewriter: 'chat', memory: 'memory', summarizer: 'chip', contextualizer: 'chip', extractor: 'nodes', connector: 'cloud', limits: 'gauge',
 };
-const FILES = {
-  log: 'LOG', markdown: 'MD', text: 'TXT', html: 'HTML', csv: 'CSV', pdf: 'PDF', docx: 'DOC', docling: 'DOC', json: 'JSON', code: 'CODE',
-  mediawiki: 'MW', freshdesk: 'FD', youtrack: 'YT', productboard: 'PB', xenforo: 'XF', fireflies: 'FF', gong: 'GONG', guru: 'GURU',
-  'oracle-storage': 'OCI', email: 'MAIL',
-};
 
-const mark = (key, size, label) => {
-  if (label) {
-    return <span className={styles.file} style={{ fontSize: size * 0.22 }}>{label.slice(0, 4)}</span>;
-  }
+const mark = (key, size) => {
   const Icon = ICONS[key] ?? ICONS.chip;
   return <Icon size={size * 0.54} color="var(--pi-ink)" />;
 };
@@ -76,7 +66,7 @@ export default function PluginIcon({ name, kind = 'guardrail', size = 48 }) {
     const [Mark, color] = brand;
     art = <Mark size={size * 0.54} color={color ?? 'var(--pi-ink)'} />;
   } else {
-    art = mark(BY_NAME[name] || BY_KIND[kind] || 'chip', size, FILES[name]);
+    art = mark(BY_NAME[name] || (kind === 'parser' ? 'file' : BY_KIND[kind]) || 'chip', size);
   }
-  return <span className={styles.tile} aria-hidden="true" style={{ width: size, height: size, borderRadius: size * 0.18 }}>{art}</span>;
+  return <span className={styles.tile} aria-hidden="true" style={{ width: size, height: size, borderRadius: 6 }}>{art}</span>;
 }

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
-import Layout from '@theme/Layout';
+import Layout from '@site/src/components/site/Layout';
+import { BoxLink, Container, PageHero } from '@site/src/components/site/ui';
 import PluginIcon from '@site/src/components/PluginIcon';
 import { categories, plugins } from '@site/src/data/plugins';
 import styles from './marketplace.module.css';
 
-const SOURCES = [['core', 'Built in'], ['module', 'Needs a module']];
+const SOURCES = [['core', 'Built in'], ['module', 'Optional add-on']];
 
 export default function Hub() {
   const [query, setQuery] = useState('');
@@ -21,14 +22,12 @@ export default function Hub() {
   );
   return (
     <Layout title="Marketplace" description="Every store, connector, parser, guardrail and model Context Gateway can run.">
-      <header className={styles.head}>
-        <div className="container">
-          <h1>Marketplace</h1>
-          <p>Extend Context Gateway with {plugins.length} stores, connectors, parsers, guardrails and models.</p>
-          <Link to="/docs/developers/plugins">Write your own plugin</Link>
-        </div>
-      </header>
-      <main className={`container ${styles.page}`}>
+      <PageHero eyebrow="Marketplace" title="Connectors, parsers and guardrails."
+        lead={`${plugins.length} plugins a self-hosted gateway can run: stores, connectors, parsers, guardrails and more. On the hosted service we choose and run them for you.`}
+        aside={<dl className={styles.counts}>{categories.map((c) => <div key={c}><dt>{c}</dt><dd>{plugins.filter((p) => p.category === c).length}</dd></div>)}</dl>}
+        boxes={<><BoxLink to="/docs/installation/optional-modules" strong sub="Add them to your own gateway">Optional add-ons</BoxLink><BoxLink to="/docs/developers/plugins" sub="Connectors, parsers, guardrails">Write your own plugin</BoxLink></>} />
+      <Container>
+      <div className={styles.page}>
         <aside className={styles.filters} aria-label="Filters">
           <h2>Functionality</h2>
           {categories.map((c) => box(c, picked.includes(c), () => flip(picked, setPicked, c), plugins.filter((p) => p.category === c).length))}
@@ -43,13 +42,14 @@ export default function Hub() {
                 <PluginIcon name={p.name} kind={p.kind} size={36} />
                 <h3><Link to={`/marketplace/${p.slug}`}>{p.title}</Link></h3>
                 <p>{p.description}</p>
-                <span>{p.module ? `${p.module} module` : 'Built in'}</span>
+                <span>{p.module ? 'Optional add-on' : 'Built in'}</span>
               </li>
             ))}
           </ul>
           {shown.length === 0 && <p>Nothing matches those filters.</p>}
         </section>
-      </main>
+      </div>
+      </Container>
     </Layout>
   );
 }

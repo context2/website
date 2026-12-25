@@ -9,7 +9,7 @@ curl -s localhost:8080/cx/v1/health
 ```
 
 ```json
-{"status": "ok", "version": "0.7.8", "components": {"store": "postgres", "postgres": "ok", "events": "connected"}}
+{"status": "ok", "version": "0.17.1", "components": {"store": "postgres", "postgres": "ok", "events": "connected"}}
 ```
 
 No token is needed. `postgres` reports the database. `events` appears when NATS is configured. Optional components report their state (for example `events: connecting` or `connected`).
@@ -114,7 +114,7 @@ Earlier releases served Prometheus metrics at `/metrics` and took `metrics.port`
 
 ## Traces in the console
 
-The console's **Traces** page (Observability) lists the requests this gateway handled recently: operation, agent, status, span count and duration. Open one to see its spans as a waterfall: the operation, then the store's keyword search, the vector search, the row lookup and the cache, each with its attributes. An audit record's trace ID links to its trace.
+The console's **Traces** page (under Monitor) lists the requests this gateway handled recently: time, who, operation, status (OK or ERROR), span count and duration. Developers and admins may open it. On a hosted gateway each organization sees only its own requests, described in plain product words. Open one to see its spans as a timeline: the operation, then the store's keyword search, the vector search, the row lookup and the cache, each with its attributes. An audit record's trace ID links to its trace.
 
 - Each gateway keeps its latest 5,000 spans in memory, so the page shows what that replica handled since it started. For a cluster-wide history, forward traces with `OTLP_ENDPOINT`.
 - The console's own calls are left out.

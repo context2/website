@@ -1,19 +1,23 @@
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-6); }
-.toc a { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: var(--r-pill); font-size: 13.5px; font-weight: 500; color: var(--c-text); text-decoration: none; }
+.toc a { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--c-line); border-radius: var(--r-control); font-size: 13.5px; font-weight: 500; color: var(--c-text); text-decoration: none; }
 .toc a:hover { background: var(--c-btn-soft); border-color: var(--c-line-hover); color: var(--c-title); text-decoration: none; }
-.areas { display: grid; gap: 0; border-top: 1px solid var(--c-border); }
-.area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-6); padding: var(--s-6) 0; border-bottom: 1px solid var(--c-border); scroll-margin-top: calc(var(--nav-h) + 16px); }
-.side h3 { margin: var(--s-2) 0 var(--s-1); font-size: var(--t-xl); letter-spacing: -0.025em; }
-.side p { color: var(--c-muted); }
-.icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-card); color: var(--c-title); }
+.toc a:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 2px; }
+.areas { display: grid; border-top: 1px solid var(--c-line); }
+.area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 0; padding: var(--cell) 0; border-bottom: 1px solid var(--c-line); scroll-margin-top: calc(var(--nav-h) + 16px); }
+.side { padding-right: var(--cell); }
+.side h3 { margin: 0 0 var(--s-1); font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.025em; color: var(--c-title); }
+.side p { margin: 0; color: var(--c-muted); }
+
 .more { display: inline-block; margin-top: var(--s-2); font-size: 14px; font-weight: 500; color: var(--c-link); }
-.points { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.points li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.6; color: var(--c-text); }
-.points li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 2px; background: var(--c-gradient); }
-.caveat { margin-top: var(--s-3) !important; padding: 14px 16px; border: 1px solid var(--c-border); border-left: 3px solid var(--c-warn); border-radius: var(--r-control); background: var(--c-subtle); font-size: 14px; color: var(--c-muted); }
-.report { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s-6); align-items: start; }
+.points { display: grid; gap: 14px; max-width: 80ch; margin: 0; padding: 0; list-style: none; }
+.points li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.6; color: var(--c-text); }
+.points li::before { content: ''; position: absolute; left: 2px; top: 0.65em; width: 6px; height: 6px; border-radius: 1px; background: var(--c-link); }
+.caveat { margin: var(--s-3) 0 0; padding: var(--cell); max-width: 80ch; border: 1px solid var(--c-line); border-radius: var(--r-control); font-size: 14px; color: var(--c-muted); }
+.caveat::before { content: 'Note'; display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--c-muted); }
+.report { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
 .report > div:first-child { margin-bottom: 0; }
+.reportBox { padding: var(--cell); border: 1px solid var(--c-line); border-radius: var(--r-control); }
 .steps { display: grid; gap: 12px; margin: 0; padding-left: 1.25rem; font-size: 15px; }
 .steps code, .fine code { padding: .1em .35em; border-radius: var(--r-chip); background: var(--c-raised); font-family: var(--font-mono); font-size: .88em; }
-.fine { margin-top: var(--s-3) !important; font-size: 13px; color: var(--c-faint); }
-@media (max-width: 860px) { .area, .report { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } }
+.fine { margin: var(--s-3) 0 0; font-size: 13px; color: var(--c-faint); }
+@media (max-width: 900px) { .area, .report { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } .side { padding-right: 0; } }

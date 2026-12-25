@@ -26,7 +26,8 @@ export default function SiteLayout({ title, description, image = 'img/og/default
       </Head>
       <SkipToContent />
       <MotionProvider>
-        <div className={styles.site}>
+        <div className={`cx-site ${styles.site}`}>
+          <div className="cx-grid" aria-hidden="true" />
           <Header />
           <main id={SkipToContentFallbackId} className={`${styles.main} cx-page`} tabIndex={-1}>
             <ErrorBoundary fallback={(params) => <ErrorPageContent {...params} />}>{children}</ErrorBoundary>

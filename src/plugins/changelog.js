@@ -5,7 +5,8 @@ const path = require('path');
 // Words that would name what runs underneath; a highlight that has one is left out
 const HIDDEN = /\b(model|models|provider|embedder|reranker|jev|xenova|bge|minilm)\b/i;
 
-const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*_]/g, '').trim();
+// Links become their text; only emphasis and code markers go, so a literal * or an identifier's _ stays
+const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/(^|\W)\*([^*\s][^*]*)\*(?=\W|$)/g, '$1$2').replace(/`([^`]*)`/g, '$1').trim();
 const slug = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
 
 function parse(source) {

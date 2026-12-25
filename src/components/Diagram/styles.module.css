@@ -5,7 +5,7 @@
   padding: 1.25rem;
   background: var(--cx-subtle);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--r-card);
 }
 
 .figure > svg {

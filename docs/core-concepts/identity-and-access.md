@@ -2,6 +2,7 @@
 mdx:
   format: mdx
 title: Identity and access
+description: How tokens are checked, how grants and groups decide who reads a space, and how delegation narrows an agent to what its person may read.
 ---
 
 import Diagram from '@site/src/components/Diagram';
@@ -35,7 +36,9 @@ The gateway keeps no directory of agents or groups. It accepts only its own toke
 | `user:<name>` | `act.sub` (RFC 8693 token exchange), or `on_behalf_of` |
 | `group:<name>` | Each entry of `groups`, and each plain entry of `roles` |
 | `role:<name>` | Each entry of `roles` written as `role:<name>` |
-| `*` | Any authenticated caller |
+| `*` | Any authenticated caller in the same organization |
+
+A `group:<name>` grant also matches every member of the organization's own group of that name, made on the console's Groups page, and of its sub-groups. See [Groups](../cloud/groups.md).
 
 Group and role claims can only produce `group:` and `role:` grants. A claim cannot name an agent or a user. A malformed identity claim rejects the whole token.
 
@@ -109,9 +112,11 @@ A role decides what a person or token may manage in the console and the admin AP
 
 | Role | May |
 |---|---|
-| `member` | Issue tokens (never wider than their own groups) and run the agents they issued, and see their own profile and Playground |
-| `developer` | Everything a member may, plus every agent and its memories, the Apps page, and, on spaces they may write: create spaces, connect sources, upload files and manage people |
-| `admin` | Everything: every space and its settings, Users, Guardrails, Access, Audit Log, Traces, Quality, Models, Runtime, Plugins, and listing and revoking every token |
+| `member` | Issue tokens (never wider than their own groups) and run the agents they issued, load the skills shared with them, and see their own profile and Playground |
+| `developer` | Everything a member may, plus every agent and its memories, the Apps page, Traces of their own organization, publishing skills, and, on spaces they may write: create spaces, connect sources, upload files and manage people |
+| `admin` | Everything: every space and its settings, Groups, Users, Guardrails, Skill security, Access, Audit log, Traces, Quality, Models, Runtime, Plugins, Intelligence, removing skills, and listing and revoking every token |
+
+On a hosted gateway, an organization's admin manages only that organization: Users, Quality, Plugins, Models, Runtime and Intelligence stay with the operator.
 
 People get a role at sign-in from their provider roles: `admin` or `developer` (and the older `owner`, counted as `admin`) gives that role, anyone else is a `member`. Roles are managed only at the provider and read again at every sign-in. A token is an admin when it is made with `cx token --role admin`. A token with no role has no console permissions.
 

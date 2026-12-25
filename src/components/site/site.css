@@ -1,17 +1,118 @@
-/* Motion shared by the company pages. Everything here moves only transform and opacity, and stays still for reduced motion. */
+/* The company pages' frame: the column hairlines behind every section, the light streaks, and the motion they share. Motion moves only transform and opacity, and stays still for reduced motion. */
+.cx-site {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* The container's two edges as hairlines below the header (the header draws them through itself), one cell outside the text */
+.cx-grid {
+  position: absolute;
+  inset: var(--nav-h) 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cx-grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(calc(100% - 2 * var(--gutter) + 2 * var(--cell)), calc(var(--max) + 2 * var(--cell)));
+  transform: translateX(-50%);
+  border-left: 1px solid var(--c-grid);
+  border-right: 1px solid var(--c-grid);
+}
+
+/* The edge lines sit one cell outside the text column; on phones there is no room, so they go */
+@media (max-width: 760px) {
+  .cx-grid { display: none; }
+}
+
+/* Inner column lines, only where nothing is written: behind the hero's pictures and the empty right side of page tops */
+.cx-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cx-lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(calc(100% - 2 * var(--gutter)), var(--max));
+  transform: translateX(-50%);
+  background:
+    linear-gradient(var(--c-grid), var(--c-grid)) var(--line-a, 75%) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--c-grid), var(--c-grid)) var(--line-b, 75%) 0 / 1px 100% no-repeat;
+}
+
+.cx-lines-hero { --line-a: 50%; --line-b: 75%; }
+
+@media (max-width: 1100px) {
+  .cx-lines { display: none; }
+}
+
+/* Content sits above the hairlines; section fills sit below them */
+.cx-site main,
+.cx-site footer {
+  position: relative;
+}
+
+.cx-above {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* A small cross where hairlines meet, as a marker on section corners */
+.cx-cross {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  z-index: 2;
+  pointer-events: none;
+  translate: -7px -7px;
+  background:
+    linear-gradient(var(--c-line-hover), var(--c-line-hover)) center / 1px 100% no-repeat,
+    linear-gradient(var(--c-line-hover), var(--c-line-hover)) center / 100% 1px no-repeat;
+}
+
+/* Hatched fill for empty grid cells */
+.cx-hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--c-grid) 0 1px, transparent 1px 7px);
+}
+
 @keyframes cx-reveal {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(24px); }
 }
+
 @keyframes cx-page {
-  from { opacity: 0.4; }
+  from { opacity: 0.5; }
 }
+
+@keyframes cx-drift {
+  from { transform: translate3d(-3%, 2%, 0) rotate(var(--angle, 32deg)); }
+  to { transform: translate3d(3%, -2%, 0) rotate(var(--angle, 32deg)); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .cx-reveal {
       animation: cx-reveal linear both;
       animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
+      animation-range: entry calc(var(--i, 0) * 4%) entry calc(32% + var(--i, 0) * 4%);
     }
   }
-  .cx-page { animation: cx-page 0.28s ease-out; }
+  .cx-page { animation: cx-page 0.3s ease-out; }
 }

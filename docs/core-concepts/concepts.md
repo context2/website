@@ -6,22 +6,42 @@ title: Concepts
 
 import Diagram from '@site/src/components/Diagram';
 
+## One place, people and agents alike
+
+Context Gateway holds a company's knowledge in one place. **People** use it directly in the console: they fill spaces, search them in the Playground, share them and publish skills. **Agents and assistants** use the same spaces and skills over MCP, REST or A2A. Both go through the same rules: a space's access list, a document's own access list, the organization boundary and the guardrails. An agent acting for a person sees only what both of them may read.
+
 ## Terms
 
 | Term | Meaning |
 |---|---|
-| Consumer | Any client of the provider: an agent, an AI gateway or an API gateway. |
-| Provider | A service that implements CXI. Context Gateway is one. |
-| Knowledge space | An isolated, named collection of indexed knowledge. The unit of isolation. |
-| Document | One item from a source: a page, file, ticket, thread, record or table. |
-| Chunk | A retrievable fragment of a document, with metadata. |
-| Principal | The identity a request is evaluated against: an agent, and optionally the user it acts for. |
-| Grant | A string in an access list: `agent:<name>`, `user:<name>`, `group:<name>`, `role:<name>` or `*`. |
-| Connector | A plug-in that pulls documents from a source system. |
-| Guardrail | A step that redacts or flags text before it is returned. |
-| Flag | A marker on a result, such as `secret_redacted` or `possible_prompt_injection`. |
-| Token budget | The maximum number of tokens of content a response may return. |
-| Memory | A short fact an agent keeps about the user it acts for. |
+| Organization | A team's or customer's own area: its spaces, skills, groups, agents, people and audit records, kept apart from every other organization |
+| Knowledge space | An isolated, named collection of indexed knowledge with its own read and write lists. The unit of sharing and isolation |
+| Document | One item from a source: a page, file, ticket, thread, record or table |
+| Chunk (passage) | A retrievable fragment of a document, with metadata. Searches return chunks |
+| Source, connector | Where a space gets its documents: uploads, a folder, or a system such as a Git repository or a wiki. A connector is the plug-in that reads one kind of source |
+| Skill | A versioned folder of instructions with a `SKILL.md` file, published once for the organization and loaded by agents |
+| Person, user | Someone who signs in. Written `user:<name>` in access lists |
+| Agent | A program that calls the gateway with a key, written `agent:<name>`. It may act for a person |
+| App | A program a person allowed to act for them by signing in, such as a desktop assistant |
+| Group | A named set of people, agents and other groups, written `group:<name>` |
+| Role | What a person may manage: `member`, `developer` or `admin`. A role never opens a space, except that an admin may read every space |
+| Grant | A string in an access list: `agent:<name>`, `user:<name>`, `group:<name>`, `role:<name>` or `*` (everyone in the organization) |
+| Principal | The identity a request is evaluated against: an agent, and optionally the user it acts for |
+| Key, access token | What an agent sends to prove who it is. Issued on the Connect page or with `cx token` |
+| Guardrail | A step that masks or flags text before it is returned |
+| Flag | A marker on a result, such as `secret_redacted` or `possible_prompt_injection` |
+| Token budget | The maximum number of tokens of content a response may return |
+| Memory | A short fact an agent keeps about the user it acts for |
+| Plan | On Context Gateway Cloud, what an organization may hold and use: Basic, Standard or Ultimate |
+| Consumer, provider | In CXI terms: a client of the gateway (an agent, an AI gateway or an API gateway), and a service that implements CXI, such as Context Gateway |
+
+## Organizations
+
+Every request belongs to one organization, and nothing crosses the boundary between organizations: not spaces, documents, skills, groups, agents, memories nor audit records. On Context Gateway Cloud a person owns up to 3 organizations and joins others by invitation; see [Organizations and plans](../cloud/organizations-and-plans.md). A self-hosted gateway has one organization, `root`, unless you declare more; see [Organizations](../administrator/organizations.md).
+
+## Skills
+
+A skill is a folder with a `SKILL.md` file: a header with a name and a description, then instructions for an agent. Each publish makes an immutable numbered version, which is scanned before any agent can load it. Agents find and load skills over MCP with `list_skills`, `search_skills` and `get_skill`. Access uses the same grants as spaces. See [Skills](../userguide/skills.md).
 
 ## Knowledge spaces
 

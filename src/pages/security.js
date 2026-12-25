@@ -1,10 +1,20 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { Audit, Database, Guardrails, Orgs, Spaces, Token } from '@site/src/components/site/icons';
+import { Audit, Database, Guardrails, Lock, Orgs, SkillScan, Spaces, Token } from '@site/src/components/site/icons';
 import Layout from '@site/src/components/site/Layout';
-import { Actions, Button, Card, Head, PageHero, Section, useAnchor } from '@site/src/components/site/ui';
+import { Actions, BoxLink, Button, Head, PageHero, Section, useAnchor } from '@site/src/components/site/ui';
+import Rows from '@site/src/components/site/Rows';
 import { ADVISORY } from '@site/src/components/site/links';
 import styles from './security.module.css';
+
+const GLANCE = [
+  [Lock, 'Encrypted in transit', 'The console, the API and client connections to the hosted service use HTTPS.'],
+  [Orgs, 'Organization boundary', 'Always enforced. Nothing in one organization is visible to another.'],
+  [Spaces, 'Read and write grants', 'Each space names who may read and who may write, by group, person or agent.'],
+  [Guardrails, 'Secret masking, always on', 'Keys, tokens and passwords are masked in answers and cannot be turned off.'],
+  [SkillScan, 'Skills scanned first', 'Every skill version is checked before an agent can load it. The gateway never runs one.'],
+  [Audit, 'An audit log', 'One line for every request, denials included, without its content.'],
+];
 
 const AREAS = [
   {
@@ -32,7 +42,7 @@ const AREAS = [
     doc: ['Groups', '/docs/cloud/groups'],
   },
   {
-    id: 'isolation', icon: Orgs, title: 'Tenant isolation',
+    id: 'isolation', icon: Orgs, title: 'Organization boundary',
     lead: 'Each organization is kept apart from every other on the same gateway.',
     points: [
       'An organization holds its own spaces, documents, tokens, agents, memories and audit records.',
@@ -58,6 +68,18 @@ const AREAS = [
     doc: ['Organization guardrails', '/docs/cloud/organization-guardrails'],
   },
   {
+    id: 'skills', icon: SkillScan, title: 'Skills',
+    lead: 'Skills are checked before any agent can load them, and the gateway never runs them.',
+    points: [
+      'Every skill version is read by 33 checks before it is served: secrets, hidden text, orders to agents, risky commands, encoded payloads, programs, look-alike names, tool access and more. No outside service is used.',
+      'A version that reaches the block level is quarantined and never served. Skills are checked again when the checks change, once a day, and after a policy change.',
+      'Each organization sets its block and warn levels and trusted sites, and can silence a finding only with a recorded reason. Platform checks stay on.',
+      'Reading a skill needs a grant, publishing needs the developer or admin role and a write grant, and another organization never sees a skill. Every load is audited.',
+      'The gateway only serves text: instructions and files. It never runs a skill, a script or a command.',
+    ],
+    doc: ['Skill security', '/docs/administrator/skill-security'],
+  },
+  {
     id: 'audit', icon: Audit, title: 'Audit',
     lead: 'One record for every operation, denials included.',
     points: [
@@ -77,18 +99,18 @@ const AREAS = [
       'Usage is metered as counts only, such as searches and requests, never content or queries.',
       'A memory belongs to one agent and person. Nobody else sees it, and it can be forgotten on request.',
       'Optional intelligence features only add evidence. Access is still decided by tokens, grants and policy, and each decision is recorded without its content.',
-      'Self-hosted, content is stored in your own database, and the default search models run inside the gateway with no external service.',
+      'Content travels over HTTPS. At rest it is kept apart by organization and access rules; whether the disks underneath are encrypted depends on the host.',
+      'Self-hosted, content is stored in your own database, and the default search runs inside the gateway with no external service.',
     ],
     doc: ['Storage', '/docs/administrator/storage'],
   },
 ];
 
-function Area({ id, icon: Icon, title, lead, points, note, doc }) {
+function Area({ id, title, lead, points, note, doc }) {
   useAnchor(id);
   return (
     <article id={id} className={styles.area} aria-labelledby={`${id}-title`}>
       <div className={styles.side}>
-        <span className={styles.icon}><Icon size={20} /></span>
         <h3 id={`${id}-title`}>{title}</h3>
         <p>{lead}</p>
         <Link to={doc[1]} className={styles.more}>Read: {doc[0]}</Link>
@@ -103,12 +125,20 @@ function Area({ id, icon: Icon, title, lead, points, note, doc }) {
 
 export default function Security() {
   return (
-    <Layout title="Security" description="How Context Gateway decides who may read what: identity, permissions, tenant isolation, guardrails, audit and data handling, in plain language." image="img/og/security.jpg">
+    <Layout title="Security" description="How Context Gateway decides who may read what: identity, permissions, organization boundaries, guardrails, skill checks, audit and data handling, in plain language." image="img/og/security.jpg">
       <PageHero eyebrow="Security" title="Security that starts with who may read what."
-        lead="Context Gateway sits between your agents and your knowledge, so permissions are part of every query. This page explains how it works, from the product's documentation." />
+        lead="People and agents reach your knowledge through one gateway, so permissions are part of every query. This page says what the software does, from its documentation, and nothing more."
+        visual="audit" visualAlt="The audit log: requests over the last day and a table of who asked what, with succeeded and denied requests."
+        overlay="guardrails-always" overlayAlt="Guardrails that are always on: space access, document access, organization boundary and secret masking."
+        boxes={<><BoxLink href="#identity" strong sub="Identity, permissions, guardrails, skills, audit">Read how it works</BoxLink><BoxLink href={ADVISORY} sub="Privately, on GitHub">Report a vulnerability</BoxLink></>} />
+
+      <Section labelledBy="glance-title" flush>
+        <h2 id="glance-title" className="sr-only">At a glance</h2>
+        <Rows items={GLANCE.map(([, title, text]) => ({ title, text }))} />
+      </Section>
 
       <Section labelledBy="areas-title">
-        <h2 id="areas-title" className="sr-only">How the gateway protects your content</h2>
+        <Head id="areas-title" eyebrow="In detail" title="How Context Gateway protects your content." />
         <nav className={styles.toc} aria-label="On this page">
           {AREAS.map((a) => <a key={a.id} href={`#${a.id}`}>{a.title}</a>)}
           <a href="#report">Report a vulnerability</a>
@@ -118,19 +148,19 @@ export default function Security() {
         </div>
       </Section>
 
-      <Section id="report" tone="subtle" labelledBy="report-title">
+      <Section id="report" labelledBy="report-title">
         <div className={styles.report}>
           <Head id="report-title" eyebrow="Disclosure" title="Report a vulnerability."
             lead="Please do not open a public issue. Report it privately on GitHub, which sends it to the maintainers only." />
-          <Card>
+          <div className={styles.reportBox}>
             <ol className={styles.steps}>
               <li>Open a private report on the Context Gateway repository.</li>
               <li>Include the version from <code>/cx/v1/health</code>, the steps to reproduce and the impact.</li>
               <li>Remove real tokens and secrets before you send it.</li>
             </ol>
             <Actions><Button href={ADVISORY}>Report privately on GitHub</Button></Actions>
-            <p className={styles.fine}>Security fixes go into the latest release. This page describes how the software behaves; it is not a certification or an audit report.</p>
-          </Card>
+            <p className={styles.fine}>Security fixes go into the latest release. This page describes how the software behaves. It is not a certification or an audit report, and we hold no certifications today.</p>
+          </div>
         </div>
       </Section>
     </Layout>

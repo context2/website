@@ -95,7 +95,7 @@ docker compose -f deploy/gateways/agentgateway/compose.yaml up --build    # MCP 
 docker compose -f deploy/gateways/kong/compose.yaml up --build            # REST and MCP on localhost:8000
 ```
 
-The WSO2 AI Gateway stack needs WSO2's release bundle. See [AI gateways](../userguide/ai-gateways.md).
+A third stack under `deploy/gateways/` needs its vendor's release bundle. See [AI gateways](../userguide/ai-gateways.md).
 
 With a source install, `make smoke GATEWAY=kong` or `make smoke GATEWAY=agentgateway` starts a stack, checks search and token enforcement, and stops it.
 

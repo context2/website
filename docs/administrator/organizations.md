@@ -1,8 +1,7 @@
 ---
 title: Organizations
+description: "Keep customers or teams apart on one gateway: who reaches which organization, configuration, accounts for people and tokens."
 ---
-
-# Organizations
 
 An organization keeps one customer's or team's spaces, tokens, agents, memories and audit records apart from everyone else's on the same gateway. A plain install has one, `root`, and behaves exactly as before.
 
@@ -41,7 +40,11 @@ Organizations made in the console are kept with the console's other settings. Th
 
 ## Switching and the default
 
-An admin with no organization of their own sees an Organization selector next to the product name, listing the top-level organizations, with the current one shown. Picking one scopes the console to it (the `X-CX-Org` header); the gateway ignores the header for anyone else and once a control plane is connected. **Make default** in the selector, or on the Organizations page, sets `default_org`: where a token with no `org` claim, and a new space, belong. It is kept across restarts and must be an active top-level organization.
+An admin with no organization of their own sees an Organization selector next to the product name, listing the top-level organizations, with the current one shown. Picking one scopes the console to it (the `X-CX-Org` header); the gateway ignores the header for anyone else and once a control plane is connected. On a plain install, **Make default** sets `default_org`: where a token with no `org` claim, and a new space, belong. It is kept across restarts and must be an active top-level organization.
+
+## Accounts and organizations for people
+
+With `identity.sso.tenants.enabled`, as on Context Gateway Cloud, a person's first sign-in makes their own account: a hidden root that is never listed, chosen, counted or billed, and holds only the organizations they create (up to `identity.sso.tenants.max_orgs`, 3 by default). Onboarding makes the first one on the starter plan. People join other organizations by accepting an invitation, switch between their memberships, and may pick one as their own default, which opens at sign-in (**Organization actions**, **Make default** on the organization's page). Each organization has its own page with Members, Agents and Settings tabs. See [Your profile and organizations](../use/profile-and-organizations.md).
 
 ## Tokens
 

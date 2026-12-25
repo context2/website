@@ -15,7 +15,8 @@ npm start    # copies the generated pages, then serves with live reload
 
 The site's pages are in this repository. The specification, changelog, plugin descriptions and marketplace catalogue come from
 [context2/contextgw](https://github.com/context2/contextgw): `npm run sync` reads them from GitHub, or from a local checkout when
-`CONTEXTGW_DIR` is set (`CONTEXTGW_DIR=../contextgw npm start`).
+`CONTEXTGW_DIR` is set (`CONTEXTGW_DIR=../contextgw npm start`). To serve on another port and to other devices on your
+network, pass the options through: `npm start -- --port 3001 --host 0.0.0.0`.
 
 ## Requirements
 
@@ -46,11 +47,13 @@ A broken link or broken Markdown link fails the build. A broken anchor only warn
 | `src/pages/` | The company pages and the Marketplace |
 | `src/components/site/` | The company pages' layout, header, footer and shared pieces |
 | `src/data/plans.js` | The Cloud plans; keep it in step with `src/cp/catalog.py` in contextgw-cp |
-| `src/css/tokens.css` | Design tokens (colour, type, space, radius), shared with the documentation |
+| `src/css/tokens.css` | Design tokens (colour, type, space, radius), shared with the documentation; dark is the default theme |
+| `src/components/site/Shot.js` | Console screenshots in the reader's theme; the pictures are in `static/img/shots/` and their sizes in `src/data/shots.json` |
+| `src/components/site/Streaks.js` | The diagonal light behind product pictures; it stays still for reduced motion |
 | `src/components/`, `src/plugins/` | Page components, and the plugins that build the Marketplace pages and the home page's topic list |
 | `src/data/` | The Marketplace catalog; `catalog.json` is written by `scripts/catalog.py`, `plugin-info.json` by sync |
 | `src/css/custom.css` | The documentation's styles |
-| `static/` | Files copied as they are: logos, icons, Open Graph images, `robots.txt` |
+| `static/` | Files copied as they are: logos, icons, Open Graph images, console screenshots, `robots.txt` |
 | `scripts/brand-assets.mjs` | Regenerates the icons and Open Graph images (PNG and JPEG need macOS `sips`) |
 | `scripts/sync.mjs` | Generates the specification and releases pages |
 
@@ -58,6 +61,12 @@ A broken link or broken Markdown link fails the build. A broken anchor only warn
 
 `docs/reference/specification.md`, `docs/releases.md` and `src/data/plugin-info.json` are generated and ignored by Git. Edit `CXI.md` or
 `CHANGELOG.md` at the repository root instead.
+
+## Console screenshots
+
+The pictures in `static/img/shots/` are the console's demo build (`VITE_DEMO=1`, customer persona, demo data only) at 1440
+pixels wide and twice the pixel density, in dark and light, cropped and saved as WebP. Retake them from a clean checkout of a
+release tag when the console changes, keep the names, and update the sizes in `src/data/shots.json`.
 
 ## Writing pages
 

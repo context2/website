@@ -1,0 +1,90 @@
+{
+ "space": [
+  2000,
+  1250
+ ],
+ "skill": [
+  2000,
+  1250
+ ],
+ "skills": [
+  2000,
+  1389
+ ],
+ "overview": [
+  2000,
+  1250
+ ],
+ "audit": [
+  2000,
+  1389
+ ],
+ "traces-window": [
+  2000,
+  1250
+ ],
+ "playground-window": [
+  2000,
+  1806
+ ],
+ "playground-results": [
+  1800,
+  1645
+ ],
+ "playground-insights": [
+  1800,
+  743
+ ],
+ "guardrails-always": [
+  1800,
+  687
+ ],
+ "guardrails-chain": [
+  1800,
+  948
+ ],
+ "traces-row": [
+  1800,
+  1073
+ ],
+ "skill-files": [
+  1800,
+  1288
+ ],
+ "skill-security": [
+  1800,
+  1453
+ ],
+ "skill-policy": [
+  1800,
+  1470
+ ],
+ "connect": [
+  1800,
+  1470
+ ],
+ "agents": [
+  1800,
+  677
+ ],
+ "groups": [
+  1800,
+  677
+ ],
+ "limits": [
+  1800,
+  1470
+ ],
+ "graph": [
+  1800,
+  1635
+ ],
+ "space-access": [
+  1800,
+  1470
+ ],
+ "audit-content": [
+  1800,
+  1635
+ ]
+}

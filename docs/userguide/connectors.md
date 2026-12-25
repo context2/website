@@ -1,8 +1,11 @@
 ---
 title: Connectors
+description: Every source a space can sync from, with its options, access lists, uploads, sync and webhooks.
 ---
 
 A connector pulls documents from a source system into a space, each with an access list: the source's own permissions where it has them, otherwise the connector's `acl` option, otherwise everyone who can read the space.
+
+On a hosted gateway, an organization may use only the connector types its plan lists (file uploads on Basic and Standard, every connector on Ultimate), and can never connect a folder on the gateway or a source that reads one of the gateway's `env:` variables. Testing a source checks the plan too. For the console steps, see [Create a space and add documents](../use/spaces-and-documents.md).
 
 | Type | Source |
 |---|---|

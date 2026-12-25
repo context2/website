@@ -1,8 +1,31 @@
 ---
 title: Features and use cases
+description: What Context Gateway does for the people who use it and for the agents that call it, and when to reach for it.
 ---
 
+Context Gateway serves two kinds of users from the same spaces and permissions: people, in the console, and agents and assistants, over MCP, REST and A2A.
+
 ## Features
+
+### For people
+
+- **Spaces** that anyone with the Developer role creates, fills with uploads, folders and connected sources, and shares with colleagues, groups and agents.
+- **The Playground**: search as yourself, read passages with their sources, and see Insights on where a question was routed and what access rules held back.
+- **Skills**: publish instructions for a task once, version them, and see which agents loaded them.
+- **Groups** of people, agents and sub-groups, up to 5 levels deep, to share spaces and skills at once.
+- **Organizations**: keep teams or customers apart, invite colleagues by email as members, developers or admins, and switch between organizations.
+- **Connect** an assistant by signing in, or give an agent a key with a ready setup for MCP, Claude Code, Cursor, VS Code or REST.
+- **Audit log and traces**: every request, without its content, and a timeline of what happened inside each one.
+- **Live updates**: every console page refreshes by itself when its data changes.
+
+### Skills registry
+
+- Skill folders with a `SKILL.md`, published from the console as text, a folder, a zip, or a GitHub or GitLab folder.
+- Immutable numbered versions with a digest, rollback and resume.
+- 33 fixed security checks before any agent can load a version; blocked versions are quarantined. Each organization sets its own levels, trusted sites, rule switches and accepted findings.
+- MCP tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `sync_skills`, `skill://` resources, the `use_skill` prompt, one zip at `/cx/v1/skills/bundle`, and `cx skills sync`.
+
+More in [Skills](../userguide/skills.md).
 
 ### Access control and identity
 
@@ -12,7 +35,7 @@ title: Features and use cases
 - **Delegated identity.** An agent acting for a user (RFC 8693 `act`) sees only what both may read.
 - **The gateway is the one issuer.** Agent tokens are short opaque tokens (or signed JWTs with `--jwt`) from `cx token` or the console, and every token is checked by the gateway, even behind another gateway.
 - **Single sign-on for people** with OpenID Connect. Roles (`admin`, `developer`, `member`) come from the provider, new people can be approved first, and sessions end at once when someone is disabled or signed out at the provider.
-- **Personal tokens and apps.** A signed-in person creates tokens that are them, and MCP clients and agent apps sign in through the gateway's OAuth server with a consent screen. `cx login` signs in from a terminal.
+- **Sign-in for apps.** MCP clients such as desktop assistants sign in as their person through the gateway's OAuth server, with a consent screen and no key to paste. `cx login` signs in from a terminal.
 - **Pluggable policy:** grants in YAML, optionally narrowed by Open Policy Agent, which fails closed.
 - **Indistinguishable denials:** unknown and forbidden spaces get the same answer; unreadable documents are `not_found`.
 
@@ -81,7 +104,7 @@ More in [Guardrails](../core-concepts/guardrails.md).
 
 ### Web console
 
-An optional interface at `/console`. Admins and developers manage spaces and sources, try searches in the Playground, see the knowledge graph, run evaluation and the conformance kit, manage agents, their memories and tokens, apps and people, edit guardrails, models and runtime settings, install modules and browse the audit log. Everyone else sees their own profile, tokens and the Playground as themselves. It must be built before it can be served. See [Console](../administrator/console.md).
+An interface at `/console` for everyone in an organization. Members search in the Playground, use skills and connect their own agents. Developers also manage spaces, sources, skills, agents and apps. Admins also manage groups, people, organizations, guardrails, skill security, limits, models and runtime settings, install modules, run evaluation and browse the audit log and traces. A self-hosted gateway must build it before it can be served. See [Console](../administrator/console.md) and [Use Context Gateway](../use/find-your-way.md).
 
 ### Quality and standards
 
@@ -96,7 +119,7 @@ An optional interface at `/console`. Admins and developers manage spaces and sou
 |---|---|---|
 | Engineering assistant with team boundaries | Engineers ask about deployments and incidents; security reviews stay with the security team | One space per team, synced from GitHub and Confluence. The assistant calls `search` over MCP with a delegated token, so a restricted review cannot influence results |
 | Customer-support copilot | Answers from policies and resolved tickets without exposing internal notes | Separate spaces (tickets with the `whole` chunker), a document access list such as `group:support-leads`, and `augment` for cited answers |
-| Company knowledge through an existing gateway | LLM traffic already runs through Kong, agentgateway or WSO2 AI Gateway | Point the LLM route at `/v1/chat/completions`, or call `/cx/v1/augment` from a request callout. No application changes |
+| Company knowledge through an existing gateway | LLM traffic already runs through Kong, agentgateway or another AI gateway | Point the LLM route at `/v1/chat/completions`, or call `/cx/v1/augment` from a request callout. No application changes |
 | Personal assistant that remembers | Each user's preferences must persist and stay private | `remember`, or `retrieval.remember: true`; `memory_scope: user` and `memory_ttl_days` as needed |
 | Restricted or offline networks | Data must not leave the network | Local models downloaded in advance, no external LLM, OPA for policy, Presidio for PII, audit over NATS |
 | Many agents with budgets | One runaway agent must not exhaust the layer | Per-agent rate limits and token quotas shared through Valkey, plus the result cache |
@@ -105,6 +128,7 @@ An optional interface at `/console`. Admins and developers manage spaces and sou
 | Fresh knowledge | A runbook is fixed during an incident | A webhook to `/cx/v1/hooks/{space_id}` signed GitHub-style or as Standard Webhooks, or a push over `ingest` or NATS |
 | Measured retrieval quality | A model or chunking change needs proof | `cx eval` in CI with documents each case must and must not see |
 | Context layer for a gateway product | A gateway vendor wants context without building retrieval | Front `cx` through MCP or REST and forward the caller's token; the conformance kit keeps providers swappable |
+| Shared instructions for every assistant | Teams repeat the same how-to in every prompt | Publish it once as a skill; every connected agent loads it over MCP, after a security check |
 | Rolling back a bad update | A bulk edit in a source broke the runbooks | `cx versions`, `cx rollback <space> --to v12`, fix the source, `cx resume` |
 | Knowledge from internal APIs | Data lives in a service with no dedicated connector | The `json` connector with a URL, a JSONPath to records and a field mapping |
 
@@ -112,6 +136,6 @@ An optional interface at `/console`. Admins and developers manage spaces and sou
 
 - **Public, single-audience content** with no permissions to enforce. A plain vector database or hosted search API is simpler.
 - **Very large corpora with many writers.** Load-test PostgreSQL with pgvector first.
-- **A finished end-user chat product.** The console is an administration interface, not an assistant for end users.
+- **A finished chat assistant.** People search and share knowledge in the console, and on a self-hosted gateway the Playground can answer with a language model, but Context Gateway is not a chat product of its own. Connect the assistant your people already use.
 
 Context Gateway is before 1.0, so APIs and configuration may change.

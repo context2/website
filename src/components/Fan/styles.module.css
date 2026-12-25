@@ -5,7 +5,7 @@
   padding: 1.25rem;
   background: var(--cx-subtle);
   border: 1px solid var(--cx-border);
-  border-radius: 14px;
+  border-radius: var(--r-card);
 }
 
 .source {
@@ -15,7 +15,7 @@
   padding: 0.85rem 1.1rem;
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 10px;
+  border-radius: var(--r-control);
 }
 
 .source span,
@@ -61,7 +61,7 @@
   color: var(--cx-ink);
   background: var(--cx-surface);
   border: 1px solid var(--cx-border);
-  border-radius: 10px;
+  border-radius: var(--r-control);
 }
 
 .item:hover {

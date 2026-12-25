@@ -14,7 +14,7 @@ export GATEWAY_TOKEN=$(.venv/bin/cx token dev-assistant --group engineering --tt
 
 The token is short and opaque (`cx_...`) and lasts 3600 seconds unless you pass `--ttl`. Add `--jwt` for a signed JWT, which an AI gateway that verifies signatures needs. In a container, run it inside: `docker exec contextgw cx token ...`. See [Tokens](../administrator/tokens.md).
 
-The console's **Connect** page also issues tokens, and shows the snippets below with your address and token filled in. A signed-in person can instead create a personal token in **Settings**, or let an MCP client sign in through the gateway's OAuth consent screen.
+The console's **Connect** page also issues keys in three steps (create a key, choose a client, copy the setup with the key filled in), checks the connection and offers a prompt to try. A desktop assistant such as Claude, Cursor or VS Code can instead sign in as its person through the gateway's OAuth consent screen, with no key: choose **Connect without a key** on the Connect page. See [Connect an assistant or agent](../use/connect-an-assistant.md).
 
 ## 2. Connect over MCP
 
@@ -44,9 +44,9 @@ curl -s localhost:8080/mcp \
   -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
 ```
 
-The result lists these tools: `capabilities`, `list_spaces`, `list_tables`, `search`, `fetch_document`, `get_related`, `graph`, `query_table`, `ingest`, `delete_document`, `remember`, `recall` and `forget`.
+The result lists the tools this token may use, such as `capabilities`, `list_spaces`, `list_tables`, `ask`, `search`, `fetch_document`, `get_related`, `graph`, `query_table`, `remember`, `recall` and `forget`, the skills tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `sync_skills`, and `ingest` and `delete_document` when the token may write to a space. The list is filtered per caller, so a client is only offered what it may use.
 
-The server also offers documents as resources (`cx://<space>/<document>`) and a `cited_answer` prompt. With the console enabled it adds tools to create spaces and connect sources (`create_space`, `connect_source`, `test_source`, `list_sources`, `sync_space` and others), for tokens with the Create spaces permission.
+The server also offers documents as resources (`cx://<space>/<document>`), skill files as `skill://` resources, and the `cited_answer` and `use_skill` prompts. With intelligence on it adds `discover`, `recommend` and other decision tools. With the console enabled it adds tools to create spaces and connect sources (`create_space`, `connect_source`, `test_source`, `list_sources`, `sync_space` and others), for tokens with the Create spaces permission. See [MCP](../userguide/mcp.md).
 
 ### From Python
 

@@ -1,8 +1,7 @@
 ---
 title: Intelligence
+description: Optional decisions beside retrieval, such as routing, relevance and evidence checks, and the auto discovery of spaces for agents.
 ---
-
-# Intelligence
 
 Intelligence adds decisions beside retrieval: which space holds an answer, what kind of document this is, which passages answer a question, whether the evidence is enough, which agent fits a task. It is optional and off by default; with `intelligence.enabled: false` nothing changes.
 
@@ -60,11 +59,13 @@ More decisions, all with the same limits:
 
 Approving a lifecycle recommendation with `apply: true` takes a snapshot of the space and then removes the document, so it can be rolled back. Nothing else acts on its own.
 
+Two features are not tied to the plan's intelligence switch on a hosted gateway: Playground insights (`playground_insights`) are on for every plan, and the four skill features (`skill_review`, `skill_recommendation`, `skill_quality`, `skill_describe`) are on for the Ultimate plan only. See [Playground and insights](../userguide/playground.md) and [Skills](../userguide/skills.md).
+
 Over MCP, callers get `discover`, `recommend`, `check_evidence`, `assess_risk`, `expand_query`, `next_step` and `check_action`, only when intelligence is on. The REST binding also serves `GET decisions`, `usage` and `policies`, `PUT policies`, `POST policies/compare`, and `GET` and `POST review`.
 
 ## Auto discovery
 
-An MCP client such as a Claude connector does not know which space holds an answer. Without help, `search` and `ask` called with no `spaces` search every space the agent may read. Turn on **Auto discovery** for an agent, when you issue its token on the Connect page or on the agent's Auto discovery tab, and the gateway chooses the spaces for it.
+An MCP client such as a Claude connector does not know which space holds an answer. Without help, `search` and `ask` called with no `spaces` search every space the agent may read. With **Auto discovery** on for an agent, the gateway chooses the spaces for it. Every agent created on the console's Connect page starts with it on; there is no switch on the connect form. An admin turns it off or on, and narrows it, on the agent's **Auto discovery** tab. Agents that get a token another way start with `intelligence.discovery_mode` (`off` by default). Auto discovery runs only while intelligence and its `context_discovery` feature are on, and, on a hosted gateway, while the organization's plan allows intelligence.
 
 With it on, a search that names no `spaces` is routed first: the gateway picks among the spaces the agent may read, then searches only those. Naming `spaces` works as before. The result carries `routing`, with the spaces chosen, the confidence and the outcome, and the audit log records the decision.
 

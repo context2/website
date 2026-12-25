@@ -24,8 +24,19 @@ function write(target, text) {
   writeFileSync(join(site, target), text);
 }
 
+// A <word> outside code would be read as an HTML tag and dropped; outside fenced blocks and backticks it is escaped
+function escapeTags(text) {
+  let fenced = false;
+  return text.split('\n').map((line) => {
+    if (/^\s*```/.test(line)) { fenced = !fenced; return line; }
+    if (fenced) return line;
+    return line.split(/(`[^`]*`)/).map((part, i) => (i % 2 ? part : part.replace(/<(?=[A-Za-z/])/g, '&lt;'))).join('');
+  }).join('\n');
+}
+
 async function copy(source, target, frontMatter) {
-  const text = (await read(source)).replace(/\]\((?!https?:|#|mailto:)([^)]+)\)/g, (_, path) => `](${repo}${path})`);
+  const linked = (await read(source)).replace(/\]\((?!https?:|#|mailto:)([^)]+)\)/g, (_, path) => `](${repo}${path})`);
+  const text = source === 'CHANGELOG.md' ? escapeTags(linked) : linked;
   write(target, `---\n${frontMatter}\n---\n\n${text}`);
 }
 

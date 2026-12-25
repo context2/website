@@ -13,3 +13,17 @@
 .side dd { margin: 0.15rem 0 0; color: var(--cx-muted); }
 .tag { display: inline-block; padding: 0.1rem 0.65rem; font-size: 0.8125rem; background: var(--c-raised); border-radius: var(--r-chip); }
 @media (max-width: 900px) { .page { grid-template-columns: minmax(0, 1fr); } }
+.page { padding-top: clamp(3rem, 2rem + 3vw, 5rem); padding-bottom: var(--section); }
+.head h1 { font-weight: 600; letter-spacing: -0.035em; color: var(--c-title); }
+.crumbs { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.crumbs a { color: var(--c-link); }
+.side { padding: var(--cell); background: var(--c-card); border-color: var(--c-line); }
+.tabs { border-color: var(--c-line); }
+.tabs button { border-radius: 4px; }
+.page > div:first-child { max-width: 680px; }
+.page h2 { margin: 40px 0 12px; font-size: var(--t-xl); font-weight: 600; letter-spacing: -0.02em; color: var(--c-title); }
+.page p { line-height: 1.65; color: var(--c-text); }
+.page p code { padding: .1em .35em; border-radius: var(--r-chip); background: var(--c-raised); font-family: var(--font-mono); font-size: .88em; }
+.side { border-radius: 0 !important; background: transparent !important; border: 1px solid var(--c-line) !important; }
+.tabs button[aria-selected="true"] { box-shadow: none !important; background: var(--c-raised) !important; }
+.page { padding-bottom: var(--section) !important; padding-top: calc(var(--section) * 0.75) !important; }

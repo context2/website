@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Link from '@docusaurus/Link';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import Layout from '@site/src/components/site/Layout';
-import { Button, PageHero, Section } from '@site/src/components/site/ui';
+import { BoxLink, PageHero, Section } from '@site/src/components/site/ui';
 import styles from './changelog.module.css';
 
 const KINDS = ['Added', 'Changed', 'Fixed', 'Removed', 'Deprecated', 'Security'];
@@ -15,7 +15,8 @@ export default function Changelog() {
   return (
     <Layout title="Changelog" description="Every Context Gateway release, newest first, with what was added, changed and fixed." image="img/og/default.jpg">
       <PageHero eyebrow="Changelog" title="What is new in Context Gateway."
-        lead="Every release, newest first. The full notes, with every endpoint and setting, are in the documentation.">
+        lead="Every release, newest first. The full notes, with every endpoint and setting, are in the documentation."
+        visual="overview" visualAlt="The console Overview with one box to search or ask, recent items and spaces.">
         {releases[0] && (
           <dl className={styles.latest}>
             <div><dt>Latest version</dt><dd>{releases[0].version}</dd></div>
@@ -23,7 +24,7 @@ export default function Changelog() {
             <div><dt>Releases</dt><dd>{releases.length}</dd></div>
           </dl>
         )}
-        <div className={styles.actions}><Button to="/docs/releases" variant="secondary">Full release notes</Button></div>
+        <div className={styles.actions}><BoxLink to="/docs/releases" sub="Every endpoint and setting">Full release notes</BoxLink></div>
       </PageHero>
       <Section labelledBy="releases">
         <h2 id="releases" className="sr-only">Releases</h2>

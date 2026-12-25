@@ -1,6 +1,9 @@
 ---
 title: Limits
+description: Rate limits, daily token quotas, the result cache and fixed bounds on a self-hosted gateway.
 ---
+
+These are the gateway-wide limits of a self-hosted gateway. On a hosted gateway, each organization also has its own request limits within its plan: see [Organization guardrails](../cloud/organization-guardrails.md).
 
 ## Configure
 
@@ -65,6 +68,6 @@ With `cache_store` set (`values.yaml` uses `env:VALKEY_URL`), results are cached
 
 ## Change at runtime
 
-In the console, the Request Limits layer of the Guardrails page edits `rate_per_minute`, `tokens_per_day` and `rate_store`; the Runtime page edits result limits and `cache_ttl`; an agent's page sets its own limits. `user_rate_per_minute` and `token_rate_per_minute` are set in `values.yaml` only. Saved settings replace the starting ones at startup. See [Console](console.md).
+In the console, **Edit settings** on the request layer of the Guardrails page edits `rate_per_minute` (Requests per minute), `tokens_per_day` (Tokens per day) and `rate_store` (Shared counter store); the Runtime page edits result limits and `cache_ttl`; an agent's page sets its own limits. `user_rate_per_minute` and `token_rate_per_minute` are set in `values.yaml` only. Saved settings replace the starting ones at startup. See [Console](console.md).
 
 A gateway in front can add coarse rate limits; the bundled [Kong](../userguide/ai-gateways.md) configuration allows 120 requests a minute.

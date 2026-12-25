@@ -39,6 +39,7 @@ outbound TLS.
 | [`link`](#link) | Print a single-use link that signs an admin in to the console |
 | [`keys`](#keys) | List, rotate and retire the signing keys |
 | [`login`](#login-logout-whoami), `logout`, `whoami` | Sign in to a gateway from the command line |
+| [`skills sync`](#skills-sync) | Copy the skills you may load into a local skills folder |
 | [`audit-verify`](#audit-verify) | Check the audit log's hash chain |
 | [`retention run`](#retention-run) | Remove audit lines and memories past their age |
 | [`store check`](#store-check) | Count the rows that have no vector, and embed them |
@@ -216,6 +217,23 @@ cx whoami [--server URL]
 ```
 
 `login` signs in with a device code: it shows a code to approve in the browser and keeps the tokens in `~/.config/contextgw/credentials.json` (under `$XDG_CONFIG_HOME` when set). `logout` forgets the sign-in and revokes it at the gateway. `whoami` prints who the gateway says you are, your groups and spaces. `--server` defaults to `CX_SERVER`, else `identity.resource`, else `http://localhost:8080`.
+
+## skills sync
+
+```bash
+cx skills sync FOLDER [--server URL] [--names a,b] [--token TOKEN]
+```
+
+Downloads the latest served version of every skill you may load, as one zip from `/cx/v1/skills/bundle`, and writes only the skill folders whose digest changed since the last sync. A `skills-lock.json` in the folder records what it holds. Without `--names`, skills you may no longer load are removed from the folder. It prints `N changed, M already current`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `FOLDER` | required | The local skills folder, such as `~/.claude/skills` |
+| `--server` | `CX_SERVER`, else `identity.resource`, else `http://localhost:8080` | The gateway |
+| `--names` | every skill you may load | Comma-separated skill names |
+| `--token` | `CX_TOKEN`, else the `cx login` sign-in | An access token |
+
+See [Skills](../userguide/skills.md).
 
 ## audit-verify
 

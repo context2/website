@@ -1,6 +1,5 @@
 const { themes } = require('prism-react-renderer');
 
-const repo = 'https://github.com/context2/contextgw';
 const url = 'https://contextgw.cxt2.xyz';
 const organization = {
   '@context': 'https://schema.org',
@@ -15,8 +14,8 @@ const organization = {
 module.exports = {
   title: 'CXT2',
   titleDelimiter: '|',
-  tagline: 'Permission-aware context for AI agents',
-  favicon: 'img/favicon.ico',
+  tagline: 'One place for what your company knows, for people and their agents',
+  favicon: 'img/favicon.ico?v=4',
   url,
   baseUrl: '/',
   organizationName: 'context2',
@@ -26,17 +25,17 @@ module.exports = {
   onBrokenAnchors: 'warn',
   markdown: { format: 'detect', mermaid: true, hooks: { onBrokenMarkdownLinks: 'throw' } },
   headTags: [
-    { tagName: 'link', attributes: { rel: 'icon', type: 'image/svg+xml', href: '/img/favicon.svg' } },
-    { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png' } },
-    { tagName: 'link', attributes: { rel: 'manifest', href: '/site.webmanifest' } },
+    { tagName: 'link', attributes: { rel: 'icon', type: 'image/svg+xml', href: '/img/favicon.svg?v=4' } },
+    { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png?v=4' } },
+    { tagName: 'link', attributes: { rel: 'manifest', href: '/site.webmanifest?v=4' } },
     { tagName: 'meta', attributes: { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' } },
-    { tagName: 'meta', attributes: { name: 'theme-color', content: '#000000', media: '(prefers-color-scheme: dark)' } },
+    { tagName: 'meta', attributes: { name: 'theme-color', content: '#050607', media: '(prefers-color-scheme: dark)' } },
     { tagName: 'script', attributes: { type: 'application/ld+json' }, innerHTML: JSON.stringify(organization) },
   ],
   plugins: [require.resolve('./src/plugins/plugin-pages.js'), require.resolve('./src/plugins/docs-index.js'), require.resolve('./src/plugins/changelog.js')],
   themes: [
     '@docusaurus/theme-mermaid',
-    ['@easyops-cn/docusaurus-search-local', { hashed: true, indexBlog: false, docsRouteBasePath: '/docs', searchBarPosition: 'left' }],
+    ['@easyops-cn/docusaurus-search-local', { hashed: true, indexBlog: false, docsRouteBasePath: '/docs', searchBarPosition: 'right' }],
   ],
   presets: [['classic', {
     docs: { sidebarPath: require.resolve('./sidebars.js'), editUrl: 'https://github.com/context2/website/edit/main/' },
@@ -45,7 +44,7 @@ module.exports = {
     sitemap: { lastmod: 'date', changefreq: null, priority: null, ignorePatterns: ['/search', '/404'] },
   }]],
   themeConfig: {
-    colorMode: { respectPrefersColorScheme: true },
+    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
     docs: { sidebar: { autoCollapseCategories: true, hideable: true } },
     image: 'img/og/default.jpg',
     metadata: [{ name: 'twitter:card', content: 'summary_large_image' }],
@@ -55,11 +54,11 @@ module.exports = {
       items: [
         { to: '/docs/', label: 'Docs', position: 'left', activeBaseRegex: '^/docs(?!/reference|/releases)' },
         { to: '/docs/reference', label: 'Reference', position: 'left', activeBaseRegex: '^/docs/reference' },
-        { to: '/marketplace', label: 'Marketplace', position: 'left' },
         { to: '/docs/releases', label: 'Releases', position: 'left' },
-        { to: '/', label: 'Home', position: 'right', activeBaseRegex: '^/$' },
+        { to: '/products', label: 'Product', position: 'right' },
+        { to: '/developers', label: 'Developers', position: 'right' },
         { to: '/pricing', label: 'Pricing', position: 'right' },
-        { href: repo, label: 'GitHub', position: 'right' },
+        { href: 'https://console.cxt2.xyz', label: 'Sign in', position: 'right', className: 'navbar-signin' },
         { href: 'https://console.cxt2.xyz', label: 'Start free', position: 'right', className: 'navbar-cta' },
       ],
     },

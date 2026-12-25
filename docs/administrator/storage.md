@@ -12,6 +12,8 @@ The store is PostgreSQL with the pgvector extension. It is external and required
 
 The database needs the pgvector extension. Neon, Supabase, Amazon RDS and Aurora, Google Cloud SQL, Azure Database for PostgreSQL and the `pgvector/pgvector` image all have it. The gateway runs `CREATE EXTENSION vector` on first start when the role may; otherwise run it once yourself as a user who may. The PostgreSQL driver (`psycopg`) is part of the base install, and the gateway needs no client package for pgvector.
 
+The gateway does not encrypt the data it stores. Documents, chunks and vectors are in PostgreSQL, and uploads, the audit log, console settings and signing keys are in the data directory or its bucket. Encryption at rest is therefore whatever your database service, disks and bucket provide: turn it on there if you need it.
+
 ## Configure
 
 Set the connection in the environment:

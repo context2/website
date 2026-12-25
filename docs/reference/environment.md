@@ -99,11 +99,8 @@ The image sets `HF_HOME=/data/cache/huggingface` and `TIKTOKEN_CACHE_DIR=/data/c
 | Variable | Used by | Meaning |
 |---|---|---|
 | `DOCLING_SERVE_API_KEY` | `deploy/compose.yaml` | API key of the optional Docling service |
-| `ADMIN_USERNAME` | WSO2 stack | Gateway controller user (`admin`) |
-| `ADMIN_PASSWORD` | WSO2 stack | Gateway controller password (required) |
-| `WSO2_GATEWAY_DIR` | WSO2 stack | Folder of the WSO2 release bundle (`./wso2apip-ai-gateway-1.2.0`) |
-| `CONTROLLER` | `deploy/gateways/wso2/register.sh` | Management API base URL |
-| `DIR` | `deploy/gateways/wso2/register.sh` | Folder of the resource files (`/wso2`) |
+
+The third AI gateway stack under `deploy/gateways/` takes its own variables, listed in its `README.md`.
 
 ## Build and publishing
 

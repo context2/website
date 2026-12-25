@@ -1,19 +1,53 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@site/src/components/site/Layout';
-import { Actions, Button, Container, Head, Section } from '@site/src/components/site/ui';
-import HeroDemo from '@site/src/components/site/HeroDemo';
-import Marquee, { connectorCount } from '@site/src/components/site/Marquee';
-import Bento from '@site/src/components/site/Bento';
-import HowItWorks from '@site/src/components/site/HowItWorks';
+import { Actions, BoxLink, Button, CommandBox, Container, Eyebrow, Head, Section } from '@site/src/components/site/ui';
+import Shot from '@site/src/components/site/Shot';
+import Streaks from '@site/src/components/site/Streaks';
+import FeatureTabs from '@site/src/components/site/FeatureTabs';
 import CodeTabs from '@site/src/components/site/CodeTabs';
-import UseCaseList from '@site/src/components/site/UseCaseList';
 import WhatsNew from '@site/src/components/site/WhatsNew';
-import Guardrails from '@site/src/components/site/Guardrails';
-import { Cloud, Server } from '@site/src/components/site/icons';
+import Rows from '@site/src/components/site/Rows';
+import { connectorCount } from '@site/src/components/site/Marquee';
+import {
+  ArrowRight, Ask, Audit, Cloud, Controls, Developer, Guardrails, Person, Server, Share, SkillScan, Skills, Spaces, Traces, Users,
+} from '@site/src/components/site/icons';
 import { CONSOLE } from '@site/src/components/site/links';
 import { softwareLd } from '@site/src/components/site/structured';
+import { useCases } from '@site/src/data/useCases';
 import styles from './home.module.css';
+
+const RUN = 'docker run -p 8080:8080 ghcr.io/context2/cxt2/gateway:latest';
+
+const ROLES = [
+  [Person, 'For teams', 'Put your documents in a space, share it with the people who need it, and ask it questions. Every answer shows the passages it came from.', '#teams', 'How teams use it'],
+  [Controls, 'For admins', 'Decide who reads and writes each space, group people and agents, set guardrails and limits, and see every request in the audit log.', '#admins', 'What admins control'],
+  [Developer, 'For developers', 'Point an MCP client, a REST call or another agent at the same spaces. Publish skills once and every permitted agent can load them.', '/developers', 'Developer overview'],
+];
+
+const TEAMS = [
+  { icon: Spaces, title: 'Spaces for your documents', shot: 'space', alt: 'The Engineering space in the console, listing its documents with their source, who may read each one and when it was updated.',
+    text: 'Upload files or connect a source, and the documents land in a space with its own readers and writers. Each document keeps who may read it.', link: ['Spaces and documents', '/docs/use/spaces-and-documents'] },
+  { icon: Ask, title: 'Ask in plain language', shot: 'playground-results', alt: 'Playground results for the question how do I roll back a deployment, with four cited passages from the Engineering and Company spaces.',
+    text: 'Type a question and get the passages that answer it, with the document and space each came from. You only ever see what you may read.', link: ['Ask in the Playground', '/docs/use/ask-in-the-playground'] },
+  { icon: Traces, title: 'See why these results', shot: 'playground-insights', alt: 'Playground insights showing which spaces the question was routed to, how confident each decision was and that no passages were held back.',
+    text: 'Insights under the results show which spaces the question went to and why, how sure each step was, and how many passages access rules held back.', link: ['Playground insights', '/docs/use/ask-in-the-playground'] },
+  { icon: Share, title: 'Share skills with colleagues', shot: 'skill', alt: 'The pdf-forms skill in the console, with its instructions, version, files, loads in the last seven days and who may use it.',
+    text: 'A skill is a set of instructions, written once and shared. Publish it to your organization, choose who may use it, and everyone loads the same version.', link: ['Publish a skill', '/docs/use/publish-a-skill'] },
+];
+
+const ADMINS = [
+  { icon: Guardrails, title: 'Guardrails on every answer', shot: 'guardrails-chain', alt: 'The content chain in the console: secret masking always on, then personal data masking, hidden text removal, blocked terms, prompt injection check and a length limit.',
+    text: 'Choose the checks that run on answers and their order. Secret masking, space and document access and the boundary between organizations always run.', link: ['Organization guardrails', '/docs/cloud/organization-guardrails'] },
+  { icon: Users, title: 'Groups for people and agents', shot: 'groups', alt: 'The Groups page listing groups with how many members and spaces each one has.',
+    text: 'Make groups of users, registered agents and other groups, then name a group as a reader or writer of a space.', link: ['Groups', '/docs/cloud/groups'] },
+  { icon: Controls, title: 'Request limits', shot: 'limits', alt: 'Request limits: requests per minute for the organization and per agent, tokens per day and per answer, and searches per day, each beside the plan value.',
+    text: 'Set requests per minute for the organization and each agent, tokens a day, tokens per answer and searches a day, each at or under your plan.', link: ['Request limits', '/docs/cloud/organization-guardrails'] },
+  { icon: Audit, title: 'An audit line for every request', shot: 'audit-content', alt: 'The audit log: a chart of requests over the last day, then a table of requests with time, status, who asked and the operation.',
+    text: 'Every request is recorded with who asked, the operation and the decision, never the content. Filter it, export it, and open a request to see its steps.', link: ['See what was asked', '/docs/use/see-what-was-asked'] },
+  { icon: Traces, title: 'Traces of each request', shot: 'traces-row', alt: 'A trace opened in the console, with a timeline of its steps: check access, search, retrieve passages, order results, compose answer and guardrail check.',
+    text: 'Open a request to see a timeline of what happened inside it, from the access check to the guardrails, in plain product words.', link: ['Observability', '/docs/administrator/observability'] },
+];
 
 const CODE = [
   {
@@ -23,162 +57,188 @@ const CODE = [
     "context-gateway": {
       "type": "http",
       "url": "https://gateway.example.com/mcp",
-      "headers": { "Authorization": "Bearer <your token>" }
+      "headers": { "Authorization": "Bearer <your key>" }
     }
   }
 }`,
-    note: 'Tools include search, fetch_document, get_related, remember and recall. A client without a token is sent to the gateway\'s OAuth sign-in.',
+    note: 'Tools include search, fetch_document, remember, recall and the skill tools. A desktop assistant without a key is sent to sign in instead.',
   },
   {
     label: 'REST', file: 'POST /cx/v1/search', language: 'bash',
     code: `curl -s https://gateway.example.com/cx/v1/search \\
-  -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \\
-  -d '{"query": "how do I roll back a deployment?", "spaces": ["engineering"],
-       "top_k": 5, "token_budget": 2000}'`,
-    note: 'Each result has its chunk, document and space ids, the content, a score, the source metadata, highlights and guardrail flags.',
+  -H "Authorization: Bearer $KEY" -H 'content-type: application/json' \\
+  -d '{"query": "how do I roll back a deployment?",
+       "spaces": ["engineering"], "top_k": 5}'`,
+    note: 'Each result carries its document and space, the passage, a score and the source, filtered to what the caller may read.',
   },
   {
     label: 'A2A', file: 'POST /a2a', language: 'bash',
-    code: `curl -s https://gateway.example.com/a2a -H "Authorization: Bearer $TOKEN" \\
+    code: `curl -s https://gateway.example.com/a2a -H "Authorization: Bearer $KEY" \\
   -H 'content-type: application/json' -d '{
   "jsonrpc": "2.0", "id": 1, "method": "message/send",
   "params": {"message": {"role": "user", "messageId": "1",
     "parts": [{"kind": "text", "text": "How do we roll back?"}]}}
 }'`,
-    note: 'The reply has two parts: numbered, cited passages as text, and the full search result as data.',
+    note: 'Another agent asks in plain language and gets numbered, cited passages back.',
   },
   {
-    label: 'Memory', file: 'POST /cx/v1/memories', language: 'bash',
-    code: `curl -s https://gateway.example.com/cx/v1/memories -H "Authorization: Bearer $TOKEN" \\
-  -H 'content-type: application/json' -d '{"messages": "I deploy with canary releases"}'
+    label: 'Skills', file: 'cx skills sync', language: 'bash',
+    code: `# Mirror the skills you may load into a local folder
+cx skills sync ./skills
 
-curl -s "https://gateway.example.com/cx/v1/memories?query=deploy&top_k=5" \\
-  -H "Authorization: Bearer $TOKEN"`,
-    note: 'A memory belongs to the exact agent and person in the token. Another person, or another agent, sees nothing.',
+# Or fetch them all as one zip with a lock file
+curl -s https://gateway.example.com/cx/v1/skills/bundle \\
+  -H "Authorization: Bearer $KEY" -o skills.zip`,
+    note: 'Agents also load skills over MCP with list_skills, search_skills, get_skill and read_skill_file.',
   },
 ];
 
+const SKILL_FACTS = [
+  ['Publish', 'Write it in the console, upload a folder or zip, or import a GitHub or GitLab folder.'],
+  ['Version', 'Every publish is a numbered, immutable version. Roll back to an older one at any time.'],
+  ['Scan', '33 checks read every version before an agent can load it. Blocked versions are never served.'],
+  ['Share', 'Choose who may use a skill: everyone, groups, people or agents. Every load is recorded.'],
+];
+
+function HeroVisual() {
+  return (
+    <div className={styles.visual}>
+      <Shot name="space" eager className={styles.back}
+        alt="The Context Gateway console showing the Engineering space: its documents, their sources and who may read each one." />
+      <Shot name="playground-results" eager className={styles.front}
+        alt="Playground results with four cited passages for the question how do I roll back a deployment." />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <Layout description="CXT2 makes Context Gateway: cited, guardrailed answers for AI agents from your own documents, filtered to what each person and agent may read. Managed cloud or self-hosted." image="img/og/home.jpg" jsonLd={softwareLd}>
+    <Layout description="Context Gateway is one place for what your company knows. People ask their documents and get answers with sources; their agents use the same spaces and permissions over MCP, REST and A2A." image="img/og/home.jpg" jsonLd={softwareLd}>
       <section className={styles.hero} aria-labelledby="hero-title">
+        <Streaks />
+        <div className="cx-lines cx-lines-hero" aria-hidden="true" />
         <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <Link to="/changelog" className={styles.pill}><span>New in 0.14</span> Groups and organization guardrails <i aria-hidden="true">→</i></Link>
-            <h1 id="hero-title" className={styles.title}>Context for AI agents that <em className={styles.grad}>respects who is asking.</em></h1>
+            <Link to="/changelog" className={styles.news}><b>New</b><span>A redesigned console and a skills registry</span><ArrowRight size={16} /></Link>
+            <h1 id="hero-title" className={styles.title}>Company knowledge, for people and their agents.</h1>
             <p className={styles.sub}>
-              Context Gateway sits between your agents and your documents. It answers with cited passages,
-              filtered to what each agent and the person it works for may read, and writes an audit line for every request.
+              Upload documents, share them in spaces and ask questions in plain language, with the sources shown. Your agents use the
+              same spaces, under the same permissions.
             </p>
-            <Actions center>
-              <Button href={CONSOLE} size="lg">Start free</Button>
-              <Button to="/docs/get-started/quickstart" variant="secondary" size="lg">Quickstart</Button>
-            </Actions>
-            <dl className={styles.facts}>
-              <div><dt>Protocols</dt><dd>MCP, REST, A2A</dd></div>
-              <div><dt>Connectors</dt><dd>{connectorCount} and uploads</dd></div>
-              <div><dt>Runs</dt><dd>Cloud or self-hosted</dd></div>
-            </dl>
+            <div className={styles.boxes}>
+              <CommandBox command={RUN} label="Copy the docker command" />
+              <BoxLink href={CONSOLE} strong sub="Hosted by us. Basic is $0 a month.">Start free</BoxLink>
+            </div>
           </div>
-          <div className={styles.demo}><HeroDemo /></div>
+          <HeroVisual />
         </Container>
       </section>
 
-      <section className={styles.stats} aria-label="At a glance">
+      <section className={styles.roles} aria-labelledby="roles-title">
         <Container>
-          <dl>
-            <div><dt>{connectorCount}+</dt><dd>connectors for the sources you already use</dd></div>
-            <div><dt>3</dt><dd>protocols on one gateway: MCP, REST and A2A</dd></div>
-            <div><dt>0</dt><dd>unreadable documents that can change a result</dd></div>
-            <div><dt>1</dt><dd>hash-chained audit line for every request</dd></div>
-          </dl>
-        </Container>
-      </section>
-
-      <section className={styles.marquee} aria-labelledby="sources">
-        <Container>
-          <h2 id="sources" className={styles.marqueeTitle}>
-            <b>Bring the sources you already have.</b> Confluence, SharePoint, Google Drive and Zendesk keep their own permissions.
+          <h2 id="roles-title" className={styles.statement}>
+            People ask it directly. <span>Their agents ask it too.</span>
           </h2>
+          <p className={styles.statementSub}>One set of spaces, one set of permissions, one audit log, whether the question comes from a colleague in the console or an assistant over MCP.</p>
+          <div className={styles.rolesRows}><Rows items={ROLES.map(([, title, text, to, more]) => ({ title, text, to, more }))} /></div>
         </Container>
-        <Marquee />
       </section>
+
+      <Section id="teams" labelledBy="teams-title">
+        <Head id="teams-title" eyebrow="For teams" title="Ask your own documents, and see where every answer came from."
+          lead="Everyone in your organization signs in to the console, opens the spaces they may read and asks. Nothing you may not read ever shapes a result." />
+        <FeatureTabs items={TEAMS} label="What teams do in Context Gateway" />
+      </Section>
+
+      <Section id="agents" labelledBy="agents-title">
+        <div className={styles.agents}>
+          <div className={styles.agentsCopy}>
+            <Head id="agents-title" eyebrow="For agents" title="Your agents use the same spaces, with the same rules."
+              lead="An agent gets a key or signs in, then asks over MCP, REST or A2A. It sees only what its key allows, and when it acts for a person, only what both may read." />
+            <ul className={styles.points}>
+              <li><b>Connect in three steps.</b> Create a key, choose a client, copy a ready setup and try a prompt.</li>
+              <li><b>Sign in from desktop assistants.</b> Clients that support MCP sign-in connect without pasting a key, and appear under Apps.</li>
+              <li><b>Memory per agent and person.</b> What an agent remembers for one person stays with that person.</li>
+            </ul>
+            <Actions><Button to="/developers">Developer overview</Button><Button to="/docs/get-started/connect-an-agent" variant="secondary">Connect an agent</Button></Actions>
+          </div>
+          <div className={styles.agentsCode}>
+            <CodeTabs tabs={CODE} />
+          </div>
+        </div>
+      </Section>
+
+      <Section id="skills" labelledBy="skills-title" className={styles.skillsBand}>
+        <Streaks variant="section" />
+        <div className={styles.skills}>
+          <Head id="skills-title" eyebrow="Skills registry" title="Write instructions once. Every permitted agent loads the same version."
+            lead="Skills are folders with a SKILL.md: how to fill a form, write release notes or answer a refund. Publish them to your organization and agents load them over the MCP connection they already use." />
+          <div className={styles.skillsVisual}>
+            <Shot name="skill-files" className={styles.skillsBack} alt="The Files tab of the pdf-forms skill: a file tree with SKILL.md, a script and a reference file, and a preview of the instructions." />
+            <Shot name="skill-security" className={styles.skillsFront} alt="The Security tab of a skill: a Warning result with three findings, each linked to its file and line, and Accept finding buttons." />
+          </div>
+          <dl className={styles.facts}>
+            {SKILL_FACTS.map(([t, d], i) => (
+              <div key={t} className="cx-reveal" style={{ '--i': i }}><dt>{t}</dt><dd>{d}</dd></div>
+            ))}
+          </dl>
+          <p className={styles.note}><Skills size={16} /> Skills are on the Standard and Ultimate plans. <Link to="/products#skills">How the registry works</Link></p>
+        </div>
+      </Section>
+
+      <Section id="admins" labelledBy="admins-title">
+        <Head id="admins-title" eyebrow="For admins" title="Control who reads what, and see everything that was asked."
+          lead="Access is decided before anything is searched, the same way for a person in the console and an agent over MCP." />
+        <FeatureTabs items={ADMINS} reverse label="What admins control in Context Gateway" />
+        <p className={styles.after}><SkillScan size={16} /> The gateway only serves text. It never runs a skill or a script. <Link to="/security">How security works</Link></p>
+      </Section>
 
       <Section labelledBy="new">
         <WhatsNew />
       </Section>
 
-      <Section labelledBy="what">
-        <div className={styles.split}>
-          <Head id="what" eyebrow="What it does" title="One gateway for permissions, citations, guardrails and audit." />
-          <p className={styles.aside}>Without it, every agent team rebuilds the same pieces, and each copy decides access a little differently. The gateway does it once, the same way for every agent and protocol.</p>
-        </div>
-        <Bento />
-      </Section>
-
-      <Section tone="dark" labelledBy="rails">
-        <Head id="rails" eyebrow="Guardrails" title="What a document says never becomes an order to your agent."
-          lead="Documents are untrusted input. Every passage is checked on the way out, so a leaked key, a planted instruction or a data-stealing link stops at the gateway." />
-        <Guardrails />
-      </Section>
-
-      <Section tone="subtle" labelledBy="how">
-        <Head id="how" eyebrow="How a request works" title="Six checks between a question and an answer." />
-        <HowItWorks />
-      </Section>
-
-      <Section labelledBy="code">
-        <div className={styles.codeSplit}>
-          <div>
-            <Head id="code" eyebrow="For developers" title="Connect an agent in a few lines."
-              lead="Point an MCP client at /mcp, call REST at /cx/v1 with OpenAPI 3.1, or let other agents ask over A2A. Same token, same rules." />
-            <ul className={styles.endpoints}>
-              <li><code>/mcp</code><span>Streamable HTTP, tools, resources and a cited_answer prompt</span></li>
-              <li><code>/cx/v1</code><span>Search, augment, documents, memories, admin</span></li>
-              <li><code>/a2a</code><span>JSON-RPC message/send, with an agent card</span></li>
-            </ul>
-            <Actions><Button to="/docs/reference/rest-api" variant="secondary">API reference</Button></Actions>
+      <Section id="run" labelledBy="run-title">
+        <Head id="run-title" eyebrow="Run it" title="Hosted by us, or on your own servers." />
+        <div className={styles.run}>
+          <div className={styles.runCell}>
+            <span className={styles.runBadge}><Cloud size={16} /> Hosted</span>
+            <h3>Sign up, create an organization, add documents.</h3>
+            <p>We run and update the gateway. Each organization has its own plan, members and limits, and up to three organizations sit under one account. Basic is $0; Standard is $49 and Ultimate $399 a month per organization.</p>
+            <Actions><Button href={CONSOLE}>Start free</Button><Button to="/pricing" variant="ghost">Compare plans</Button></Actions>
           </div>
-          <CodeTabs tabs={CODE} />
-        </div>
-      </Section>
-
-      <Section tone="subtle" labelledBy="cases">
-        <div className={styles.split}>
-          <Head id="cases" eyebrow="Use cases" title="Built for agents that read private knowledge." />
-          <p className={styles.aside}><Link to="/use-cases">All use cases</Link>, each with the configuration it needs.</p>
-        </div>
-        <UseCaseList />
-      </Section>
-
-      <Section labelledBy="deploy">
-        <Head id="deploy" eyebrow="Deploy" title="Run it our way or yours." />
-        <div className={styles.deploy}>
-          <div className={styles.option}>
-            <span className={styles.badge}><Cloud size={14} /> Context Gateway Cloud</span>
-            <h3>Sign up, add documents, connect an agent.</h3>
-            <p>We run, update and scale the gateway. You manage spaces, people and tokens in the console. Basic is $0; Standard is $49 and Ultimate $399 a month per organization.</p>
-            <Actions><Button href={CONSOLE}>Start free</Button><Button to="/pricing" variant="ghost">Pricing</Button></Actions>
-          </div>
-          <div className={styles.option}>
-            <span className={styles.badge}><Server size={14} /> Self-hosted</span>
+          <div className={styles.runCell}>
+            <span className={styles.runBadge}><Server size={16} /> Self-hosted</span>
             <h3>One container next to your PostgreSQL.</h3>
-            <pre className={styles.terminal}><code><span>$</span> docker run -d -p 8080:8080 \{'\n'}    -e DB_DSN=postgresql://… \{'\n'}    ghcr.io/context2/cxt2/gateway:latest</code></pre>
-            <Actions><Button to="/docs/installation/overview" variant="secondary">Install guide</Button><Button to="/products#self-hosted" variant="ghost">Compare</Button></Actions>
+            <p>Run the same gateway with your single sign-on, every connector in the marketplace and your own settings. There are no plans: the limits are the ones you set.</p>
+            <CommandBox command={RUN} label="Copy the docker command" className={styles.runCommand} />
+            <Actions><Button to="/docs/installation/overview" variant="secondary">Install guide</Button><Button to="/products#compare" variant="ghost">Compare hosted and self-hosted</Button></Actions>
           </div>
         </div>
+        <p className={styles.after}>Sources include uploads and {connectorCount} connectors such as Confluence, SharePoint, Google Drive and Zendesk. <Link to="/marketplace">See the marketplace</Link></p>
+      </Section>
+
+      <Section labelledBy="cases-title">
+        <Eyebrow>Use cases</Eyebrow>
+        <h2 id="cases-title" className="sr-only">Use cases</h2>
+        <ul className={styles.cases}>
+          {useCases.map((u) => (
+            <li key={u.slug}><Link to={`/use-cases/${u.slug}`}><span>{u.name}</span><small>{u.tagline}</small></Link></li>
+          ))}
+        </ul>
       </Section>
 
       <section className={styles.closing} aria-labelledby="closing">
+        <Streaks variant="closing" />
         <Container className={styles.closingInner}>
-          <div>
-            <h2 id="closing">Give your agents the right context.</h2>
-            <p>Start on Basic at no cost, or read the quickstart and run it yourself.</p>
+          <div className={styles.closingCopy}>
+            <h2 id="closing">Bring what your company knows into one place.</h2>
+            <p>Start on Basic at no cost and invite your team, or read the quickstart and run it yourself.</p>
           </div>
-          <Actions>
-            <Button href={CONSOLE} size="lg">Start free</Button>
-            <Button to="/docs/" variant="secondary" size="lg">Read the docs</Button>
-          </Actions>
+          <div className={styles.closingBoxes}>
+            <BoxLink href={CONSOLE} strong sub="Hosted. Basic is $0 a month.">Start free</BoxLink>
+            <BoxLink to="/docs/" sub="Guides for people, admins and developers">Read the docs</BoxLink>
+            <BoxLink to="/contact" sub="Plans, self-hosting and licensing">Talk to us</BoxLink>
+          </div>
         </Container>
       </section>
     </Layout>

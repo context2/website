@@ -5,7 +5,7 @@ export const FLOWS = {
     label: 'An agent reaches a CXI provider through any gateway or none, over MCP, REST or A2A. Inside, bindings call a retrieval core that runs plugins.',
     group: { label: 'CXI provider', nodes: ['api', 'core', 'pl'] },
     column: 250,
-    nodes: [['a', 0, 0.35, 'Agent'], ['g', 1, 0.35, 'Any gateway', 'WSO2, Kong, Envoy,', 'agentgateway, none'], ['api', 2, 0.35, 'Bindings'], ['core', 2, 1.55, 'Retrieval core'],
+    nodes: [['a', 0, 0.35, 'Agent'], ['g', 1, 0.35, 'Any gateway', 'Kong, Envoy,', 'agentgateway, none'], ['api', 2, 0.35, 'Bindings'], ['core', 2, 1.55, 'Retrieval core'],
       ['pl', 2, 2.75, 'Plugins', 'connector, parser,', 'chunker, embedder,', 'store, guardrail']],
     edges: [['a', 'g'], ['g', 'api', 'CXI'], ['api', 'core'], ['core', 'pl']],
   },

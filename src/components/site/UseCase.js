@@ -2,43 +2,26 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from './Layout';
-import { Actions, Button, Container, Head, Section } from './ui';
-import UseCaseList from './UseCaseList';
+import { BoxLink, Container, Head, PageHero, Section } from './ui';
+import { caseShots } from './UseCaseGrid';
+import UseCaseGrid from './UseCaseGrid';
+import Shot from './Shot';
+import FlowDiagram from './FlowDiagram';
+import Streaks from './Streaks';
 import PluginIcon from '@site/src/components/PluginIcon';
-import { Agents, ArrowRight, Docs, Guardrails } from './icons';
-import * as Icons from './icons';
+import { ArrowRight } from './icons';
 import { CONSOLE } from './links';
 import { useCases } from '@site/src/data/useCases';
 import { plugins } from '@site/src/data/plugins';
 import styles from './UseCase.module.css';
 
 const url = 'https://contextgw.cxt2.xyz';
-
-function Diagram({ diagram }) {
-  return (
-    <div className={styles.diagram} role="img" aria-label={`${diagram.sources.join(', ')} flow into Context Gateway, which applies ${diagram.checks.join(', ')}, and answers ${diagram.client}.`}>
-      <div className={styles.col}>
-        <p className={styles.colLabel}>Sources</p>
-        {diagram.sources.map((s, i) => <span key={s} className={`${styles.box} cx-reveal`} style={{ '--i': i }}><Docs size={14} />{s}</span>)}
-      </div>
-      <span className={styles.beam} aria-hidden="true" />
-      <div className={`${styles.col} ${styles.gate}`}>
-        <p className={styles.colLabel}>Context Gateway</p>
-        {diagram.checks.map((c, i) => <span key={c} className={`${styles.check} cx-reveal`} style={{ '--i': i + 1 }}><Guardrails size={14} />{c}</span>)}
-      </div>
-      <span className={styles.beam} aria-hidden="true" />
-      <div className={styles.col}>
-        <p className={styles.colLabel}>Client</p>
-        <span className={`${styles.box} ${styles.client} cx-reveal`} style={{ '--i': 4 }}><Agents size={14} />{diagram.client}</span>
-      </div>
-    </div>
-  );
-}
+const BACK = {"space": "The console showing a space with its documents and who may read each one.", "skills": "The Skills page: skills in use against the plan, and each skill with its scan result and version.", "playground-window": "The Playground with results for a question.", "traces-window": "Traces: requests with a timeline of their steps.", "audit": "The audit log with a chart of requests and a table of who asked what.", "overview": "The console Overview with one box to search or ask, recent items and spaces."};
 
 // One use case: the scenario, the problem, the steps with a diagram, the configuration, what it uses, and the way in.
 export default function UseCase({ slug }) {
   const u = useCases.find((c) => c.slug === slug);
-  const Icon = Icons[u.icon];
+  const hero = caseShots[u.slug] || ['space', ''];
   const used = u.plugins.map((s) => plugins.find((p) => p.slug === s)).filter(Boolean);
   const ld = {
     '@context': 'https://schema.org',
@@ -52,18 +35,9 @@ export default function UseCase({ slug }) {
   };
   return (
     <Layout title={u.name} description={`${u.short} ${u.problem}`} jsonLd={ld}>
-      <header className={styles.hero}>
-        <Container>
-          <nav className={styles.crumbs} aria-label="Breadcrumb"><Link to="/use-cases">Use cases</Link><span aria-hidden="true">/</span></nav>
-          <span className={styles.icon}><Icon size={22} /></span>
-          <h1 className={styles.title}>{u.title}</h1>
-          <p className={styles.scenario}>{u.scenario}</p>
-          <Actions>
-            <Button href={CONSOLE}>Start free</Button>
-            <Button to={u.features[0][1]} variant="secondary">Read the docs</Button>
-          </Actions>
-        </Container>
-      </header>
+      <PageHero eyebrow={`Use case: ${u.name}`} title={u.title} lead={u.scenario}
+        visual={hero[2] === hero[0] ? 'overview' : hero[2]} visualAlt={BACK[hero[2]] || ''} overlay={hero[0]} overlayAlt={hero[1]}
+        boxes={<><BoxLink href={CONSOLE} strong sub="Hosted. Basic is $0 a month.">Start free</BoxLink><BoxLink to={u.features[0][1]} sub={u.features[0][0]}>Read the docs</BoxLink></>} />
 
       <Section labelledBy="problem">
         <div className={styles.problem}>
@@ -74,6 +48,7 @@ export default function UseCase({ slug }) {
 
       <Section tone="subtle" labelledBy="how">
         <Head id="how" eyebrow="How Context Gateway solves it" title="Step by step." />
+        <div className={styles.flow}><FlowDiagram diagram={u.diagram} /></div>
         <div className={styles.solve}>
           <ol className={styles.steps}>
             {u.steps.map(([title, text], i) => (
@@ -84,8 +59,8 @@ export default function UseCase({ slug }) {
             ))}
           </ol>
           <div className={styles.side}>
-            <Diagram diagram={u.diagram} />
-            <div className={styles.code}><CodeBlock language={u.snippet.language} title={u.snippet.title}>{u.snippet.code}</CodeBlock></div>
+            {u.shot && <Shot name={u.shot.name} alt={u.shot.alt} />}
+            {u.snippet && <div className={styles.code}><CodeBlock language={u.snippet.language} title={u.snippet.title}>{u.snippet.code}</CodeBlock></div>}
           </div>
         </div>
       </Section>
@@ -96,31 +71,36 @@ export default function UseCase({ slug }) {
             <Head id="uses" eyebrow="What it uses" title="Features" />
             <ul className={styles.features}>
               {u.features.map(([label, to]) => (
-                <li key={label}><Link to={to}>{label}<ArrowRight size={14} /></Link></li>
+                <li key={label}><Link to={to}>{label}<ArrowRight size={16} /></Link></li>
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className={styles.pluginsTitle}>Plugins</h3>
+          {used.length === 0 && <Shot name={hero[2]} alt={BACK[hero[2]] || ''} />}
+          {used.length > 0 && <div>
+            <Head id="plugins" eyebrow="For self-hosted gateways" title="Plugins" />
             <ul className={styles.plugins}>
               {used.map((p) => (
                 <li key={p.slug}><Link to={`/marketplace/${p.slug}`}><PluginIcon name={p.name} kind={p.kind} size={20} /><span><b>{p.title}</b><small>{p.kindTitle}</small></span></Link></li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </Section>
 
       <section className={styles.cta} aria-labelledby="cta">
+        <Streaks variant="closing" />
         <Container className={styles.ctaInner}>
-          <div><h2 id="cta">Try it with your own documents.</h2><p>Basic is $0. Upload files, issue a token and connect an agent.</p></div>
-          <Actions><Button href={CONSOLE} size="lg">Start free</Button><Button to="/docs/get-started/quickstart" variant="secondary" size="lg">Quickstart</Button></Actions>
+          <div><h2 id="cta">Try it with your own documents.</h2><p>Basic is $0 a month. Create a space, upload files, invite your team and connect an agent.</p></div>
+          <div className={styles.ctaBoxes}>
+            <BoxLink href={CONSOLE} strong sub="Hosted by us">Start free</BoxLink>
+            <BoxLink to="/docs/get-started/quickstart" sub="Run it yourself">Quickstart</BoxLink>
+          </div>
         </Container>
       </section>
 
       <Section labelledBy="more">
         <Head id="more" title="More use cases" />
-        <UseCaseList exclude={u.slug} />
+        <UseCaseGrid exclude={u.slug} />
       </Section>
     </Layout>
   );

@@ -60,7 +60,7 @@ function Flow({ flow }) {
         const bottom = Math.max(...inside.map((p) => p.y)) + H / 2 + 20;
         return (
           <g>
-            <rect x={left} y={top} width={right - left} height={bottom - top} rx="16" className={styles.group} />
+            <rect x={left} y={top} width={right - left} height={bottom - top} rx="8" className={styles.group} />
             <text x={left + 14} y={top + 18} className={styles.groupLabel}>{flow.group.label}</text>
           </g>
         );
@@ -82,7 +82,7 @@ function Flow({ flow }) {
         const top = y - (lines.length * 13) / 2 + 4;
         return (
           <g key={id}>
-            <rect x={x - W / 2} y={y - h / 2} width={W} height={h} rx="12" className={styles.box} />
+            <rect x={x - W / 2} y={y - h / 2} width={W} height={h} rx="6" className={styles.box} />
             <Icon name={flow.icons[id]} x={x - W / 2 + 10} y={y - ICON / 2} />
             <text x={x - W / 2 + 54} y={top} className={styles.title}>{title}</text>
             {lines.map((line, i) => <text key={line} x={x - W / 2 + 54} y={top + 15 + i * 13} className={styles.sub}>{line}</text>)}
@@ -105,7 +105,7 @@ function Sequence({ sequence }) {
       {sequence.actors.map((name, i) => (
         <g key={name}>
           <line x1={x(i)} y1="76" x2={x(i)} y2={height} className={styles.life} />
-          <rect x={x(i) - 66} y="4" width="132" height="72" rx="12" className={styles.box} />
+          <rect x={x(i) - 66} y="4" width="132" height="72" rx="6" className={styles.box} />
           <Icon name={sequence.icons[i]} x={x(i) - ICON / 2} y={12} />
           <text x={x(i)} y="66" className={styles.title} style={{ textAnchor: 'middle' }}>{name}</text>
         </g>

@@ -39,9 +39,16 @@ first run) and no spaces. Everything else takes the defaults below.
 |---|---|---|
 | `resource` | the request's base URL | Public URL of the gateway, used in RFC 9728 metadata. Set it behind a proxy |
 | `sso` | none | People sign in to the console with an OpenID Connect application: `issuer`, `client_id`, `client_secret` (leave out for a public client), `redirect_uri` and `access` (`allowed_domains`, `require_roles`, `mode`: `auto`, `approval` or `deny`). See [Web console](../administrator/console.md#sign-in) and `SSO.md` |
+| `sso.scopes` | `[openid, profile, email]` | Add your provider's roles scope when it needs one |
+| `sso.session_ttl` | `8h` | How long a console session lasts: `8h`, `30m`, `1d` or a number of hours |
+| `sso.console_link` | `false` | `true` lets `cx link` sign an admin in while single sign-on is on |
+| `sso.logout` | `provider` | `provider` also signs out at the provider; `local` ends only the gateway's session |
+| `sso.tenants.enabled` | `false` | A person's first sign-in makes their own account (a hidden root), and onboarding makes their first organization. This is how Context Gateway Cloud works |
+| `sso.tenants.max_orgs` | `3` | Organizations a person may create in their account. A plan never changes it |
+| `sso.tenants.plan` | the built-in Basic plan | Each new organization's starter plan, until a control plane sets one |
 | `token_registry` | `file` | Where tokens issued here are recorded: `file` (`tokens.json` beside the key set) or `postgres` (a `tokens` table every replica shares; tokens in an existing `tokens.json` are imported on first use) |
 
-The gateway's own issuer, audience and key set are fixed: `identity.issuer`, `audience`, `jwks` and `provider` stop startup if set, as do the removed `admin`, `orgs`, `default_org` and a space's `org`. A person is an admin by the identity provider's role `admin`, and a token by `cx token --role admin`.
+The gateway's own issuer, audience and key set are fixed: `identity.issuer`, `audience`, `jwks` and `provider` stop startup if set, as does the removed top-level `admin`. A person is an admin by the identity provider's role `admin`, and a token by `cx token --role admin`.
 
 :::danger
 Anyone who can read the private key can mint any token. Keep it in a secret and out of images.
@@ -180,7 +187,7 @@ Off by default; see [Intelligence](../administrator/intelligence.md). Every numb
 | `max_candidates` | `20` | Passages or documents sent to the provider in one request |
 | `document_passages` | `3` | Chunks of a document sent when the document stands for its text |
 | `price_per_million` | `0.042` | USD per million provider input tokens, to attribute cost |
-| `stale_after_days` | `730` | Documents dated or updated longer ago are flagged outdated. `0` is off |
+| `stale_after_days` | `730` | Documents not dated or updated within this many days are flagged outdated. `0` is off |
 | `duplicate_threshold` | `0.8` | Fingerprint overlap (0 to 1) above which documents are near copies |
 | `superseded_similarity` | `0.4` | Overlap above which a newer document may replace an older one |
 | `fingerprint_size` | `64` | Hashes in a document fingerprint |
@@ -252,6 +259,17 @@ Set `console.allow_install: false` if admins should not be able to install modul
 :::
 
 Spaces created in the console are saved to `.contextgw/spaces.yaml` in the data directory and, while the console is enabled, replace the values from `values.yaml` at startup. `values.yaml` is never rewritten.
+
+## skills
+
+The skills registry. See [Skills](../userguide/skills.md).
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Serve the skills tools, `skill://` resources, the `use_skill` prompt, the bundle and the console routes |
+| `max_file_bytes` | `1048576` | Largest file in a skill version |
+| `max_version_bytes` | `8388608` | Largest skill version, all files together |
+| `rescan_hours` | `24` | Hours between checks for skills last scanned with older rules |
 
 ## orgs
 

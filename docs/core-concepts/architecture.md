@@ -127,7 +127,7 @@ The store only returns candidates that the caller may see. BM25 and rank fusion 
 | From source | [From source](../installation/from-source.md) |
 | One image with Valkey, NATS and OPA inside, run with Docker Compose | [Docker Compose](../installation/docker-compose.md) |
 | Kubernetes, namespace `contextgw` | [Kubernetes](../installation/kubernetes.md) |
-| Behind agentgateway, Kong or WSO2 AI Gateway | [AI gateways](../userguide/ai-gateways.md) |
+| Behind agentgateway, Kong or another AI gateway | [AI gateways](../userguide/ai-gateways.md) |
 
 A gateway in front decides only whether an agent may reach the gateway. Forward the caller's token, because the gateway validates it again and makes every access decision itself.
 

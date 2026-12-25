@@ -198,7 +198,7 @@ request bodies.
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/events` | Server-sent events; `changed` follows writes and syncs |
+| GET | `/events` | Server-sent events for every signed-in person: one `change` event (`{topic, org, ts}`, no data) per write, with `Last-Event-ID` replay |
 | GET | `/modules` | Plugins and marketplace modules |
 | POST | `/modules/install`, `/modules/update`, `/modules/uninstall` | Manage a module (`extra`, and for install `version`); needs `console.allow_install` |
 | POST | `/explain` | Why a caller can read a document or not (`document_id`, `subject`, `groups`, `act`) |
@@ -239,6 +239,19 @@ request bodies.
 | POST | `/users/action` | Change a person's role or status |
 | GET | `/playground` | What the Playground can run |
 | POST | `/playground/search`, `/playground/ask` | Search or ask as an agent |
+| GET, POST | `/groups` | List groups, or create one: `name`, `description`, `users`, `agents`, `groups` (sub-groups) |
+| GET | `/groups/choices` | The users, agents and groups that may be added |
+| GET, PUT, DELETE | `/groups/{name}` | Read, change or delete a group |
+| GET | `/guardrails/org` | A hosted organization's own limits and content chain |
+| PUT | `/guardrails/org/limits`, `/guardrails/org/chain` | Change them, each at or under the plan |
+| POST | `/guardrails/org/reset` | Back to the plan's limits and the standard chain |
+| GET, PUT | `/guardrails/org/skills` | The organization's skill scan policy |
+| GET | `/usage` | The caller's own organization: each limit with what is used |
+| GET | `/skills`, `/skills/usage` | Skills, and their loads. See [Skills](../userguide/skills.md#console-api) for every skills route |
+| POST | `/skills`, `/skills/import`, `/skills/{name}/versions` | Publish skills |
+| GET | `/orgs/{id}` | One organization: what it holds against its limits, today's use, billing and children |
+| GET, PUT, DELETE | `/orgs/{id}/members`, `/orgs/{id}/members/{uid}` | List members, change one's role, or remove one (a member may leave on their own) |
+| GET, POST, DELETE | `/invites`, `/invites/{email}?org=` | List, send or withdraw invitations |
 | POST | `/evaluate` | Run the golden set (`k`, `mode`) |
 | POST | `/conformance` | Run the conformance kit against this gateway |
 
@@ -263,12 +276,18 @@ These serve every signed-in person, whatever their role, with the console's sess
 | DELETE | `/cx/v1/me/sessions/{session_id}` | End one session |
 | GET | `/cx/v1/me/apps` | Apps you allowed |
 | DELETE | `/cx/v1/me/apps/{app_id}` | Remove an app, ending its tokens |
+| GET | `/cx/v1/console/me` | Your session: role, permissions, organization, memberships, invitations and, for an owner, the billing address |
+| POST | `/cx/v1/console/onboarding` | Create your first organization (`name`), or rename the current one |
+| POST | `/cx/v1/console/switch` | Work in another organization you belong to |
+| GET | `/cx/v1/console/invitations` | Invitations waiting for you |
+| POST | `/cx/v1/console/invitations/accept`, `/decline` | Answer an invitation (verified email only) |
 
 ## Outside /cx/v1
 
 | Method | Path | Authentication | Purpose |
 |---|---|---|---|
 | POST | `/mcp` | bearer | MCP over Streamable HTTP |
+| GET | `/cx/v1/skills/bundle` | bearer, or a signed link | One zip of the skills you may load, with `skills-lock.json` (`names`) |
 | POST | `/a2a` | bearer | A2A JSON-RPC `message/send` |
 | POST | `/v1/chat/completions` | bearer | Chat passthrough; needs `llm.upstream` |
 | GET | `/.well-known/context-provider` | public | Discovery |

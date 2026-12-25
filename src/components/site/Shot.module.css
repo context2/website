@@ -1,0 +1,6 @@
+.shot { position: relative; margin: 0; }
+.shot img { display: block; width: 100%; height: auto; }
+.frame { overflow: hidden; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); box-shadow: var(--c-shadow-lg); }
+.light { display: none !important; }
+:global(html[data-theme='light']) .light { display: block !important; }
+:global(html[data-theme='light']) .dark { display: none !important; }

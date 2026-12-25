@@ -20,11 +20,11 @@ Add the server to your MCP client's configuration:
 }
 ```
 
-The exact file format depends on the client. Get a token on the console's Connect page or as described in [Tokens](../administrator/tokens.md). A person signed in through single sign-on can also create a personal token under My tokens in Settings.
+The exact file format depends on the client. Get a token on the console's **Connect** page, which builds this setup for MCP, Claude Code, Cursor and VS Code with the key filled in, or as described in [Tokens](../administrator/tokens.md). A desktop assistant that supports sign-in, such as Claude, needs no token: give it the `/mcp` address and the person signs in (below).
 
 ## Authorization
 
-A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Authenticate: Bearer resource_metadata=...` challenge. The metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp` names the gateway as the authorization server, so an MCP client can register itself, send the person to a consent screen and receive tokens without a pasted header. An app that asks for no scope gets `cx:search` only. Behind a proxy, set `identity.resource` to the public URL. Every tool call authenticates again.
+A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Authenticate: Bearer resource_metadata=...` challenge. The metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp` names the gateway as the authorization server, so an MCP client can register itself, send the person to a consent screen and receive tokens without a pasted header. An app that asks for no scope gets `cx:search` only. The challenge names the gateway's public `https` address, and the app then appears on the console's Apps page and in the person's My apps. Behind a proxy, set `identity.resource` to the public URL. Every tool call authenticates again.
 
 ## Tools
 
@@ -32,6 +32,7 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 |---|---|---|
 | `capabilities` | none | read |
 | `list_spaces` | none | read |
+| `ask` | `question`, `spaces`, `top_k` (1 to 10, default 5) | read |
 | `search` | `query`, `spaces`, `top_k`, `token_budget`, `filters`, `mode` | read |
 | `fetch_document` | `document_id`, `section`, `token_budget` | read |
 | `get_related` | `chunk_id`, `top_k` | read |
@@ -43,6 +44,19 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `remember` | `messages` | write |
 | `recall` | `query`, `top_k` | read |
 | `forget` | `memory_id` | destructive |
+| `list_skills` | `cursor`, `limit` | read |
+| `search_skills` | `query`, `top_k` | read |
+| `get_skill` | `name`, `version` | read |
+| `read_skill_file` | `name`, `path`, `version` | read |
+| `sync_skills` | `names` | read |
+| `recommend_skills` | `task`, `top_k` | read, Ultimate plan |
+| `discover` | `query`, `top_k` | read, intelligence |
+| `recommend` | `task`, `kind` (`agent`, `tool`, `space` or `source`) | read, intelligence |
+| `check_evidence` | `question`, `document_ids` | read, intelligence |
+| `assess_risk` | `text` | read, intelligence |
+| `expand_query` | `query` | read, intelligence |
+| `next_step` | `task`, `done` | read, intelligence |
+| `check_action` | `tool_name`, `arguments` | read, intelligence |
 | `test_source` | `source` | admin, read |
 | `create_space` | `space_id`, `name`, `read`, `write`, `description`, `sources` | admin, write |
 | `connect_source` | `space_id`, `source` | admin, write |
@@ -51,7 +65,9 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `list_sources` | `space_id` | admin, read |
 | `sync_space` | `space_id`, `force` | admin, write |
 
-The last seven are listed when the console is on, and need a developer or admin, or a token with the `cx:spaces` or `cx:*`
+`tools/list` is filtered per caller, so a client is only offered what it may use: `ingest` and `delete_document` only when the caller may write to some space, the skills tools while `skills.enabled` is on, and the seven intelligence tools only while intelligence is on (see [Intelligence](../administrator/intelligence.md)). `ask` returns ready-to-cite context and its sources in one call, so it suits a question about internal knowledge. The skills tools are described in [Skills](skills.md).
+
+The space and source tools (`test_source` to `sync_space`) are listed when the console is on, and need a developer or admin, or a token with the `cx:spaces` or `cx:*`
 permission, which changes only spaces it may write to. A `source` is what the console's
 space form saves, such as `{"type": "github", "repo": "acme/docs", "token": "env:GITHUB_TOKEN"}`; secrets are only ever
 `env:` references. Connecting a source that cannot start (a missing setting) fails at once, and a connected space
@@ -62,7 +78,9 @@ syncs in the background.
 ## Resources and prompts
 
 - Resource `cx://{space_id}/{document_id}` (Markdown): attach a document you may read. The id may contain `/`.
+- Resource `skill://index` (JSON): every file of every skill you may load. Resource `skill://{org}/{name}/{path}`: one skill file.
 - Prompt `cited_answer`: arguments `question` and optional comma-separated `spaces`. It returns the top 5 passages as cited context with the question.
+- Prompt `use_skill`: argument `name`. It loads the skill and tells the agent to follow it, with its file list.
 
 ## Errors
 

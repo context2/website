@@ -1,25 +1,25 @@
-/* The documentation in the console's look: Inter, neutral greys, hairline cards, ink pill buttons, one blue. */
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+/* The documentation in the site's look: Geist, a near-black canvas by default, hairline borders, small radii, one blue. */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 @import './tokens.css';
 
 :root {
-  --ifm-color-primary: #2f55d4;
-  --ifm-color-primary-dark: #2a4dbf;
-  --ifm-color-primary-darker: #2848b4;
-  --ifm-color-primary-darkest: #213b94;
-  --ifm-color-primary-light: #4466d9;
-  --ifm-color-primary-lighter: #4f6fdb;
-  --ifm-color-primary-lightest: #6f8ae2;
+  --ifm-color-primary: #1f4fe0;
+  --ifm-color-primary-dark: #1c47ca;
+  --ifm-color-primary-darker: #1a43bf;
+  --ifm-color-primary-darkest: #15379d;
+  --ifm-color-primary-light: #3962e4;
+  --ifm-color-primary-lighter: #4669e5;
+  --ifm-color-primary-lightest: #6c88ea;
   --ifm-font-family-base: var(--font-sans);
   --ifm-font-family-monospace: var(--font-mono);
   --ifm-font-size-base: 100%;
   --ifm-line-height-base: 1.6;
-  --ifm-heading-font-weight: 500;
+  --ifm-heading-font-weight: 600;
   --ifm-heading-font-family: var(--font-sans);
   --ifm-heading-color: var(--c-title);
   --ifm-font-color-base: var(--c-text);
-  --ifm-global-radius: 10px;
+  --ifm-global-radius: 6px;
   --ifm-code-font-size: 88%;
   --ifm-navbar-height: var(--nav-h);
   --ifm-spacing-horizontal: 1.25rem;
@@ -54,13 +54,13 @@
 
 html[data-theme='dark'] {
   color-scheme: dark;
-  --ifm-color-primary: #9db4ff;
-  --ifm-color-primary-dark: #7f9cff;
-  --ifm-color-primary-darker: #7090ff;
-  --ifm-color-primary-darkest: #4b72ff;
-  --ifm-color-primary-light: #bbcbff;
-  --ifm-color-primary-lighter: #cad7ff;
-  --ifm-color-primary-lightest: #e6ecff;
+  --ifm-color-primary: #93b2ff;
+  --ifm-color-primary-dark: #7399ff;
+  --ifm-color-primary-darker: #638dff;
+  --ifm-color-primary-darkest: #3369ff;
+  --ifm-color-primary-light: #b3cbff;
+  --ifm-color-primary-lighter: #c3d6ff;
+  --ifm-color-primary-lightest: #f3f7ff;
   --pi-bg: #14161c;
   --pi-edge: #2a3142;
   --pi-ink: #ffffff;
@@ -143,21 +143,19 @@ html .button.button--secondary:hover {
   font-size: 15px;
 }
 
-/* ---------- Navigation: the console's top bar ---------- */
+/* ---------- Navigation: the site's header ---------- */
 .navbar {
-  --ifm-navbar-link-color: var(--c-muted);
+  --ifm-navbar-link-color: var(--c-text);
   --ifm-navbar-link-hover-color: var(--c-title);
   height: var(--nav-h);
   padding: 0 var(--gutter);
-  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-  backdrop-filter: saturate(160%) blur(12px);
-  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-grid);
   box-shadow: none;
 }
 
 .navbar__inner {
-  max-width: 1440px;
+  max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
 }
 
@@ -172,18 +170,18 @@ html .button.button--secondary:hover {
 }
 
 .navbar__title {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: var(--track-snug);
   color: var(--c-title);
 }
 
 .navbar__link {
-  padding: 6px 10px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--c-muted);
-  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--c-text);
+  border-radius: var(--r-control);
 }
 
 .navbar__link:hover,
@@ -196,12 +194,13 @@ html .button.button--secondary:hover {
 .navbar__item.navbar-cta {
   margin-left: 6px;
   padding: 0 16px;
-  height: 34px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
+  font-size: 14.5px;
   color: var(--c-btn-text);
   background: var(--c-btn);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
 }
 
 .navbar__item.navbar-cta:hover {
@@ -220,8 +219,8 @@ html .button.button--secondary:hover {
   font-size: 13px;
   color: var(--c-text);
   background-color: color-mix(in srgb, var(--c-raised) 55%, transparent);
-  border: 1px solid var(--c-border);
-  border-radius: 8px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-control);
 }
 
 .navbar__search-input:focus {
@@ -233,14 +232,15 @@ html .button.button--secondary:hover {
 }
 
 @media (max-width: 996px) {
-  .navbar__item.navbar-cta {
+  .navbar__item.navbar-cta,
+  .navbar__item.navbar-signin {
     display: none;
   }
 }
 
 /* ---------- Reading ---------- */
 [class*='docSidebarContainer_'] {
-  background: var(--c-subtle);
+  background: var(--c-bg);
   border-right: 1px solid var(--c-border);
 }
 
@@ -253,7 +253,7 @@ html .button.button--secondary:hover {
   padding: 6px 12px;
   font-weight: 500;
   color: var(--c-muted);
-  border-radius: 7px;
+  border-radius: var(--r-control);
 }
 
 .menu__link:hover {
@@ -566,7 +566,7 @@ html[data-theme='dark'] .theme-admonition-danger [class*='admonitionHeading_'] {
   font-size: 13px;
   font-weight: 500;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--r-control);
   color: var(--c-muted);
 }
 
@@ -706,7 +706,8 @@ html[data-theme='dark'] .theme-admonition-danger [class*='admonitionHeading_'] {
   fill: var(--c-subtle) !important;
 }
 
-.navbar-cta svg {
+.navbar-cta svg,
+.navbar-signin svg {
   display: none;
 }
 
@@ -717,4 +718,39 @@ html[data-theme='dark'] .theme-admonition-danger [class*='admonitionHeading_'] {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Code blocks keep the same inner padding as every other box */
+.theme-code-block [class*='codeBlockTitle_'] {
+  padding: 12px var(--cell);
+}
+
+.theme-code-block pre > code {
+  padding: 18px var(--cell);
+}
+
+.theme-admonition,
+.pagination-nav__link {
+  padding: var(--cell);
+}
+
+.cx-card {
+  padding: var(--cell) !important;
+}
+
+.table-of-contents {
+  padding-left: var(--cell) !important;
+}
+
+.table-of-contents .table-of-contents {
+  padding-left: calc(var(--cell) / 2) !important;
+}
+
+/* One canvas colour everywhere: Infima's own dark background would otherwise show below the first screen */
+html,
+html[data-theme='dark'],
+html[data-theme='light'] {
+  --ifm-background-color: var(--c-bg);
+  --ifm-background-surface-color: var(--c-bg);
+  background-color: var(--c-bg);
 }
