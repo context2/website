@@ -12,7 +12,7 @@ const summary = {
 
 export default function Terms() {
   return (
-    <Legal title="Terms of Service" updated="December 25, 2026"
+    <Legal title="Terms of Service"
       description="The terms that apply when you use Context Gateway Cloud and the CXT2 website.">
       <aside style={summary} aria-label="Summary">
         <p><strong>In short.</strong> These terms are the agreement between you and CXT2 for Context Gateway Cloud. The main points:</p>

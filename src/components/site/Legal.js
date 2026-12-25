@@ -16,13 +16,12 @@ function sections(children) {
   return out;
 }
 
-// A legal page: the title across the frame with the date beside it, then each section as a row, its heading at the left and its text at the right
-export default function Legal({ title, description, updated, children }) {
+// A legal page: the title across the frame, then each section as a row, its heading at the left and its text at the right
+export default function Legal({ title, description, children }) {
   const [intro, ...rest] = sections(children);
   return (
     <Layout title={title} description={description}>
-      <PageHero eyebrow="Legal" title={title}
-        aside={<dl className={styles.meta}><dt>Last updated</dt><dd>{updated}</dd></dl>} />
+      <PageHero eyebrow="Legal" title={title} />
       <Container>
         <div className={styles.rows}>
           <section className={styles.row} aria-label="Introduction">

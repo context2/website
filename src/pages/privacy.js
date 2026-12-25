@@ -14,7 +14,7 @@ const LEGAL = <a href="mailto:legal@cxt2.xyz">legal@cxt2.xyz</a>;
 
 export default function Privacy() {
   return (
-    <Legal title="Privacy Policy" updated="December 25, 2026"
+    <Legal title="Privacy Policy"
       description="What personal information CXT2 collects for Context Gateway Cloud and this website, why, and the choices you have.">
       <aside style={summary} aria-label="Summary">
         <p><strong>In short.</strong> This policy explains what personal information CXT2 handles for Context Gateway Cloud and this website. The main points:</p>
