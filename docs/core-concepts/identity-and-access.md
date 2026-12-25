@@ -42,6 +42,11 @@ A `group:<name>` grant also matches every member of the organization's own group
 
 Group and role claims can only produce `group:` and `role:` grants. A claim cannot name an agent or a user. A malformed identity claim rejects the whole token.
 
+:::note Context Gateway Cloud
+A hosted organization picks its own groups, people and registered agents, or Everyone (`*`), from lists. `role:` grants come from a self-hosted sign-in and are not offered there. See [Groups](../cloud/groups.md).
+:::
+
+
 ## Delegation is an intersection
 
 When a token names a user, two checks must both pass:

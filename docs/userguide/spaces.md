@@ -43,6 +43,10 @@ Relative paths resolve against the folder that holds `values.yaml`.
 
 A grant is one of `agent:<name>`, `user:<name>`, `group:<name>`, `role:<name>` or `"*"`. An agent acting for a user must pass both the agent's check and the user's. See [Access policy](../administrator/policy.md).
 
+:::note Context Gateway Cloud
+A hosted organization picks its own groups, people and registered agents, or Everyone (`*`), from lists. `role:` grants come from a self-hosted sign-in and are not offered there. See [Groups](../cloud/groups.md).
+:::
+
 A document can narrow access further inside its space, through front-matter `acl.read` or the source system's own permissions.
 
 ## List your spaces
