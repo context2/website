@@ -49,7 +49,7 @@ An example payload for an agent acting for a user:
 
 ## No other issuer
 
-The gateway accepts only its own tokens. `identity.provider`, and `identity.jwks` as a URL or `auto`, stop startup with a message that says so. Agents that had tokens at an identity provider are issued new ones here (`cx token`, or the console's Connect page); their groups and scopes come from you when you issue the token. People sign in through [single sign-on](console.md#sign-in), and MCP clients sign people in through the gateway, which is an OAuth authorization server.
+The gateway accepts only its own tokens. `identity.provider`, and `identity.jwks` as a URL or `auto`, stop startup with a message that says so. Agents that had tokens at an identity provider are issued new ones here (`cx token`, or the console's Connect page); their groups and scopes come from you when you issue the token. People sign in through [single sign-on](console.md#sign-in); assistants and agents send a key or token in an `Authorization: Bearer` header.
 
 ## Roles
 
@@ -57,7 +57,7 @@ A person's gateway role (`admin`, `developer` or `member`) comes from their prov
 
 ## Client discovery
 
-An unauthenticated request gets `401` with `WWW-Authenticate: Bearer resource_metadata="..."`, plus `error="invalid_token"` if a token was sent. `/.well-known/oauth-protected-resource` (and `/mcp` under it) returns RFC 9728 metadata naming the issuer as the authorization server.
+A request without a valid bearer token gets `401` with a plain `WWW-Authenticate: Bearer` challenge, plus `error="invalid_token"` when a token was sent.
 
 ## On Kubernetes
 

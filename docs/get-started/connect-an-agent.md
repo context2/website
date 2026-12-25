@@ -14,7 +14,7 @@ export GATEWAY_TOKEN=$(.venv/bin/cx token dev-assistant --group engineering --tt
 
 The token is short and opaque (`cx_...`) and lasts 3600 seconds unless you pass `--ttl`. Add `--jwt` for a signed JWT, which an AI gateway that verifies signatures needs. In a container, run it inside: `docker exec contextgw cx token ...`. See [Tokens](../administrator/tokens.md).
 
-The console's **Connect** page also issues keys in three steps (create a key, choose a client, copy the setup with the key filled in), checks the connection and offers a prompt to try. A desktop assistant such as Claude, Cursor or VS Code can instead sign in as its person through the gateway's OAuth consent screen, with no key: choose **Connect without a key** on the Connect page. See [Connect an assistant or agent](../use/connect-an-assistant.md).
+The console's **Connect** page also issues keys in three steps (create a key, choose a client, copy the setup with the key filled in), checks the connection and offers a prompt to try. It has setups for MCP, Claude Code, Cursor, VS Code and REST, each sending the key in an `Authorization: Bearer` header. A client that cannot send a header, such as the Claude.ai and Claude Desktop custom connectors, cannot connect. See [Connect an assistant or agent](../use/connect-an-assistant.md).
 
 ## 2. Connect over MCP
 
@@ -105,10 +105,9 @@ A client can find every binding from the server's origin:
 
 ```bash
 curl -s localhost:8080/.well-known/context-provider
-curl -s localhost:8080/.well-known/oauth-protected-resource
 ```
 
-A missing or invalid token gets HTTP 401 with a `WWW-Authenticate: Bearer resource_metadata=...` header. Behind a proxy, set `identity.resource` to the public URL.
+A missing or invalid token gets HTTP 401 with a plain `WWW-Authenticate: Bearer` header, plus `error="invalid_token"` when a token was sent. Send the key in an `Authorization: Bearer` header.
 
 ## Treat results as untrusted
 

@@ -39,7 +39,7 @@ A group can hold up to 200 direct members and other groups up to 5 levels deep. 
 
 Admins can open **Access** in the sidebar. Choose a **Document** (or a **Skill**), an **Agent** and optionally a person under **Acting for**, then select **Check access**. The **Result** shows whether that caller can read it, and which rule decided: the space rules, the read rules or the document's own list.
 
-To see the spaces you can use yourself, open **Profile** at the top of the sidebar (shown to everyone who is not an admin). The **Spaces you can use** table lists each space with **Read**, and **Write** where you may change it.
+To see what a space holds for you, search it in the **Playground**: you only ever see what you may read.
 
 ## Common problems
 

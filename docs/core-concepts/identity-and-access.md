@@ -24,9 +24,9 @@ These need no bearer token: `GET /cx/v1/health`, the discovery document, the A2A
 | Keys | The gateway's own key set, rotated with `cx keys`; a key file is reread when it changes |
 | Revocation | Tokens can be revoked from the console, and are refused on their next request |
 
-An unauthenticated request gets HTTP 401 with a `WWW-Authenticate: Bearer` challenge that points to the RFC 9728 resource metadata, so MCP clients can discover how to sign in. Set `identity.resource` to the public URL when behind a proxy.
+A request without a valid bearer token gets HTTP `401` with a plain `WWW-Authenticate: Bearer` challenge, plus `error="invalid_token"` when a token was sent. Assistants and agents send a key or token in an `Authorization: Bearer` header.
 
-The gateway keeps no directory of agents or groups. It accepts only its own tokens, issued with `cx token`, the console, sign-in for people, and OAuth for MCP clients. See [Identity](../administrator/identity-provider.md) and [Tokens](../administrator/tokens.md).
+The gateway keeps no directory of agents or groups. It accepts only its own tokens, issued with `cx token`, on the console's Connect page, as personal tokens, and through sign-in for people in the console. See [Identity](../administrator/identity-provider.md) and [Tokens](../administrator/tokens.md).
 
 ## Claims and grants
 

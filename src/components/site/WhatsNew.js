@@ -6,10 +6,10 @@ import styles from './WhatsNew.module.css';
 
 // What the recent releases brought, written from the changelog; the latest version and date come from the synced notes
 const ITEMS = [
-  [Monitor, '0.16', 'A redesigned console', 'A top bar and a sidebar grouped into Resources, Applications, Access control, Configure, Monitor and System, with invitations you accept in one place.', '/changelog'],
+  [Monitor, '0.16', 'A redesigned console', 'A top bar and a sidebar grouped into Resources, Connections, Access control, Configure, Monitor and System, with invitations you accept in one place.', '/changelog'],
   [Skills, '0.15', 'Skills registry', 'Publish skills once with versions, rollback, access grants and a scan of 33 checks. Agents load them over MCP.', '/products#skills'],
-  [Ask, '0.15', 'Playground insights', 'Which spaces a question went to and why, how confident each step was, and how many passages access rules held back. On every plan.', '/products#ask'],
-  [SignIn, '0.15', 'Connect in three steps', 'Create a key, choose a client and copy a ready setup. Desktop assistants that support it sign in instead of using a key.', '/developers'],
+  [Ask, '0.15', 'Playground insights', 'Which spaces a search went to and why, how confident each step was, and how many passages access rules held back. On every plan.', '/products#search'],
+  [SignIn, '0.15', 'Connect in three steps', 'Create a key, choose a client and copy a ready setup with the key filled in.', '/developers'],
   [Traces, '0.15', 'Traces for hosted organizations', 'Open a request and see a timeline of its steps, in plain words. Each organization sees only its own.', '/products#audit'],
   [Guardrails, '0.14', 'Groups and organization guardrails', 'Groups of users, agents and sub-groups for space access, and request limits and a content chain set by each organization.', '/products#access'],
 ];

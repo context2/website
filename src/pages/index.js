@@ -20,7 +20,7 @@ import styles from './home.module.css';
 const RUN = 'docker run -p 8080:8080 ghcr.io/context2/cxt2/gateway:latest';
 
 const ROLES = [
-  [Person, 'For teams', 'Put your documents in a space, share it with the people who need it, and ask it questions. Every answer shows the passages it came from.', '#teams', 'How teams use it'],
+  [Person, 'For teams', 'Put your documents in a space, share it with the people who need it, and search it. Every result shows the passage and where it came from.', '#teams', 'How teams use it'],
   [Controls, 'For admins', 'Decide who reads and writes each space, group people and agents, set guardrails and limits, and see every request in the audit log.', '#admins', 'What admins control'],
   [Developer, 'For developers', 'Point an MCP client, a REST call or another agent at the same spaces. Publish skills once and every permitted agent can load them.', '/developers', 'Developer overview'],
 ];
@@ -28,10 +28,10 @@ const ROLES = [
 const TEAMS = [
   { icon: Spaces, title: 'Spaces for your documents', shot: 'space', alt: 'The Engineering space in the console, listing its documents with their source, who may read each one and when it was updated.',
     text: 'Upload files or connect a source, and the documents land in a space with its own readers and writers. Each document keeps who may read it.', link: ['Spaces and documents', '/docs/use/spaces-and-documents'] },
-  { icon: Ask, title: 'Ask in plain language', shot: 'playground-results', alt: 'Playground results for the question how do I roll back a deployment, with four cited passages from the Engineering and Company spaces.',
-    text: 'Type a question and get the passages that answer it, with the document and space each came from. You only ever see what you may read.', link: ['Ask in the Playground', '/docs/use/ask-in-the-playground'] },
-  { icon: Traces, title: 'See why these results', shot: 'playground-insights', alt: 'Playground insights showing which spaces the question was routed to, how confident each decision was and that no passages were held back.',
-    text: 'Insights under the results show which spaces the question went to and why, how sure each step was, and how many passages access rules held back.', link: ['Playground insights', '/docs/use/ask-in-the-playground'] },
+  { icon: Ask, title: 'Search in plain language', shot: 'playground-results', alt: 'Playground results for the question how do I roll back a deployment, with six cited passages from the Engineering space.',
+    text: 'Type what you are looking for and get the passages that match, with the document and space each came from. You only ever see what you may read.', link: ['Search in the Playground', '/docs/use/search-in-the-playground'] },
+  { icon: Traces, title: 'See why these results', shot: 'playground-insights', alt: 'Playground insights showing which spaces the search was routed to, how confident each decision was and that no passages were held back.',
+    text: 'Insights under the results show which spaces the search went to and why, how sure each step was, and how many passages access rules held back.', link: ['Playground insights', '/docs/use/search-in-the-playground'] },
   { icon: Share, title: 'Share skills with colleagues', shot: 'skill', alt: 'The pdf-forms skill in the console, with its instructions, version, files, loads in the last seven days and who may use it.',
     text: 'A skill is a set of instructions, written once and shared. Publish it to your organization, choose who may use it, and everyone loads the same version.', link: ['Publish a skill', '/docs/use/publish-a-skill'] },
 ];
@@ -45,7 +45,7 @@ const ADMINS = [
     text: 'Set requests per minute for the organization and each agent, tokens a day, tokens per answer and searches a day, each at or under your plan.', link: ['Request limits', '/docs/cloud/organization-guardrails'] },
   { icon: Audit, title: 'An audit line for every request', shot: 'audit-content', alt: 'The audit log: a chart of requests over the last day, then a table of requests with time, status, who asked and the operation.',
     text: 'Every request is recorded with who asked, the operation and the decision, never the content. Filter it, export it, and open a request to see its steps.', link: ['See what was asked', '/docs/use/see-what-was-asked'] },
-  { icon: Traces, title: 'Traces of each request', shot: 'traces-row', alt: 'A trace opened in the console, with a timeline of its steps: check access, search, retrieve passages, order results, compose answer and guardrail check.',
+  { icon: Traces, title: 'Traces of each request', shot: 'traces-row', alt: 'A trace opened in the console, with a timeline of its steps: add context, check access, search, retrieve passages, order results and guardrail check.',
     text: 'Open a request to see a timeline of what happened inside it, from the access check to the guardrails, in plain product words.', link: ['Observability', '/docs/administrator/observability'] },
 ];
 
@@ -61,7 +61,7 @@ const CODE = [
     }
   }
 }`,
-    note: 'Tools include search, fetch_document, remember, recall and the skill tools. A desktop assistant without a key is sent to sign in instead.',
+    note: 'Tools include search, ask, fetch_document, remember, recall and the skill tools. The key goes in the Authorization header.',
   },
   {
     label: 'REST', file: 'POST /cx/v1/search', language: 'bash',
@@ -106,14 +106,14 @@ function HeroVisual() {
       <Shot name="space" eager className={styles.back}
         alt="The Context Gateway console showing the Engineering space: its documents, their sources and who may read each one." />
       <Shot name="playground-results" eager className={styles.front}
-        alt="Playground results with four cited passages for the question how do I roll back a deployment." />
+        alt="Playground results with six cited passages for the question how do I roll back a deployment." />
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <Layout description="Context Gateway is one place for what your company knows. People ask their documents and get answers with sources; their agents use the same spaces and permissions over MCP, REST and A2A." image="img/og/home.jpg" jsonLd={softwareLd}>
+    <Layout description="Context Gateway is one place for what your company knows. People search their documents and see the sources; their agents use the same spaces and permissions over MCP, REST and A2A." image="img/og/home.jpg" jsonLd={softwareLd}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <Streaks />
         <div className="cx-lines cx-lines-hero" aria-hidden="true" />
@@ -122,7 +122,7 @@ export default function Home() {
             <Link to="/changelog" className={styles.news}><b>New</b><span>A redesigned console and a skills registry</span><ArrowRight size={16} /></Link>
             <h1 id="hero-title" className={styles.title}>Company knowledge, for people and their agents.</h1>
             <p className={styles.sub}>
-              Upload documents, share them in spaces and ask questions in plain language, with the sources shown. Your agents use the
+              Upload documents, share them in spaces and search them in plain language, with the sources shown. Your agents use the
               same spaces, under the same permissions.
             </p>
             <div className={styles.boxes}>
@@ -137,7 +137,7 @@ export default function Home() {
       <section className={styles.roles} aria-labelledby="roles-title">
         <Container>
           <h2 id="roles-title" className={styles.statement}>
-            People ask it directly. <span>Their agents ask it too.</span>
+            People search it directly. <span>Their agents use it too.</span>
           </h2>
           <p className={styles.statementSub}>One set of spaces, one set of permissions, one audit log, whether the question comes from a colleague in the console or an assistant over MCP.</p>
           <div className={styles.rolesRows}><Rows items={ROLES.map(([, title, text, to, more]) => ({ title, text, to, more }))} /></div>
@@ -145,8 +145,8 @@ export default function Home() {
       </section>
 
       <Section id="teams" labelledBy="teams-title">
-        <Head id="teams-title" eyebrow="For teams" title="Ask your own documents, and see where every answer came from."
-          lead="Everyone in your organization signs in to the console, opens the spaces they may read and asks. Nothing you may not read ever shapes a result." />
+        <Head id="teams-title" eyebrow="For teams" title="Search your own documents, and see where every passage came from."
+          lead="Everyone in your organization signs in to the console, opens the spaces they may read and searches. Nothing you may not read ever shapes a result." />
         <FeatureTabs items={TEAMS} label="What teams do in Context Gateway" />
       </Section>
 
@@ -154,10 +154,10 @@ export default function Home() {
         <div className={styles.agents}>
           <div className={styles.agentsCopy}>
             <Head id="agents-title" eyebrow="For agents" title="Your agents use the same spaces, with the same rules."
-              lead="An agent gets a key or signs in, then asks over MCP, REST or A2A. It sees only what its key allows, and when it acts for a person, only what both may read." />
+              lead="An agent gets a key, then searches over MCP, REST or A2A. It sees only what its key allows, and when it acts for a person, only what both may read." />
             <ul className={styles.points}>
               <li><b>Connect in three steps.</b> Create a key, choose a client, copy a ready setup and try a prompt.</li>
-              <li><b>Sign in from desktop assistants.</b> Clients that support MCP sign-in connect without pasting a key, and appear under Apps.</li>
+              <li><b>Keys in a header.</b> Every client sends its key in an Authorization header. A client that cannot send a header, such as the Claude.ai and Claude Desktop custom connectors, cannot connect.</li>
               <li><b>Memory per agent and person.</b> What an agent remembers for one person stays with that person.</li>
             </ul>
             <Actions><Button to="/developers">Developer overview</Button><Button to="/docs/get-started/connect-an-agent" variant="secondary">Connect an agent</Button></Actions>

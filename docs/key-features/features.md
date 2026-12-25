@@ -35,7 +35,7 @@ More in [Skills](../userguide/skills.md).
 - **Delegated identity.** An agent acting for a user (RFC 8693 `act`) sees only what both may read.
 - **The gateway is the one issuer.** Agent tokens are short opaque tokens (or signed JWTs with `--jwt`) from `cx token` or the console, and every token is checked by the gateway, even behind another gateway.
 - **Single sign-on for people** with OpenID Connect. Roles (`admin`, `developer`, `member`) come from the provider, new people can be approved first, and sessions end at once when someone is disabled or signed out at the provider.
-- **Sign-in for apps.** MCP clients such as desktop assistants sign in as their person through the gateway's OAuth server, with a consent screen and no key to paste.
+- **Keys for assistants.** Assistants, editors and scripts connect with a key or token in an `Authorization: Bearer` header, from the Connect page with a ready setup for MCP, Claude Code, Cursor, VS Code and REST.
 - **Pluggable policy:** grants in YAML, optionally narrowed by Open Policy Agent, which fails closed.
 - **Indistinguishable denials:** unknown and forbidden spaces get the same answer; unreadable documents are `not_found`.
 
@@ -136,6 +136,6 @@ An interface at `/console` for everyone in an organization. Members search in th
 
 - **Public, single-audience content** with no permissions to enforce. A plain vector database or hosted search API is simpler.
 - **Very large corpora with many writers.** Load-test PostgreSQL with pgvector first.
-- **A finished chat assistant.** People search and share knowledge in the console, and on a self-hosted gateway the Playground can answer with a language model, but Context Gateway is not a chat product of its own. Connect the assistant your people already use.
+- **A finished chat assistant.** People search and share knowledge in the console, but Context Gateway does not write answers and is not a chat product of its own. Connect the assistant your people already use.
 
 Context Gateway is before 1.0, so APIs and configuration may change.

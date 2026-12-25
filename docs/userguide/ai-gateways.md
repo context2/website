@@ -42,7 +42,7 @@ MCP is at `http://localhost:3000/mcp`. `config.yaml` checks the JWT strictly (is
 docker compose -f deploy/gateways/kong/compose.yaml up --build
 ```
 
-Kong 3.9 runs without a database on `:8000`, with its admin API on `:8001`. `kong.yaml` routes `/cx/v1`, `/mcp`, `/v1/chat/completions`, `/a2a` and the agent card, forwards `Authorization`, and rate-limits to 120 requests a minute. The `/.well-known/context-provider` and `/.well-known/oauth-protected-resource` paths are not routed; add them if clients discover through Kong.
+Kong 3.9 runs without a database on `:8000`, with its admin API on `:8001`. `kong.yaml` routes `/cx/v1`, `/mcp`, `/v1/chat/completions`, `/a2a` and the agent card, forwards `Authorization`, and rate-limits to 120 requests a minute. The `/.well-known/context-provider` path is not routed; add it if clients discover through Kong.
 
 Check either stack end to end (search works, a missing token gets `401`):
 

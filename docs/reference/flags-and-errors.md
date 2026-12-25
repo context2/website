@@ -88,7 +88,7 @@ Branch on `code`. The `error` member repeats the older CXI 0.3 shape and is depr
 
 | Header | Sent with | Meaning |
 |---|---|---|
-| `WWW-Authenticate` | 401 | Bearer challenge with `resource_metadata` (RFC 9728), plus `error="invalid_token"` when a token was sent |
+| `WWW-Authenticate` | 401 | A plain Bearer challenge, plus `error="invalid_token"` when a token was sent |
 | `Retry-After` | 429 | Seconds until the caller may retry |
 | `X-Request-Id` | `augment`, chat passthrough | The request id |
 | `X-CX-Flags` | chat passthrough | Flags raised on the model's reply |

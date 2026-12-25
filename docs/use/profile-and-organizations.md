@@ -5,13 +5,12 @@ description: Manage your account, switch between organizations, invite colleague
 
 ## Your account
 
-Open the account menu at the top right and select **Profile**. The **Account** page has four tabs:
+Open the account menu at the top right and select **Profile**. The **Account** page has these tabs:
 
 | Tab | What it holds |
 |---|---|
 | **Profile** | Your name, your email and the organization you work in now |
-| **Organizations** | The current organization's name and handle, invitations waiting for you, and every organization you belong to |
-| **Access** | **Connect an agent**, and **My apps**: the apps you allowed to act for you, with **Remove app** |
+| **Organizations** or **Invitations** | The current organization's name and handle, invitations waiting for you, and every organization you belong to |
 | **Security** | **Sign out**, **Change password**, and for an account owner, **Delete account** |
 
 Deleting your account removes you and every organization you own. It opens the account pages at [control.cxt2.xyz](https://control.cxt2.xyz), where you confirm it. Cancel any paid plans first.
@@ -39,7 +38,7 @@ A new organization starts on the Basic plan. Its owner can change the plan later
 
    | Role | Can |
    |---|---|
-   | **Member** | Search and ask questions |
+   | **Member** | Search the spaces they may read and use skills |
    | **Developer** | Also manage spaces and agents |
    | **Admin** | Also manage people and settings |
 

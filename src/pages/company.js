@@ -18,7 +18,7 @@ export default function Company() {
   return (
     <Layout title="Company" description="CXT2 builds Context Gateway: one place for what a company knows, used by its people and their agents, with the same permissions for both." image="img/og/company.jpg">
       <PageHero eyebrow="Company" title="We keep company knowledge in one place, safely."
-        lead="CXT2 builds Context Gateway: one place for what a company knows, where people ask their own documents and their agents use the same spaces, with the same permissions and one record of what was asked."
+        lead="CXT2 builds Context Gateway: one place for what a company knows, where people search their own documents and their agents use the same spaces, with the same permissions and one record of what was asked."
         visual="space" visualAlt="A space in the console: its documents, their sources and who may read each one."
         boxes={<><BoxLink to="/contact" strong sub="Plans, rollouts and licensing">Talk to us</BoxLink><BoxLink to="/products" sub="What Context Gateway does">See the product</BoxLink></>} />
 
@@ -26,7 +26,7 @@ export default function Company() {
         <div className={styles.split}>
           <Head id="mission" eyebrow="Mission" title="The right answer, for the right person, and for the agents working for them." />
           <div className={styles.prose}>
-            <p className={styles.lede}>What a company knows is spread over drives, wikis and people's heads. People need to find it and ask about it; more and more, their assistants and agents need it too.</p>
+            <p className={styles.lede}>What a company knows is spread over drives, wikis and people's heads. People need to find it; more and more, their assistants and agents need it too.</p>
             <p className={styles.lede}>Most teams solve this twice: once for people, and again for every agent they build, each copy deciding access a little differently. We think it belongs in one place that people and agents both ask, that applies the same permissions every time, shows its sources and keeps a record. That is what we build.</p>
           </div>
         </div>

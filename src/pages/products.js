@@ -14,7 +14,7 @@ import page from './products.module.css';
 // The console's sidebar, group by group, with what each page is for
 const CONSOLE_PAGES = [
   ['Resources', [['Spaces', 'Documents, sources, versions and who may read them.'], ['Skills', 'Instructions your agents can load.'], ['Graph', 'How your documents connect.']]],
-  ['Applications', [['Agents', 'Your agents and what they remember.'], ['Connect', 'Make a key, then connect an app.'], ['Apps', 'Clients that signed in with your account.']]],
+  ['Connections', [['Agents', 'Your agents and what they remember.'], ['Connect', 'Make a key, then connect an assistant or agent.']]],
   ['Access control', [['Access', 'See who can read a document or skill.'], ['Groups', 'Users, agents and groups, shared as one.'], ['Organizations', 'Members, agents, settings and invitations.']]],
   ['Configure', [['Guardrails', 'Checks every request passes, in order.'], ['Skill security', 'Checks every skill before agents load it.'], ['Request limits', 'How much your agents may ask for.']]],
   ['Monitor', [['Audit log', 'Every request, without its content.'], ['Traces', 'What happened inside each request.']]],
@@ -47,8 +47,8 @@ export default function Products() {
     <Layout title="Product" description="Context Gateway: spaces for your documents, answers with sources, a skills registry, access control, guardrails and an audit log, for people and their agents. Hosted or self-hosted." image="img/og/products.jpg" jsonLd={softwareLd}>
       <PageHero eyebrow="Product" title="One place for knowledge, shared by people and agents."
         lead="Context Gateway keeps your documents in spaces, answers questions with their sources, serves shared skills, and decides on every request who may read what. People use it in the console; agents use it over MCP, REST and A2A."
-        visual="overview" visualAlt="The console Overview with one box to search or ask, recent items and spaces."
-        overlay="playground-insights" overlayAlt="Playground insights: the spaces a question went to and why, and how confident each decision was."
+        visual="overview" visualAlt="The console Overview with one search box and Quick Links."
+        overlay="playground-insights" overlayAlt="Playground insights: the spaces a search went to and why, and how confident each decision was."
         boxes={<><BoxLink href={CONSOLE} strong sub="Hosted. Basic is $0 a month.">Start free</BoxLink><BoxLink to="/pricing" sub="Basic, Standard and Ultimate">See plans</BoxLink></>} />
 
       <Feature id="spaces" eyebrow="Spaces and documents" title="Spaces keep your documents, and who may read them."
@@ -63,16 +63,16 @@ export default function Products() {
         <Actions><Button to="/docs/use/spaces-and-documents" variant="ghost">Spaces and documents</Button></Actions>
       </Feature>
 
-      <Feature id="ask" reverse eyebrow="Answers with sources" title="Ask in plain language. See where every answer came from."
-        shot="playground-results" alt="Playground results for how do I roll back a deployment: four passages, each with its document, space and score."
+      <Feature id="search" reverse eyebrow="Search with sources" title="Search in plain language. See where every passage came from."
+        shot="playground-results" alt="Playground results for how do I roll back a deployment: six passages, each with its document, space and score."
         overlay="playground-insights" overlayAlt="Playground insights: the spaces searched and why, how confident each decision was, and no passages held back by access rules."
-        lead="The Playground answers with the passages that matter, each with its document and space. You only see what you may read.">
+        lead="The Playground returns the passages that matter, each with its document and space. You only see what you may read, and it never writes answers of its own.">
         <List items={[
-          ['Run as you, or as an agent.', 'Try a question as yourself, as an agent with no user, or as an agent acting for a specific person.'],
-          ['Insights.', 'See which spaces the question went to and why, how confident each decision was, and how many passages access rules held back. On every plan, with no daily cap.'],
+          ['Run as you, or as an agent.', 'Search as yourself, as an agent with no user, or as an agent acting for a specific person.'],
+          ['Insights.', 'See which spaces the search went to and why, how confident each decision was, and how many passages access rules held back. On every plan, with no daily cap.'],
           ['The same search your agents get.', 'What you see in the Playground is what an agent with the same access receives over MCP or REST.'],
         ]} />
-        <Actions><Button to="/docs/use/ask-in-the-playground" variant="ghost">Ask in the Playground</Button></Actions>
+        <Actions><Button to="/docs/use/search-in-the-playground" variant="ghost">Search in the Playground</Button></Actions>
       </Feature>
 
       <Feature id="skills" eyebrow="Skills registry" title="Publish skills once, and let every permitted agent load them."
@@ -107,7 +107,7 @@ export default function Products() {
 
       <Feature id="audit" eyebrow="Audit log and traces" title="See what was asked, by whom, and what happened."
         shot="audit" alt="The audit log: requests over the last day as a chart, and a table of requests with time, status, who asked and the operation."
-        overlay="traces-row" overlayAlt="A trace with a timeline of its steps: check access, search, retrieve passages, order results, compose answer and guardrail check."
+        overlay="traces-row" overlayAlt="A trace with a timeline of its steps: add context, check access, search, retrieve passages, order results and guardrail check."
         lead="Every request is recorded with who asked, the operation and the decision, never the content. Admins and developers can open a request and follow its steps.">
         <List items={[
           ['Audit log.', 'Succeeded, denied and failed requests over time, with filters for status, who, operation, space and document, and an export.'],
@@ -122,7 +122,7 @@ export default function Products() {
         lead="Create a key, choose a client, then copy a ready setup with the key filled in, check the connection and try a prompt.">
         <List items={[
           ['Any client.', 'An MCP client, an editor, a desktop assistant, a REST call or another agent over A2A.'],
-          ['Sign in instead of a key.', 'Clients that support MCP sign-in connect with your account and are listed under Apps, where you can remove them.'],
+          ['Keys in a header.', 'Every client sends its key in an Authorization: Bearer header. Clients that cannot send a header, such as the Claude.ai and Claude Desktop custom connectors, cannot connect.'],
           ['Acting for a person.', 'Pick the person an agent works for; it then sees only what both of them may read.'],
         ]} />
         <Actions><Button to="/developers" variant="ghost">Developer overview</Button></Actions>
@@ -130,7 +130,7 @@ export default function Products() {
 
       <Section id="console" labelledBy="console-title">
         <Head id="console-title" eyebrow="The console" title="Every page, where you expect it."
-          lead="A top bar with search and your organizations, and a sidebar in plain groups. The Overview is one box to search or ask, with your spaces and recent items below it." />
+          lead="A top bar with search and your organizations, and a sidebar in plain groups. The Overview is one search box with quick actions, and Quick Links to the common tasks." />
         <div className={page.console}>
           {CONSOLE_PAGES.map(([group, pages]) => (
             <div key={group} className={page.group}>

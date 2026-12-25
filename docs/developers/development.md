@@ -32,7 +32,7 @@ modules/               plug-ins, installed as contextgw.<module>
                        resilience (timeouts, retries, circuit breakers) and the egress guard
   guardrails/          identity, roles, authorization, request limits, content, classifiers, audit, model replies
   models/              LLM client, embedders and rerankers, ONNX models, enrichment, document parsers
-  extensions/          web console, OAuth server and SSO, CLI commands (keys, login), A2A, evaluation and
+  extensions/          web console and SSO, CLI commands (keys), A2A, evaluation and
                        training, conformance kit, marketplace, telemetry
   marketplace.toml     every module's description and version
 spec/                  cxi.openapi.yaml, the machine-readable specification

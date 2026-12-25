@@ -7,7 +7,7 @@ module.exports = {
   docs: [
   'introduction',
   area('Use Context Gateway', 'Step-by-step guides for everyone who uses the console: spaces, questions, sharing, skills and assistants.', '/use', [
-    'use/find-your-way', 'use/spaces-and-documents', 'use/ask-in-the-playground', 'use/share-a-space',
+    'use/find-your-way', 'use/spaces-and-documents', 'use/search-in-the-playground', 'use/share-a-space',
     'use/publish-a-skill', 'use/connect-an-assistant', 'use/see-what-was-asked', 'use/profile-and-organizations',
     'use/limits-and-plans',
   ]),

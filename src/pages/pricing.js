@@ -31,7 +31,7 @@ function included(p) {
 }
 
 const FAQ = [
-  ['Is it for people or for agents?', <>Both. People in your organization sign in to the console, open the spaces they may read, ask questions and publish skills. Agents use the same spaces with keys or by signing in, over MCP, REST and A2A. Plans are priced per organization, not per person or per agent.</>],
+  ['Is it for people or for agents?', <>Both. People in your organization sign in to the console, open the spaces they may read, search them and publish skills. Agents use the same spaces with keys or by signing in, over MCP, REST and A2A. Plans are priced per organization, not per person or per agent.</>],
   ['How do I start?', <>Sign up in the <a href={CONSOLE}>console</a> and create your first organization. It starts on Basic, which costs $0, so you can add documents, invite people and connect an agent before you choose a paid plan.</>],
   ['Is the price per account or per organization?', <>Per organization. Your account can hold up to three organizations, and each one has its own plan. You choose and change each one's plan in your account at <a href={CONTROL}>control.cxt2.xyz</a>.</>],
   ['Who pays, and what about invited members?', <>Only the account owner manages billing and pays, for each organization separately. People you invite join as members, developers or admins and never pay. They see the organization's plan and usage read-only. See <Link to="/docs/cloud/organizations-and-plans">Organizations and plans</Link>.</>],

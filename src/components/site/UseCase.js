@@ -16,7 +16,7 @@ import { plugins } from '@site/src/data/plugins';
 import styles from './UseCase.module.css';
 
 const url = 'https://contextgw.cxt2.xyz';
-const BACK = {"space": "The console showing a space with its documents and who may read each one.", "skills": "The Skills page: skills in use against the plan, and each skill with its scan result and version.", "playground-window": "The Playground with results for a question.", "traces-window": "Traces: requests with a timeline of their steps.", "audit": "The audit log with a chart of requests and a table of who asked what.", "overview": "The console Overview with one box to search or ask, recent items and spaces."};
+const BACK = {"space": "The console showing a space with its documents and who may read each one.", "skills": "The Skills page: skills in use against the plan, and each skill with its scan result and version.", "playground-window": "The Playground with results for a question.", "audit": "The audit log with a chart of requests and a table of who asked what.", "overview": "The console Overview with one search box and Quick Links."};
 
 // One use case: the scenario, the problem, the steps with a diagram, the configuration, what it uses, and the way in.
 export default function UseCase({ slug }) {

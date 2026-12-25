@@ -48,12 +48,12 @@ With several replicas, set `identity.token_registry: postgres`: people and sessi
 | Role | Pages |
 |---|---|
 | `member` | Profile, Skills, Agents (the ones they issued), Connect, Playground (as themselves), and the Account page |
-| `developer` | The member pages, plus Spaces and Graph (and, on spaces they may write, their sources, files, people and settings), every agent and its memories, Apps, Traces of their own organization, and publishing skills |
+| `developer` | The member pages, plus Spaces and Graph (and, on spaces they may write, their sources, files, people and settings), every agent and its memories, Traces of their own organization, and publishing skills |
 | `admin` | Every page. Overview replaces Profile at the top of the menu |
 
 On a hosted gateway (tenants on, or a control plane connected), every member of an organization also sees Guardrails, Skill security and Request limits read-only, and only its admins change them. A hosted organization's admin never sees Users, Quality, Plugins, Models, Runtime or Intelligence: those belong to the operator.
 
-Every admin endpoint answers `403` to a role that lacks its permission: the console hides pages, the gateway decides. Anyone with a session may also call `GET /cx/v1/me`, `GET /cx/v1/me/playground`, `POST /cx/v1/me/ask`, and the REST `search` and `memories` routes every token already has. Whoever creates a space may write it. Deleting a space, running the Playground as another agent and listing every token stay with admins.
+Every admin endpoint answers `403` to a role that lacks its permission: the console hides pages, the gateway decides. Anyone with a session may also call `GET /cx/v1/me` and the REST `search` and `memories` routes every token already has. Whoever creates a space may write it. Deleting a space, running the Playground as another agent and listing every token stay with admins.
 
 ### Users
 
@@ -61,15 +61,11 @@ The **Users** page lists everyone who has signed in: role, status, last sign-in 
 
 ### Personal tokens
 
-The console no longer has a page for personal tokens: a person connects a desktop assistant by signing in (below), and agents get a key on the Connect page. The API remains for a console session: `GET`/`POST /cx/v1/me/tokens` and `DELETE /cx/v1/me/tokens/{id}`. A personal token has the person's identity and the same groups or fewer, never more, with `cx:search`, `cx:read` and `cx:write` at most, a lifetime of up to 30 days (a week by default), and a limit of 20 live tokens. A personal token cannot make more. Disabling a person revokes their personal tokens along with their sessions; signing them out everywhere ends sessions only.
+The console has no page for personal tokens: agents and assistants get a key on the Connect page. The API remains for a console session: `GET`/`POST /cx/v1/me/tokens` and `DELETE /cx/v1/me/tokens/{id}`. A personal token has the person's identity and the same groups or fewer, never more, with `cx:search`, `cx:read` and `cx:write` at most, a lifetime of up to 30 days (a week by default), and a limit of 20 live tokens. A personal token cannot make more. Disabling a person revokes their personal tokens along with their sessions; signing them out everywhere ends sessions only.
 
-### MCP clients and other apps (OAuth)
+### Assistants and other tools
 
-With the console on, the gateway is an OAuth 2.1 authorization server, and the protected resource metadata (RFC 9728) at `/.well-known/oauth-protected-resource` names it as the authorization server. An MCP client such as Claude Desktop or Cursor needs no token pasted in: it discovers `/.well-known/oauth-authorization-server` (RFC 8414), registers itself (`POST /oauth/register`, RFC 7591: public clients with `https` or loopback redirect URIs), and sends the person to `/cx/v1/oauth/authorize` with PKCE (S256, required). The person signs in with single sign-on if they are not, sees who is asking (an app that registered itself is marked unverified) and, with a checkbox for each, which scopes (`cx:search`, `cx:read`, `cx:write`, never admin), and allows fewer or denies. An app that names no scope gets `cx:search` only. The app then exchanges the code at `/oauth/token` for a token that is the person, one hour long, and a refresh token, 30 days long, that is replaced at every use: one used twice ends the whole family, except a retry within 20 seconds. A refresh can ask for fewer scopes, never more. Codes last a minute and work once. Consent is recorded with a 90-day expiry.
-
-The challenge in a refused request names the gateway's public `https` address, not the plain address a proxy hands over, so a client such as Claude finds where to sign in. On the Connect page, **Connect without a key** and the **Claude and sign-in apps** card show the `/mcp` address to paste and the steps in Claude, Cursor and VS Code; Claude connectors take no key header.
-
-Tokens it issues see only what the person sees, and are revoked at once when the person is disabled. People remove an app they allowed under **My apps** on the Account page's Access tab, which ends its tokens. The **Apps** page (developers and admins) lists every registered app and how many tokens each holds, and removes one. `POST /oauth/revoke` (RFC 7009) lets an app revoke its own. Registration and token requests are rate limited per address; an app that never asks for a token is dropped after 7 days, and a gateway takes at most 100 new apps a day. The session cookie is `SameSite=Lax` so a sign-in that starts at another site (an app's browser window) finds it; state changes still need the console's `X-CX-Console` header.
+Assistants, editors and scripts connect with a key or token sent in an `Authorization: Bearer` header: a key from the Connect page, a personal token (`/cx/v1/me/tokens`), a token from `cx token`, or the control plane's token. A request to `/mcp` or the REST API without a valid token gets `401` with a plain `WWW-Authenticate: Bearer` challenge, plus `error="invalid_token"` when a token was sent. A client that cannot send a header, such as the custom connectors of the Claude.ai website and the Claude Desktop app, cannot connect. People still sign in to the console through the identity provider.
 
 ### The first sign-in, and when the provider is down
 
@@ -99,7 +95,7 @@ data.
 
 The console has a top bar (organization switcher, page search, account menu) and a sidebar whose pages sit in groups. `Ctrl+K` or `Cmd+K`, or `/`, opens a search over pages and spaces. The result of an action shows as a toast at the bottom right. Every page refreshes by itself when its data changes ([live updates](#live-updates-and-sync)). Tables sort on their column headers and filter with the search box above them; some rows open in place for details. Settings pages are rows of a label and its control, with **Save** and **Discard** in the page header while there are changes. While the console starts and signs in, it shows a loading screen.
 
-The account menu holds **Profile** (the Account page), **Billing** for an organization's owner when a control plane is connected, **Switch organization** for people in several, and **Sign out**. The Account page has the tabs Profile, Organizations, Access (Connect an agent, and My apps) and Security (sign out, password, and for an account owner, delete the account). The old `/settings` address opens it.
+The account menu holds **Profile** (the Account page), **Billing** for an organization's owner when a control plane is connected, **Switch organization** for people in several, and **Sign out**. The Account page has the tabs Profile, Organizations (or Invitations) and Security (sign out, password, and for an account owner, delete the account). The old `/settings` address opens it.
 
 ## Pages
 
@@ -107,14 +103,13 @@ A role sees only the pages it may use (see [what each role sees](#what-each-role
 
 | Group | Page | What it does |
 |---|---|---|
-| | Overview | Admins' home: a Get started slider that follows the next step to take, and quick links |
-| | Profile | Everyone else's home: who they are, their role, and the spaces they may read and write |
+| | Overview | Admins' home: a greeting, the organization card with its plan, one search box (with quick actions when empty) and Quick Links to the common tasks the role allows |
+| | Profile | Everyone else's home: who they are |
 | Resources | Spaces | Documents, files, connectors, guardrails, versions, people and access of each space: snapshot, rollback and resume, sync or re-index |
 | Resources | Skills | The skills registry: publish, versions, rollback, access, scan results, usage, and on the Ultimate plan, Insights. See [Skills](../userguide/skills.md) |
 | Resources | Graph | Documents, sections, entities and links as your own grants reach them |
-| Applications | Agents | Agents that called the gateway, their keys, limits, requests and tokens today, auto discovery and memories by user |
-| Applications | Connect | Create a key, choose a client (MCP, Claude Code, Cursor, VS Code, REST, or an app that signs in), copy the ready setup, check the connection and try a prompt |
-| Applications | Apps | Apps that signed people in through OAuth: each row opens to show its addresses, registration time and **Remove app** |
+| Connections | Agents | Agents that called the gateway, their keys, limits, requests and tokens today, auto discovery and memories by user |
+| Connections | Connect | Create a key, choose a client (MCP, Claude Code, Cursor, VS Code or REST), copy the ready setup with the key in an `Authorization: Bearer` header, check the connection and try a prompt |
 | Access control | Access | Why an agent or person can or cannot read a document or a skill |
 | Access control | Groups | Groups of users, agents and other groups. See [Groups](../cloud/groups.md) |
 | Access control | Users | People who signed in, with approve, disable, enable and sign out |
@@ -125,9 +120,9 @@ A role sees only the pages it may use (see [what each role sees](#what-each-role
 | Monitor | Audit log | Records over time, filtered by who, operation, status, space or document, with export |
 | Monitor | Traces | Recent requests as a timeline of their steps. A hosted organization sees only its own |
 | Monitor | Quality | Golden-set evaluation (recall, MRR, hit@1, leaks) and the conformance kit |
-| Test | Playground | Search as yourself or (admins) as any agent, with Insights; Ask with the language model on a self-hosted gateway. See [Playground and insights](../userguide/playground.md) |
-| System | Plugins | Connectors, parsers, guardrails, models and extensions, and a Modules tab for installable modules |
-| System | Models | Language model provider, search models, indexing, document parsing and conversations |
+| Test | Playground | Search as yourself or (admins) as any agent, with Insights. It returns passages with their sources and does not write answers. See [Playground and insights](../userguide/playground.md) |
+| System | Plugins | A table of connectors, parsers, guardrails, models and extensions with search and a status filter, and a Modules tab for installable modules |
+| System | Models | Two tabs: **Search and indexing**, and **Documents and memory** |
 | System | Runtime | Result limits, cache, background sync, keyword language, freshness, memory, versions, golden set |
 | System | Intelligence | Intelligence features, policies, the review queue and usage. See [Intelligence](intelligence.md) |
 
@@ -195,4 +190,4 @@ Every console endpoint (`/cx/v1/admin/console/...`) needs the permission of a ro
 
 ## Playground
 
-See [Playground and insights](../userguide/playground.md). In short: everyone searches as themselves; an admin can pick **Run as** an agent and **Acting for** a person; admins see Insights under the results; and on a self-hosted gateway with a language model on the Models page, an **Ask** tab answers with sources and the exact prompt, which can be copied as cURL for `/v1/chat/completions`. A run is audited as the person who ran it (`console_playground_search`, `console_playground_ask`) and is never charged to the agent's rate limit or token quota. Admin endpoints: `GET /cx/v1/admin/console/playground` (agents and models), `POST .../playground/search` and `POST .../playground/ask`.
+See [Playground and insights](../userguide/playground.md). In short: everyone searches as themselves; an admin can pick **Run as** an agent and **Acting for** a person; and admins see Insights under the results. The Playground only searches; it does not write answers. A run is audited as the person who ran it (`console_playground_search`) and is never charged to the agent's rate limit or token quota. Admin endpoints: `GET /cx/v1/admin/console/playground` (the agents it can run as) and `POST .../playground/search`.

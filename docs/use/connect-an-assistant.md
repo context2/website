@@ -1,28 +1,15 @@
 ---
 title: Connect an assistant or agent
-description: Connect a desktop assistant by signing in, or give an agent a key, from the Connect page.
+description: Give an assistant or an agent a key on the Connect page, and paste the ready setup into it.
 ---
 
-An assistant or agent reads your spaces and skills through Context Gateway, with the same permissions people have. There are two ways to connect one, and the **Connect** page walks you through both.
+An assistant or agent reads your spaces and skills through Context Gateway, with the same permissions people have. It connects with a key: you create the key on the **Connect** page, and the assistant sends it with every request in an `Authorization: Bearer` header.
 
-| Way | Use it for | What the assistant gets |
-|---|---|---|
-| **Sign in, no key** | A desktop assistant you use yourself, such as Claude, Cursor or VS Code | You sign in once, and the assistant acts as you: it sees only what you may read |
-| **Uses your key** | An agent, a script or a shared bot that runs without a person signing in | A key you create, with its own name and access |
-
-## Connect an app that signs in
-
-1. Open **Connect** in the sidebar (under Applications).
-2. Select **Connect without a key**. The page goes to **Choose a client**, with **Claude and sign-in apps** selected. Select **Next**.
-3. Copy the address shown. It ends in `/mcp`.
-4. Pick your app (**Claude**, **Cursor** or **VS Code**) and follow the steps shown. For example, in Claude: open Settings, Connectors, add a custom connector, and paste the address.
-5. Sign in when the app asks. A consent screen shows which app is asking and what it may do. Choose what to allow and confirm.
-
-The app then appears on your **Account** page (open the account menu at the top right and select **Profile**), on the **Access** tab under **My apps**. Select **Remove app** there to stop it at once. Developers and admins also see every app people signed in through on the **Apps** page.
+The Connect page has ready setups for **MCP**, **Claude Code**, **Cursor**, **VS Code** and the **REST API**. An assistant that cannot send a header with its requests cannot connect. This includes the custom connectors of the Claude.ai website and the Claude Desktop app.
 
 ## Create a key for an agent
 
-1. Open **Connect**. Step 1 is **Create a key**.
+1. Open **Connect** in the sidebar (under Connections). Step 1 is **Create a key**.
 2. Enter an **Agent name**, such as `support-bot`. Spaces show this name in their access lists.
 3. Under **Access**, choose what the key may do:
 
@@ -58,6 +45,6 @@ Open **Agents** to see each agent, its requests and tokens today, its keys and w
 | "Your role cannot create keys. Ask an admin." | Ask an admin of your organization to change your role |
 | **Check connection** says the gateway did not accept the key | Copy the key again from the setup, with no spaces before or after. If it expired, create a new one |
 | "Connected. No spaces readable yet." | The key works, but no space is shared with the agent or its groups. Share a space with it. See [Share a space](share-a-space.md) |
-| The desktop app never asks you to sign in | Check that you pasted the address ending in `/mcp`, and that the app supports custom connectors |
+| The assistant says it is not authorized | Check that the setup sends the key in an `Authorization: Bearer` header, and that the address ends in `/mcp` |
 | You lost the key | Keys are shown once. Create a new key, and revoke the old one on the agent's page |
 | "Your plan allows up to N." when you create a key | Your organization has as many access tokens as its plan allows. Revoke keys you no longer use |

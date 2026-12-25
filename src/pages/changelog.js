@@ -16,7 +16,7 @@ export default function Changelog() {
     <Layout title="Changelog" description="Every Context Gateway release, newest first, with what was added, changed and fixed." image="img/og/default.jpg">
       <PageHero eyebrow="Changelog" title="What is new in Context Gateway."
         lead="Every release, newest first. The full notes, with every endpoint and setting, are in the documentation."
-        visual="overview" visualAlt="The console Overview with one box to search or ask, recent items and spaces.">
+        visual="overview" visualAlt="The console Overview with one search box and Quick Links.">
         {releases[0] && (
           <dl className={styles.latest}>
             <div><dt>Latest version</dt><dd>{releases[0].version}</dd></div>

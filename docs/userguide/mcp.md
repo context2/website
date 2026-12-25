@@ -24,7 +24,7 @@ The exact file format depends on the client. Get a token on the console's **Conn
 
 ## Authorization
 
-A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Authenticate: Bearer resource_metadata=...` challenge. The metadata (RFC 9728) at `/.well-known/oauth-protected-resource/mcp` names the gateway as the authorization server, so an MCP client can register itself, send the person to a consent screen and receive tokens without a pasted header. An app that asks for no scope gets `cx:search` only. The challenge names the gateway's public `https` address, and the app then appears on the console's Apps page and in the person's My apps. Behind a proxy, set `identity.resource` to the public URL. Every tool call authenticates again.
+A request to `/mcp` without a valid bearer token gets HTTP `401` with a plain `WWW-Authenticate: Bearer` challenge, plus `error="invalid_token"` when a token was sent. Every MCP client connects with a key or token in an `Authorization: Bearer` header; a client that cannot send a header, such as the custom connectors of the Claude.ai website and the Claude Desktop app, cannot connect. Every tool call authenticates again.
 
 ## Tools
 

@@ -16,7 +16,7 @@ import styles from './Header.module.css';
 
 const PRODUCT = [
   [Spaces, 'Spaces and documents', 'Upload, share and keep in sync.', '/products#spaces'],
-  [Ask, 'Answers with sources', 'Ask, and see the sources.', '/products#ask'],
+  [Ask, 'Search with sources', 'Search, and see the sources.', '/products#search'],
   [Skills, 'Skills registry', 'Publish, version and scan.', '/products#skills'],
   [Guardrails, 'Access and guardrails', 'Who may read what, every time.', '/products#access'],
   [Audit, 'Audit log and traces', 'See what was asked, and by whom.', '/products#audit'],
@@ -28,7 +28,7 @@ const RUN = [
   [Versions, 'Changelog', 'What changed in each release.', '/changelog'],
 ];
 const ROLES = [
-  [Person, 'For teams', 'Ask your documents, share skills.', '/#teams'],
+  [Person, 'For teams', 'Search your documents, share skills.', '/#teams'],
   [Controls, 'For admins', 'Access, guardrails, limits, audit.', '/#admins'],
   [Developer, 'For developers', 'MCP, REST, A2A and self-hosting.', '/developers'],
 ];

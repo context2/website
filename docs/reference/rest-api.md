@@ -202,7 +202,7 @@ request bodies.
 | GET | `/modules` | Plugins and marketplace modules |
 | POST | `/modules/install`, `/modules/update`, `/modules/uninstall` | Manage a module (`extra`, and for install `version`); needs `console.allow_install` |
 | POST | `/explain` | Why a caller can read a document or not (`document_id`, `subject`, `groups`, `act`) |
-| GET, PUT | `/models` | Model and language model settings |
+| GET, PUT | `/models` | Search, indexing, document and memory settings |
 | POST | `/restart` | Restart the server |
 | GET | `/connect` | Whether tokens can be issued here, issuer, audience and groups to suggest |
 | GET | `/grants` | Grants to suggest when editing access |
@@ -233,12 +233,10 @@ request bodies.
 | GET | `/agents/{agent}/history` | An agent's recent activity |
 | POST | `/memories/pin`, `/memories/forget` | Pin a memory, or forget by `memory_id`, or by `agent` and optionally `user` |
 | GET | `/traces`, `/traces/{trace_id}` | Recent request traces |
-| GET | `/oauth/apps` | Apps registered through OAuth |
-| DELETE | `/oauth/apps/{app_id}` | Remove an app and end its tokens |
 | GET | `/users` | People who signed in |
 | POST | `/users/action` | Change a person's role or status |
-| GET | `/playground` | What the Playground can run |
-| POST | `/playground/search`, `/playground/ask` | Search or ask as an agent |
+| GET | `/playground` | The agents the Playground can run as |
+| POST | `/playground/search` | Search as yourself or as an agent (the search chooses its own method) |
 | GET, POST | `/groups` | List groups, or create one: `name`, `description`, `users`, `agents`, `groups` (sub-groups) |
 | GET | `/groups/choices` | The users, agents and groups that may be added |
 | GET, PUT, DELETE | `/groups/{name}` | Read, change or delete a group |
@@ -267,15 +265,11 @@ These serve every signed-in person, whatever their role, with the console's sess
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/cx/v1/me` | Who you are, your role, groups and the spaces you read |
-| GET | `/cx/v1/me/playground` | What your Playground can use |
-| POST | `/cx/v1/me/ask` | Ask a question as yourself |
-| GET, POST | `/cx/v1/me/tokens` | List or issue your personal tokens |
+| GET | `/cx/v1/me` | Who you are, your role and groups |
+| GET, POST | `/cx/v1/me/tokens` | List or issue your personal tokens: your own token for search, read and write, with your groups or fewer |
 | DELETE | `/cx/v1/me/tokens/{token_id}` | Revoke a personal token |
 | GET, DELETE | `/cx/v1/me/sessions` | List your sessions, or end the others |
 | DELETE | `/cx/v1/me/sessions/{session_id}` | End one session |
-| GET | `/cx/v1/me/apps` | Apps you allowed |
-| DELETE | `/cx/v1/me/apps/{app_id}` | Remove an app, ending its tokens |
 | GET | `/cx/v1/console/me` | Your session: role, permissions, organization, memberships, invitations and, for an owner, the billing address |
 | POST | `/cx/v1/console/onboarding` | Create your first organization (`name`), or rename the current one |
 | POST | `/cx/v1/console/switch` | Work in another organization you belong to |
@@ -292,14 +286,9 @@ These serve every signed-in person, whatever their role, with the console's sess
 | GET | `/.well-known/context-provider` | public | Discovery |
 | GET | `/.well-known/agent-card.json` | public | A2A agent card |
 | GET | `/.well-known/jwks.json` | public | The gateway's public signing keys |
-| GET | `/.well-known/oauth-protected-resource` | public | RFC 9728 metadata, also at `/.well-known/oauth-protected-resource/mcp` |
-| GET | `/.well-known/oauth-authorization-server` | public | RFC 8414 metadata, with the console on |
-| POST | `/oauth/register` | public | Dynamic client registration (RFC 7591) |
-| POST | `/oauth/token` | client id | Authorization code with PKCE and refresh token grants |
-| POST | `/oauth/revoke` | client id | Revoke a token |
 | GET | `/console/` | public files | The web console; its API calls need a signed-in person or a token |
 | GET | `/console/login`, `/console/callback` | public | Single sign-on, when `identity.sso` is set |
 
-The OAuth server is for MCP clients and apps; it is served while the console is enabled. People sign in through single sign-on and allow each app on a consent screen. Access tokens last one hour and refresh tokens 30 days. Without a `scope` an app gets `cx:search` only.
+Assistants and agents send a key or token in an `Authorization: Bearer` header. A request without a valid one gets `401` with a plain `WWW-Authenticate: Bearer` challenge.
 
 See [MCP](../userguide/mcp.md), [A2A](../userguide/a2a.md) and [AI gateways](../userguide/ai-gateways.md).

@@ -10,7 +10,7 @@ export default function Contact() {
     <Layout title="Contact" description="How to reach CXT2: GitHub, the issue tracker and private security reports." image="img/og/default.jpg">
       <PageHero eyebrow="Contact" title="Talk to us."
         lead="Questions about Context Gateway, the hosted plans, a rollout for your team or self-hosted licensing are welcome."
-        visual="overview" visualAlt="The console Overview with one box to search or ask, recent items and spaces." overlay="groups" overlayAlt="The Groups page in the console, with each group's members and spaces."
+        visual="overview" visualAlt="The console Overview with one search box and Quick Links." overlay="groups" overlayAlt="The Groups page in the console, with each group's members and spaces."
         boxes={<><BoxLink href={ISSUES} strong sub="Bugs and feature requests">Open an issue</BoxLink><BoxLink href={ADVISORY} sub="Privately, never in public">Report a vulnerability</BoxLink><BoxLink href={GITHUB} sub="Repositories and releases">GitHub</BoxLink></>} />
 
       <Section labelledBy="direct" flush>

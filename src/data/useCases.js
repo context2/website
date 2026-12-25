@@ -2,22 +2,22 @@
 const useCases = [
   {
     slug: 'team-knowledge',
-    tagline: 'Ask your own documents',
+    tagline: 'Search your own documents',
     name: 'Team knowledge',
     icon: 'Ask',
-    title: 'A team knowledge base people can ask in plain language',
+    title: 'A team knowledge base people can search in plain language',
     short: 'Upload the handbook, runbooks and policies, share them in spaces, and let people ask.',
     scenario: 'A team keeps its handbook, runbooks and policies in files spread over several drives. New people ask the same questions every week, and the answers live in a few people\'s heads.',
     problem: 'A shared drive finds files, not answers. An assistant with every file pasted in answers everyone from everything, including documents some of them should not see.',
     steps: [
       ['Make a space and add documents', 'Create a space in the console and upload files, or connect a source. Each document keeps who may read it.'],
       ['Share it with the right people', 'Name the groups, people and agents that may read and write the space. Nobody else sees it, or knows it is there.'],
-      ['Ask in the Playground', 'People type a question and get the passages that answer it, with the document and space each one came from.'],
+      ['Search in the Playground', 'People type what they are looking for and get the passages that match, with the document and space each one came from.'],
       ['See why these results', 'Insights under the results show which spaces were searched and why, and how many passages access rules held back.'],
     ],
     diagram: { sources: ['Handbook', 'Runbooks', 'Policies'], checks: ['Space readers', 'Document access', 'Sources shown'], client: 'People in the console' },
-    shot: { name: 'playground-results', alt: 'Playground results with four cited passages for the question how do I roll back a deployment, each with its space and document.' },
-    features: [['Spaces and documents', '/docs/use/spaces-and-documents'], ['Share a space', '/docs/use/share-a-space'], ['Ask in the Playground', '/docs/use/ask-in-the-playground'], ['Groups', '/docs/cloud/groups']],
+    shot: { name: 'playground-results', alt: 'Playground results with six cited passages for the question how do I roll back a deployment, each with its space and document.' },
+    features: [['Spaces and documents', '/docs/use/spaces-and-documents'], ['Share a space', '/docs/use/share-a-space'], ['Search in the Playground', '/docs/use/search-in-the-playground'], ['Groups', '/docs/cloud/groups']],
     plugins: ['connector-upload', 'connector-google-drive', 'connector-confluence', 'connector-sharepoint', 'connector-notion', 'guardrail-pii-redaction'],
   },
   {
@@ -121,7 +121,7 @@ const useCases = [
     steps: [
       ['Connect the repositories', 'The GitHub connector reads files from a repository path and branch. The GitHub issues connector adds issues, pull requests and discussions.'],
       ['Grant the space', 'Set who may read the space, for example the engineering group and the coding assistant.'],
-      ['Connect the editor', 'Add the gateway as an MCP server. A client without a token is pointed to the gateway\'s OAuth sign-in, so each engineer gets their own token.'],
+      ['Connect the editor', 'Add the gateway as an MCP server with a key from the Connect page in an Authorization header, so each engineer gets their own token.'],
       ['Search and cite', 'The assistant calls search, fetch_document and get_related, and every passage it uses carries its source.'],
     ],
     diagram: { sources: ['GitHub', 'GitHub issues', 'GitLab'], checks: ['Personal tokens', 'Space grants', 'Cited passages'], client: 'Editor over MCP' },

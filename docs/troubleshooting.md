@@ -131,7 +131,7 @@ Settings changed in the console are saved in the data directory (spaces in `.con
 | "You can create up to 3 organizations." | The account's organization cap, `identity.sso.tenants.max_orgs` |
 | `get_skill` refuses a version: "This version is blocked by a security check." | The version is quarantined. See its findings in the console, fix them and publish again, or accept a finding with a reason. See [Skill security](administrator/skill-security.md) |
 | An agent lists no skills | `skills.enabled` is off, the token lacks `cx:search` or `cx:read`, or no skill's `read` list matches the caller |
-| An MCP client never offers to sign in | The `401` challenge must name the public `https` address: set `identity.resource` behind a proxy, and check that `/.well-known/oauth-protected-resource` is reachable |
+| An MCP client is refused with 401 | Send the key or token in an `Authorization: Bearer` header. Clients that cannot send a header, such as the Claude.ai and Claude Desktop custom connectors, cannot connect |
 | A new agent does not route its searches | Auto discovery needs intelligence and its `context_discovery` feature on, and on a hosted gateway a plan with intelligence |
 
 ## Kubernetes

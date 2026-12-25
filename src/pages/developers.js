@@ -35,7 +35,7 @@ const CODE = [
     }
   }
 }`,
-    note: 'A client without a key is sent to sign in, and then appears under Apps in the console.',
+    note: 'Every client sends its key in an Authorization header. A client that cannot send a header cannot connect.',
   },
   {
     label: 'Search', file: 'POST /cx/v1/search', language: 'bash',
@@ -79,8 +79,8 @@ export default function Developers() {
   return (
     <Layout title="Developers" description="Connect agents to Context Gateway over MCP, REST and A2A, load shared skills, keep memory per person, and self-host the gateway." image="img/og/default.jpg" jsonLd={softwareLd}>
       <PageHero eyebrow="Developers" title="Give your agents the same knowledge your people use."
-        lead="One gateway, three protocols, one set of permissions. Your agents search the same spaces people ask in the console, load the skills your organization publishes, and every call is in the audit log."
-        visual="traces-window" visualAlt="Traces in the console: requests by an agent, one opened to show a timeline of its steps."
+        lead="One gateway, three protocols, one set of permissions. Your agents search the same spaces people search in the console, load the skills your organization publishes, and every call is in the audit log."
+        visual="audit" visualAlt="The audit log: requests over the last day as a chart, and a table of who asked what."
         overlay="connect" overlayAlt="The Connect page: name the agent and choose its access."
         boxes={<><CommandBox command="docker run -p 8080:8080 ghcr.io/context2/cxt2/gateway:latest" label="Copy the docker command" /><BoxLink to="/docs/get-started/connect-an-agent" strong sub="Key, client, first answer">Connect an agent</BoxLink><BoxLink href={CONSOLE} sub="Hosted. Basic is $0 a month.">Start free</BoxLink></>} />
 
@@ -102,7 +102,7 @@ export default function Developers() {
         <List items={[
           ['Access presets.', 'Read only, read and write, builder or everything short of admin, with groups, expiry and limits under More options.'],
           ['Acting for a person.', 'Pick the user an agent acts for; it then sees only what both may read.'],
-          ['Sign-in for desktop assistants.', 'Clients that support MCP sign-in need no key, and can be removed under Apps.'],
+          ['Keys in a header.', 'Every client sends its key in an Authorization: Bearer header. Clients that cannot send a header, such as the Claude.ai and Claude Desktop custom connectors, cannot connect.'],
         ]} />
       </Feature>
 

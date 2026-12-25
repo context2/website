@@ -19,10 +19,10 @@ It comes from CXT2, as a hosted service, Context Gateway Cloud, or as software y
 ## What people do with it
 
 - **Collect knowledge in spaces.** Upload files and folders, or connect the systems you already use, such as Git repositories, wikis and websites.
-- **Ask questions.** Search in the console's Playground and get passages with their sources, and see why those results were chosen.
+- **Search your spaces.** Search in the console's Playground and get passages with their sources, and see why those results were chosen.
 - **Share with the right people.** Give a space to colleagues, groups or agents. Nobody sees a document they could not open themselves.
 - **Publish skills.** Write instructions for a task once. Every connected assistant can load them, after a security check.
-- **Connect assistants.** Desktop assistants sign in as the person who uses them. Agents and scripts get a key with its own access.
+- **Connect assistants.** Assistants, agents and scripts get a key with its own access, sent in an `Authorization: Bearer` header.
 - **See what was asked.** Every request is in the audit log, without its content.
 
 Start with [Use Context Gateway](use/find-your-way.md) for a step-by-step guide.

@@ -2,12 +2,38 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/connectors", "destination": "/marketplace" },
-    { "source": "/plugins", "destination": "/marketplace" },
-    { "source": "/plugins/:slug", "destination": "/marketplace/:slug" },
-    { "source": "/about", "destination": "/company" },
-    { "source": "/terms-of-service", "destination": "/terms" },
-    { "source": "/privacy-policy", "destination": "/privacy" },
-    { "source": "/releases", "destination": "/changelog" }
+    {
+      "source": "/connectors",
+      "destination": "/marketplace"
+    },
+    {
+      "source": "/plugins",
+      "destination": "/marketplace"
+    },
+    {
+      "source": "/plugins/:slug",
+      "destination": "/marketplace/:slug"
+    },
+    {
+      "source": "/about",
+      "destination": "/company"
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy"
+    },
+    {
+      "source": "/releases",
+      "destination": "/changelog"
+    },
+    {
+      "source": "/docs/use/ask-in-the-playground",
+      "destination": "/docs/use/search-in-the-playground",
+      "permanent": true
+    }
   ]
 }

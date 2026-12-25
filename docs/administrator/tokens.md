@@ -2,7 +2,7 @@
 title: Tokens
 ---
 
-Every call to Context Gateway needs a bearer token. People get one by signing in through the console, MCP clients through OAuth, and agents from `cx token` or the console's Connect page. See [Identity](identity-provider.md) for the issuer and its keys.
+Every call to Context Gateway needs a bearer token. People get one by signing in to the console, and assistants and agents from `cx token` or the console's Connect page. See [Identity](identity-provider.md) for the issuer and its keys.
 
 ## Local key set
 

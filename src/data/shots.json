@@ -19,21 +19,17 @@
   2000,
   1389
  ],
- "traces-window": [
-  2000,
-  1250
- ],
  "playground-window": [
   2000,
   1806
  ],
  "playground-results": [
   1800,
-  1645
+  1803
  ],
  "playground-insights": [
   1800,
-  743
+  637
  ],
  "guardrails-always": [
   1800,
@@ -45,7 +41,7 @@
  ],
  "traces-row": [
   1800,
-  1073
+  461
  ],
  "skill-files": [
   1800,
@@ -54,10 +50,6 @@
  "skill-security": [
   1800,
   1453
- ],
- "skill-policy": [
-  1800,
-  1470
  ],
  "connect": [
   1800,
@@ -74,10 +66,6 @@
  "limits": [
   1800,
   1470
- ],
- "graph": [
-  1800,
-  1635
  ],
  "space-access": [
   1800,

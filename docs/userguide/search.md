@@ -84,7 +84,7 @@ The default models download from Hugging Face on first use. Set `HF_HOME` to cho
 
 ### Marketplace models
 
-With the `onnx` module installed, the console's **Models** page offers more int8 ONNX models on the CPU, each pinned to a Hugging Face revision so its vectors and scores never change underneath you. Changing the embedder applies after a restart and re-embeds every space; a reranker applies at once.
+With the `onnx` module installed, the **Search and indexing** tab of the console's **Models** page offers more int8 ONNX models on the CPU for the embedding model and the reranker, each pinned to a Hugging Face revision so its vectors and scores never change underneath you. Changing the embedder applies after a restart and re-embeds every space; a reranker applies at once.
 
 | Embedder | Languages | Dimensions | Size |
 |---|---|---|---|
