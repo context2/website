@@ -69,7 +69,7 @@ If `OPA_URL` is set, OPA fails closed. Check that OPA is reachable, that the URL
 |---|---|
 | An MCP call times out | The tool deadline is `limits.mcp_tool_timeout`; retry with a smaller `top_k` or `token_budget`. Raise the client's own timeout too, such as `MCP_TIMEOUT` and `MCP_TOOL_TIMEOUT` in Claude Code |
 | A change does not appear | Wait for `pipeline.sync_interval`, run `POST /cx/v1/admin/sync`, or run `cx reindex` |
-| Space never updates | It may be pinned after a rollback. Run `cx resume <space>` |
+| Space never updates | It may be pinned after a rollback. Resume it on the space's Versions tab in the console |
 | `connector ... failed for space ...` in the log | Fix the source credentials or path. No new version is activated and nothing is deleted from that source |
 | A folder source fails | The folder does not exist. Relative paths resolve against the config file's directory |
 | `no parser for ...` | The content type has no parser; see [Optional modules](installation/optional-modules.md) |

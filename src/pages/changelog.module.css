@@ -27,3 +27,5 @@
 .more button:focus-visible { box-shadow: none; outline: 2px solid var(--c-ring); outline-offset: 2px; }
 .latest dd { font-weight: 600; }
 @media (max-width: 700px) { .release { grid-template-columns: minmax(0, 1fr); } }
+.kinds li[data-kind] { background: var(--c-raised) !important; color: var(--c-muted) !important; }
+.highlights { max-width: 72ch; }

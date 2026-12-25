@@ -32,7 +32,7 @@ const ROWS = [
   ['Guardrails', 'Request limits and a content chain per organization; secret masking always on', 'One gateway-wide chain you configure'],
   ['Plugins, models and runtime', 'Chosen and run by us', 'Installed and configured by you'],
   ['Limits', 'Set by your plan, lowered by your admins', 'Set by you'],
-  ['Updates', 'Applied by us', 'Applied by you, from the release notes'],
+  ['Updates', 'Applied by us', 'Applied by you, from the changelog'],
   ['MCP, REST and A2A', 'Yes', 'Yes'],
   ['Price', 'From $0 a month per organization', 'Contact us'],
 ];
@@ -85,7 +85,7 @@ export default function Products() {
           ['Checked before it is served.', '33 checks read every version first: secrets, hidden text, orders to agents, risky commands, encoded payloads, look-alike names and more. No outside service is used, and a blocked version is never served.'],
           ['Your policy.', 'Set when a skill is blocked or warned, trust your own sites, switch off checks that do not apply, and accept findings with a recorded reason.'],
           ['Shared on purpose.', 'Reading a skill needs a grant: everyone, groups, people or agents. Another organization never sees it, and every load is recorded.'],
-          ['For agents.', 'MCP tools list_skills, search_skills, get_skill, read_skill_file and sync_skills, one zip with a lock file at /cx/v1/skills/bundle, and cx skills sync for a local folder.'],
+          ['For agents.', 'Served only over MCP: agents find the skills they may load through the connection they already use, with list_skills, search_skills, get_skill and read_skill_file, skill:// resources and the use_skill prompt. Nothing to install and no files on the computer.'],
         ]} />
         <p className={styles.small}>Hosted, skills are on Standard (50 skills, 200 MB) and Ultimate (500 skills, 2 GB). Ultimate adds a security review of each new version, suggested skills for a task, a health check and a description helper.</p>
         <Actions><Button to="/docs/use/publish-a-skill" variant="ghost">Publish a skill</Button></Actions>

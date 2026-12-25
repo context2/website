@@ -24,12 +24,12 @@ export default function Changelog() {
             <div><dt>Releases</dt><dd>{releases.length}</dd></div>
           </dl>
         )}
-        <div className={styles.actions}><BoxLink to="/docs/releases" sub="Every endpoint and setting">Full release notes</BoxLink></div>
+        <div className={styles.actions}><BoxLink to="/docs/releases" sub="Every endpoint and setting">Full changelog</BoxLink></div>
       </PageHero>
       <Section labelledBy="releases">
         <h2 id="releases" className="sr-only">Releases</h2>
         {releases.length === 0 ? (
-          <p>The release notes are in the <Link to="/docs/releases">documentation</Link>.</p>
+          <p>The full changelog is in the <Link to="/docs/releases">documentation</Link>.</p>
         ) : (
           <>
             <ol className={styles.list}>

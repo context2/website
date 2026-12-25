@@ -1,6 +1,6 @@
 ---
 title: Skills
-description: The skills registry - publish skill folders once, version them, scan them, and let agents load them over MCP, as resources or as one zip.
+description: The skills registry - publish skill folders once in the console, version and scan them, and let agents find and load them over the MCP connection they already use.
 ---
 
 The skills registry holds an organization's skills: folders of instructions, with a `SKILL.md` file at the top, in the Agent Skills format. A skill is published once, and every agent loads it over the MCP connection it already uses, with the same access rules as spaces. For the console steps, see [Publish and share a skill](../use/publish-a-skill.md).
@@ -74,7 +74,14 @@ Access follows the same grants as spaces: `*` (everyone in the organization), `g
 
 Another organization never sees a skill, not even its name.
 
-## MCP
+## How agents find and load skills
+
+Skills are served only over MCP. There is nothing to install and no files to copy to a computer: an agent connected to the gateway finds the skills it may load through the connection it already uses.
+
+When an agent connects, the server's greeting (the MCP `instructions`) lists the skills that caller may load, each with a one-line description, up to 50 skills and about 4,000 characters, then `more: call list_skills`. It also tells the agent to call `get_skill` before a task that a skill covers. Two limits to know:
+
+- A client that ignores the server's instructions, or does not show them to its model, does not see the list. It can still call `list_skills` and `search_skills`.
+- The list is fixed when the agent connects, so a skill published later appears after the next reconnect.
 
 With the registry on, the MCP server offers these tools, resources and a prompt. `list_skills` and `search_skills` need `cx:search`; loading a skill and reading its files need `cx:read`. Each lists or returns only skills the caller may load.
 
@@ -84,44 +91,20 @@ With the registry on, the MCP server offers these tools, resources and a prompt.
 | `search_skills` | `query`, `top_k` (1 to 20, default 5) | Ranked skills with a score |
 | `get_skill` | `name`, `version` | The instructions, the file list with each file's `skill://` address, and the security verdict |
 | `read_skill_file` | `name`, `path`, `version` | One file: text, or base64 for a file that is not text |
-| `sync_skills` | `names` | A lock list of versions and digests, and a `download_url` for one zip, valid for 10 minutes |
 | `recommend_skills` | `task`, `top_k` (1 to 5, default 3) | Ultimate plan only: up to five skills with a confidence and an outcome (`accepted`, `low_confidence` or `no_match`) |
 
 | Resource or prompt | What it is |
 |---|---|
 | `skill://index` | Every file of every skill you may load, with its address, digest and size (JSON) |
+| `skill://{org}/{name}/SKILL.md` | The instructions of a skill, for every skill you may load |
 | `skill://{org}/{name}/{path}` | One file of a skill |
 | Prompt `use_skill` (`name`) | Loads the skill and tells the agent to follow it, with its file list |
 
-An agent typically calls `list_skills` or `search_skills` at the start of a task, then `get_skill`, then `read_skill_file` only for files the instructions point to.
-
-## The bundle and `cx skills sync`
-
-`GET /cx/v1/skills/bundle` returns one zip of the latest served version of every skill the caller may load, with a `skills-lock.json` at the top. Pass `names=a,b` for some of them. It takes a bearer token, or the signed `t` link that `sync_skills` returns.
-
-```bash
-curl -s -o skills.zip "https://contextgw.example.com/cx/v1/skills/bundle" \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-`cx skills sync` mirrors your skills into a local skills folder, such as the one a coding assistant reads, and rewrites only the folders whose digest changed:
-
-```bash
-cx skills sync ~/.claude/skills --server https://contextgw.example.com
-```
-
-| Option | Default | Meaning |
-|---|---|---|
-| `FOLDER` | required | The local skills folder |
-| `--server` | `$CX_SERVER`, else `identity.resource`, else `http://localhost:8080` | The gateway |
-| `--names` | every skill you may load | Comma-separated names |
-| `--token` | `$CX_TOKEN`, else the `cx login` sign-in | An access token |
-
-It prints `N changed, M already current`. Without `--names`, skills you may no longer load are removed from the folder.
+An agent typically calls `list_skills` or `search_skills` at the start of a task, then `get_skill`, then `read_skill_file` only for files the instructions point to. A new version is served to every agent at once; nobody has to update a copy.
 
 ## Usage and audit
 
-Every load (`get_skill`, and each skill in a bundle) is written to the audit log, and the console shows which agents loaded which skill and how often. Live updates carry a `skills` topic, so the Skills pages refresh when a skill changes.
+Every load (`get_skill`, `read_skill_file`, the `use_skill` prompt and `skill://` reads) is written to the audit log, and the console shows which agents loaded which skill and how often. Live updates carry a `skills` topic, so the Skills pages refresh when a skill changes.
 
 ## Plans
 
@@ -153,7 +136,6 @@ Under `/cx/v1/admin/console`. `POST /skills` and `POST /skills/{name}/versions` 
 | POST | `/skills/{name}/resume` | Serve the newest version again |
 | PUT | `/skills/{name}/access` | Change `read` and `write` |
 | POST | `/skills/{name}/restore` | Restore a removed skill |
-| GET | `/skills/{name}/download` | One version as a zip (`version`, default the latest) |
 | POST | `/skills/quality`, `/skills/recommend`, `/skills/{name}/review`, `/skills/{name}/describe` | The Ultimate features |
 
 For example, publishing a one-file skill:

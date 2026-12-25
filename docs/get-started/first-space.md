@@ -102,7 +102,7 @@ The response has status 201 and reports `space_id`, `document_id` and the number
 Console spaces are saved to `.contextgw/spaces.yaml` and apply at once. `values.yaml` is not rewritten. A folder source must be inside the folder that holds `values.yaml`.
 
 :::note
-The CLI commands `cx reindex`, `cx versions`, `cx snapshot`, `cx rollback` and `cx resume` read only the config file. For a space created in the console, use the console or the running server's admin API.
+`cx reindex` reads only the config file; a space's versions and rollback are on its Versions tab in the console. For a space created in the console, use the console or the running server's admin API.
 :::
 
 ## Next steps

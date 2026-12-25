@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@site/src/components/site/Layout';
 import { BoxLink, Container, PageHero } from '@site/src/components/site/ui';
@@ -10,6 +10,9 @@ const SOURCES = [['core', 'Built in'], ['module', 'Optional add-on']];
 
 export default function Hub() {
   const [query, setQuery] = useState('');
+  // Filters start open on wide screens and folded on phones
+  const [wide, setWide] = useState(true);
+  useEffect(() => { setWide(window.matchMedia('(min-width: 801px)').matches); }, []);
   const [picked, setPicked] = useState([]);
   const [source, setSource] = useState([]);
   const flip = (list, set, value) => set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
@@ -29,10 +32,13 @@ export default function Hub() {
       <Container>
       <div className={styles.page}>
         <aside className={styles.filters} aria-label="Filters">
+          <details className={styles.details} open={wide}>
+            <summary>Filters</summary>
           <h2>Functionality</h2>
           {categories.map((c) => box(c, picked.includes(c), () => flip(picked, setPicked, c), plugins.filter((p) => p.category === c).length))}
           <h2>Availability</h2>
           {SOURCES.map(([id, label]) => box(label, source.includes(id), () => flip(source, setSource, id), plugins.filter((p) => (p.module ? 'module' : 'core') === id).length))}
+          </details>
         </aside>
         <section>
           <input className={styles.search} type="search" placeholder="Filter results" aria-label="Filter results" value={query} onChange={(e) => setQuery(e.target.value)} />

@@ -88,7 +88,7 @@ a.boxStrong:hover .boxArrow { color: var(--c-btn-text); }
 
 /* A page top with a picture: copy left, the console right, bleeding past the container */
 .pageHeroVisual .pageHeroInner { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); align-items: center; }
-.pageHeroVisual .h1 { max-width: 16ch; }
+.pageHeroVisual .h1 { max-width: 20ch; }
 .pageHeroCopy { position: relative; z-index: 3; min-width: 0; }
 .pageHeroBoxes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 440px; margin-top: var(--s-4); }
 .pageHeroPicture { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); position: relative; z-index: 2; height: clamp(280px, 11rem + 14vw, 440px); margin-right: min(calc(-1 * var(--gutter)), calc(-1 * var(--gutter) - (100vw - var(--max) - 2 * var(--gutter)) / 2)); }

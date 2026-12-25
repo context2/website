@@ -50,4 +50,4 @@ write('src/data/plugin-info.json', `${JSON.stringify(plugins, null, 2)}\n`);
 write('src/data/catalog.json', await read('docs/catalog.json'));
 
 await copy('CXI.md', 'docs/reference/specification.md', 'title: CXI specification');
-await copy('CHANGELOG.md', 'docs/releases.md', 'title: Releases');
+await copy('CHANGELOG.md', 'docs/releases.md', 'title: Changelog');

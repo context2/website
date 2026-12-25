@@ -115,7 +115,7 @@ No. A memory belongs to the agent and user pair in the token. With `memory_scope
 
 ### How do I undo a bad content update?
 
-Run `cx rollback <space> --to <version>`, fix the source, then `cx resume <space>`. See [Versions](userguide/versions.md).
+Open the space's Versions tab in the console, roll back to the last good version, fix the source, then resume syncing. The admin API has the same steps. See [Versions](userguide/versions.md).
 
 ## Extending
 

@@ -23,7 +23,7 @@ Context Gateway serves two kinds of users from the same spaces and permissions: 
 - Skill folders with a `SKILL.md`, published from the console as text, a folder, a zip, or a GitHub or GitLab folder.
 - Immutable numbered versions with a digest, rollback and resume.
 - 33 fixed security checks before any agent can load a version; blocked versions are quarantined. Each organization sets its own levels, trusted sites, rule switches and accepted findings.
-- MCP tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `sync_skills`, `skill://` resources, the `use_skill` prompt, one zip at `/cx/v1/skills/bundle`, and `cx skills sync`.
+- Served only over MCP, with nothing to install and no files on the computer: when an agent connects, the gateway's greeting lists the skills that caller may load, and the agent loads one with `get_skill`. MCP tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `recommend_skills`, `skill://` resources and the `use_skill` prompt; every load is audited.
 
 More in [Skills](../userguide/skills.md).
 
@@ -35,7 +35,7 @@ More in [Skills](../userguide/skills.md).
 - **Delegated identity.** An agent acting for a user (RFC 8693 `act`) sees only what both may read.
 - **The gateway is the one issuer.** Agent tokens are short opaque tokens (or signed JWTs with `--jwt`) from `cx token` or the console, and every token is checked by the gateway, even behind another gateway.
 - **Single sign-on for people** with OpenID Connect. Roles (`admin`, `developer`, `member`) come from the provider, new people can be approved first, and sessions end at once when someone is disabled or signed out at the provider.
-- **Sign-in for apps.** MCP clients such as desktop assistants sign in as their person through the gateway's OAuth server, with a consent screen and no key to paste. `cx login` signs in from a terminal.
+- **Sign-in for apps.** MCP clients such as desktop assistants sign in as their person through the gateway's OAuth server, with a consent screen and no key to paste.
 - **Pluggable policy:** grants in YAML, optionally narrowed by Open Policy Agent, which fails closed.
 - **Indistinguishable denials:** unknown and forbidden spaces get the same answer; unreadable documents are `not_found`.
 
@@ -129,7 +129,7 @@ An interface at `/console` for everyone in an organization. Members search in th
 | Measured retrieval quality | A model or chunking change needs proof | `cx eval` in CI with documents each case must and must not see |
 | Context layer for a gateway product | A gateway vendor wants context without building retrieval | Front `cx` through MCP or REST and forward the caller's token; the conformance kit keeps providers swappable |
 | Shared instructions for every assistant | Teams repeat the same how-to in every prompt | Publish it once as a skill; every connected agent loads it over MCP, after a security check |
-| Rolling back a bad update | A bulk edit in a source broke the runbooks | `cx versions`, `cx rollback <space> --to v12`, fix the source, `cx resume` |
+| Rolling back a bad update | A bulk edit in a source broke the runbooks | The space's Versions tab in the console: roll back to the last good version, fix the source, resume |
 | Knowledge from internal APIs | Data lives in a service with no dedicated connector | The `json` connector with a URL, a JSONPath to records and a field mapping |
 
 ## When it is not the right tool

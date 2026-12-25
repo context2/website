@@ -14,7 +14,7 @@ const COLUMNS = [
   ]],
   ['Developers', [
     ['Documentation', '/docs/'], ['Quickstart', '/docs/get-started/quickstart'], ['API reference', '/docs/reference/rest-api'],
-    ['CXI specification', '/docs/reference/specification'], ['Release notes', '/docs/releases'], ['GitHub', GITHUB],
+    ['CXI specification', '/docs/reference/specification'], ['Full changelog', '/docs/releases'], ['GitHub', GITHUB],
   ]],
   ['Company', [
     ['About', '/company'], ['Contact', '/contact'], ['Sign in', CONSOLE], ['Account and billing', CONTROL],

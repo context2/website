@@ -22,17 +22,9 @@ versions:
 
 Pruning keeps `keep` versions per space plus every labelled one.
 
-## CLI
+## Console
 
-```bash
-cx versions engineering                          # list versions and the active one
-cx snapshot engineering --label before-migration # freeze the current content under a label
-cx rollback engineering --to v3                  # serve an earlier version
-cx resume engineering                            # let syncs update it again
-cx -c path/to/values.yaml versions engineering       # use another config file
-```
-
-The CLI knows only the spaces in `values.yaml`. For spaces created in the console, use the console or the admin API.
+Open the space in the console and choose the **Versions** tab. It lists the versions with the one being served, and lets you take a labelled snapshot, roll back to an earlier version and resume syncing.
 
 ## Admin API
 
@@ -51,9 +43,9 @@ curl -s -X POST localhost:8080/cx/v1/admin/spaces/engineering/resume -H "$H"
 
 ## Recover from a bad update
 
-1. List versions: `cx versions engineering`.
-2. Roll back: `cx rollback engineering --to v12`. Agents get the earlier content at once.
+1. Open the space's **Versions** tab in the console, or `GET /cx/v1/admin/spaces/engineering/versions`.
+2. Roll back to the last good version. Agents get the earlier content at once.
 3. Fix the source.
-4. Resume: `cx resume engineering`.
+4. Resume syncing from the same tab, or `POST /cx/v1/admin/spaces/engineering/resume`.
 
 Before a planned migration, take a snapshot.

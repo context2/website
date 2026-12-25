@@ -36,6 +36,7 @@ const PLAIN = {
   'embedder-onnx': { title: 'Compact embeddings', description: 'Small, fast embeddings on the CPU. The default.' },
   'embedder-openai': { title: 'Remote embeddings', description: 'Embeddings from a compatible service you choose.' },
   'reranker-onnx': { title: 'Compact reranking', description: 'Reorders results by relevance, small and fast on the CPU.' },
+  'conformance-conformance-kit': { description: 'The CXI conformance checks for a context provider.' },
   'tokenizer-tiktoken': { title: 'Exact token counting', description: 'Counts tokens exactly, so budgets are precise.', summary: 'Counts tokens exactly, so token budgets are precise.', about: 'A response never exceeds its token budget.', bestFor: 'Tight context windows.' },
 };
 

@@ -13,8 +13,6 @@ Context Gateway reads the variables below itself. Anything else comes in through
 | `DATA_DIR` | `./.contextgw` beside the config file | Where paths under `.contextgw/` in `values.yaml` resolve. `/data` in the image |
 | `HOST` | `0.0.0.0` | Listen address of `cx serve` |
 | `PORT` | `8080` | Listen port of `cx serve`. With the image, set it and publish the same port: `-e PORT=80 -p 80:80` |
-| `CX_SERVER` | `identity.resource`, else `http://localhost:8080` | Gateway URL for `cx login`, `cx logout` and `cx whoami` |
-| `XDG_CONFIG_HOME` | `~/.config` | Where `cx login` keeps its credentials, under `contextgw/credentials.json` |
 | `AUDIT_KEY` | none | Keys the audit log's hash chain, so someone who can write the file cannot recompute it. See [Observability](../administrator/observability.md) |
 | `GATEWAY_TOKEN` | none | Token for `cx conformance` |
 | `GATEWAY_RESTRICTED_TOKEN` | none | Narrower token for the isolation checks of `cx conformance` |

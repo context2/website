@@ -116,3 +116,7 @@
   }
   .cx-page { animation: cx-page 0.3s ease-out; }
 }
+
+/* No lone words at the end of a heading or a paragraph */
+.cx-site h1, .cx-site h2, .cx-site h3 { text-wrap: balance; }
+.cx-site p, .cx-site li, .cx-site small { text-wrap: pretty; }

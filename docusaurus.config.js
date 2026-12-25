@@ -50,11 +50,11 @@ module.exports = {
     metadata: [{ name: 'twitter:card', content: 'summary_large_image' }],
     navbar: {
       title: 'CXT2',
-      logo: { alt: 'CXT2', src: 'img/logo-light.svg', srcDark: 'img/logo-dark.svg', href: '/' },
+      logo: { alt: 'CXT2', src: 'img/logo-light.svg', srcDark: 'img/logo-dark.svg', href: '/', width: 24, height: 24 },
       items: [
         { to: '/docs/', label: 'Docs', position: 'left', activeBaseRegex: '^/docs(?!/reference|/releases)' },
         { to: '/docs/reference', label: 'Reference', position: 'left', activeBaseRegex: '^/docs/reference' },
-        { to: '/docs/releases', label: 'Releases', position: 'left' },
+        { to: '/docs/releases', label: 'Changelog', position: 'left' },
         { to: '/products', label: 'Product', position: 'right' },
         { to: '/developers', label: 'Developers', position: 'right' },
         { to: '/pricing', label: 'Pricing', position: 'right' },

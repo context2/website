@@ -287,7 +287,6 @@ These serve every signed-in person, whatever their role, with the console's sess
 | Method | Path | Authentication | Purpose |
 |---|---|---|---|
 | POST | `/mcp` | bearer | MCP over Streamable HTTP |
-| GET | `/cx/v1/skills/bundle` | bearer, or a signed link | One zip of the skills you may load, with `skills-lock.json` (`names`) |
 | POST | `/a2a` | bearer | A2A JSON-RPC `message/send` |
 | POST | `/v1/chat/completions` | bearer | Chat passthrough; needs `llm.upstream` |
 | GET | `/.well-known/context-provider` | public | Discovery |
@@ -296,8 +295,7 @@ These serve every signed-in person, whatever their role, with the console's sess
 | GET | `/.well-known/oauth-protected-resource` | public | RFC 9728 metadata, also at `/.well-known/oauth-protected-resource/mcp` |
 | GET | `/.well-known/oauth-authorization-server` | public | RFC 8414 metadata, with the console on |
 | POST | `/oauth/register` | public | Dynamic client registration (RFC 7591) |
-| POST | `/oauth/device_authorization` | public | Device authorization (RFC 8628), used by `cx login` |
-| POST | `/oauth/token` | client id | Authorization code with PKCE, refresh token and device code grants |
+| POST | `/oauth/token` | client id | Authorization code with PKCE and refresh token grants |
 | POST | `/oauth/revoke` | client id | Revoke a token |
 | GET | `/console/` | public files | The web console; its API calls need a signed-in person or a token |
 | GET | `/console/login`, `/console/callback` | public | Single sign-on, when `identity.sso` is set |

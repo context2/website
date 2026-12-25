@@ -67,7 +67,7 @@ The MCP tools expose a subset of the REST options. For example, the MCP `search`
 |---|---|
 | Errors | RFC 9457 problem details (`application/problem+json`) with a stable `code` and the `request_id` |
 | Authentication | Opaque tokens the gateway issues, and JWTs it signs (RFC 7519, 7517) with its own key set at `/.well-known/jwks.json`; delegation through the RFC 8693 `act` claim |
-| Sign-in | OpenID Connect with PKCE for people; the gateway is an OAuth 2.1 authorization server for MCP clients (RFC 8414, 7591, 7009, 9207) and signs in the command line with a device code (RFC 8628) |
+| Sign-in | OpenID Connect with PKCE for people; the gateway is an OAuth 2.1 authorization server for MCP clients (RFC 8414, 7591, 7009, 9207); `GET /cx/v1/me` says who is signed in |
 | Auth challenges | HTTP 401 with `WWW-Authenticate: Bearer resource_metadata=...` (RFC 6750), and protected resource metadata (RFC 9728) at `/.well-known/oauth-protected-resource` |
 | Rate limits | `Retry-After` on 429 (RFC 9110) |
 | Tracing | W3C Trace Context: spans join the caller's `traceparent`, and audit records carry `trace_id` and `span_id` |

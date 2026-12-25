@@ -44,7 +44,7 @@ curl -s localhost:8080/mcp \
   -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
 ```
 
-The result lists the tools this token may use, such as `capabilities`, `list_spaces`, `list_tables`, `ask`, `search`, `fetch_document`, `get_related`, `graph`, `query_table`, `remember`, `recall` and `forget`, the skills tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `sync_skills`, and `ingest` and `delete_document` when the token may write to a space. The list is filtered per caller, so a client is only offered what it may use.
+The result lists the tools this token may use, such as `capabilities`, `list_spaces`, `list_tables`, `ask`, `search`, `fetch_document`, `get_related`, `graph`, `query_table`, `remember`, `recall` and `forget`, the skills tools `list_skills`, `search_skills`, `get_skill`, `read_skill_file` and `recommend_skills`, and `ingest` and `delete_document` when the token may write to a space. The list is filtered per caller, so a client is only offered what it may use.
 
 The server also offers documents as resources (`cx://<space>/<document>`), skill files as `skill://` resources, and the `cited_answer` and `use_skill` prompts. With intelligence on it adds `discover`, `recommend` and other decision tools. With the console enabled it adds tools to create spaces and connect sources (`create_space`, `connect_source`, `test_source`, `list_sources`, `sync_space` and others), for tokens with the Create spaces permission. See [MCP](../userguide/mcp.md).
 

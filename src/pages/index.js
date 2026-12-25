@@ -82,14 +82,14 @@ const CODE = [
     note: 'Another agent asks in plain language and gets numbered, cited passages back.',
   },
   {
-    label: 'Skills', file: 'cx skills sync', language: 'bash',
-    code: `# Mirror the skills you may load into a local folder
-cx skills sync ./skills
-
-# Or fetch them all as one zip with a lock file
-curl -s https://gateway.example.com/cx/v1/skills/bundle \\
-  -H "Authorization: Bearer $KEY" -o skills.zip`,
-    note: 'Agents also load skills over MCP with list_skills, search_skills, get_skill and read_skill_file.',
+    label: 'Skills', file: 'MCP tools', language: 'text',
+    code: `# Connect once over MCP. The greeting lists the skills this caller may load:
+#   pdf-forms: Fill PDF forms from structured data.
+#   release-notes: Write release notes from merged changes.
+# Before a task a skill covers, the agent loads it:
+get_skill       name="pdf-forms"          # the instructions and file list
+read_skill_file name="pdf-forms" path="scripts/fill.py"`,
+    note: 'No install and no files on the computer. Clients that ignore the greeting can call list_skills or search_skills; a skill published later appears after the next reconnect.',
   },
 ];
 

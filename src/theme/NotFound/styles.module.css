@@ -1,4 +1,4 @@
 .page { padding: var(--section) var(--gutter); text-align: center; }
 .code { font-family: var(--font-mono); font-size: 14px; color: var(--c-faint); }
-.page h1 { margin: var(--s-2) 0 0; font-size: var(--t-2xl); font-weight: 500; letter-spacing: var(--track-tight); }
+.page h1 { margin: var(--s-2) 0 0; font-size: clamp(2rem, 0.04rem + 3.85vw, 3.5rem); font-weight: 600; line-height: 1; letter-spacing: var(--track-tight); color: var(--c-title); }
 .lead { margin-top: var(--s-2) !important; color: var(--c-muted); }

@@ -20,7 +20,6 @@ const ENDPOINTS = [
 const TOOLS = [
   ['list_skills, search_skills', 'Find the skills the caller may load.'],
   ['get_skill, read_skill_file', 'Read a skill and the files it refers to.'],
-  ['sync_skills', 'Mirror the permitted skills, with only what changed.'],
   ['use_skill prompt, skill:// resources', 'Load a skill straight into a conversation.'],
 ];
 
@@ -56,21 +55,21 @@ curl -s "https://gateway.example.com/cx/v1/memories?query=deploy&top_k=5" \\
     note: 'A memory belongs to the exact agent and person in the key. Nobody else sees it.',
   },
   {
-    label: 'Skills', file: 'cx skills sync', language: 'bash',
-    code: `# Mirror the skills you may load into a local skills folder
-cx skills sync ./skills
-
-# Or fetch them as one zip with a lock file
-curl -s https://gateway.example.com/cx/v1/skills/bundle \\
-  -H "Authorization: Bearer $KEY" -o skills.zip`,
-    note: 'Only what changed is rewritten, so the folder stays in step with the registry.',
+    label: 'Skills', file: 'MCP tools', language: 'text',
+    code: `# Connect once over MCP. The greeting lists the skills this caller may load:
+#   pdf-forms: Fill PDF forms from structured data.
+#   release-notes: Write release notes from merged changes.
+# Before a task a skill covers, the agent loads it:
+get_skill       name="pdf-forms"          # the instructions and file list
+read_skill_file name="pdf-forms" path="scripts/fill.py"`,
+    note: 'No install and no files on the computer. Clients that ignore the greeting can call list_skills or search_skills; a skill published later appears after the next reconnect.',
   },
 ];
 
 const DOCS = [
   [Docs, 'Quickstart', 'Run the gateway, create a space and connect an agent.', '/docs/get-started/quickstart'],
   [Code, 'REST API', 'Every endpoint, with requests and responses.', '/docs/reference/rest-api'],
-  [Terminal, 'Command line', 'The cx tool: sign-in links, skills sync and more.', '/docs/reference/cli'],
+  [Terminal, 'Command line', 'The cx tool for self-hosted operators: serve, check, reindex and more.', '/docs/reference/cli'],
   [Network, 'CXI specification', 'The open specification the gateway implements, under Apache 2.0.', '/docs/reference/specification'],
   [Server, 'Install', 'Docker, Docker Compose, Kubernetes or from source.', '/docs/installation/overview'],
   [Skills, 'Plugins', 'Write a connector, parser or guardrail of your own.', '/docs/developers/plugins'],
@@ -111,7 +110,7 @@ export default function Developers() {
         <div className={styles.endpoints}>
           <div>
             <Head id="skills-title" eyebrow="Skills registry" title="Load your organization's skills over the connection you already have."
-              lead="Skills follow the Agent Skills format: a folder with a SKILL.md. They are versioned, checked before they are served and granted like spaces." />
+              lead="Skills follow the Agent Skills format: a folder with a SKILL.md, published once in the console. Agents find and load them over the MCP connection they already use, with nothing to install and no files on the computer." />
             <Actions><Button to="/products#skills" variant="secondary">How the registry works</Button></Actions>
           </div>
           <ul className={styles.tools}>

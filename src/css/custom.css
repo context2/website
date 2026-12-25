@@ -754,3 +754,13 @@ html[data-theme='light'] {
   --ifm-background-surface-color: var(--c-bg);
   background-color: var(--c-bg);
 }
+
+/* Search shortcut hint and warning headings readable in the light theme */
+.navbar [class*='searchHint'], .navbar kbd, [class*='searchBar'] kbd { color: var(--c-muted) !important; }
+html[data-theme='light'] { --c-warn: #8a5300; }
+html[data-theme='light'] .theme-admonition-warning [class*='admonitionHeading_'],
+html[data-theme='light'] .theme-admonition-caution [class*='admonitionHeading_'] { color: #8a5300; }
+
+/* Tables use the full width of the article; a defaults column never collapses */
+.markdown table { display: table; width: 100%; }
+.markdown table td:nth-child(2) { min-width: 9rem; }

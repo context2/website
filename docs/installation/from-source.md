@@ -108,12 +108,11 @@ This builds the console, installs the core without extras into `.venv`, indexes 
 ## Everyday commands
 
 ```bash
-.venv/bin/cx versions engineering                      # list a space's versions
-.venv/bin/cx snapshot engineering --label before-v2    # keep a labelled version
-.venv/bin/cx rollback engineering --to v3              # serve an earlier version and pin the space
-.venv/bin/cx resume engineering                        # let syncs update it again
+.venv/bin/cx check                                     # validate the configuration
+.venv/bin/cx reindex                                   # sync every space once
+.venv/bin/cx link                                      # a single-use console sign-in link
 .venv/bin/cx --help                                    # every command
 make help                                              # every make target
 ```
 
-`cx eval` needs the `quality` extra and `cx conformance` needs the `conformance` extra. See [CLI](../reference/cli.md).
+`cx eval` needs the `quality` extra and `cx conformance` needs the `conformance` extra. A space's versions and rollback are on its Versions tab in the console. See [CLI](../reference/cli.md).

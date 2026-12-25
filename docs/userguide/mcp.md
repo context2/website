@@ -48,7 +48,6 @@ A request to `/mcp` without a valid bearer token gets HTTP `401` with a `WWW-Aut
 | `search_skills` | `query`, `top_k` | read |
 | `get_skill` | `name`, `version` | read |
 | `read_skill_file` | `name`, `path`, `version` | read |
-| `sync_skills` | `names` | read |
 | `recommend_skills` | `task`, `top_k` | read, Ultimate plan |
 | `discover` | `query`, `top_k` | read, intelligence |
 | `recommend` | `task`, `kind` (`agent`, `tool`, `space` or `source`) | read, intelligence |
