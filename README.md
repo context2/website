@@ -18,62 +18,17 @@ The site's pages are in this repository. The specification, changelog, plugin de
 `CONTEXTGW_DIR` is set (`CONTEXTGW_DIR=../contextgw npm start`). To serve on another port and to other devices on your
 network, pass the options through: `npm start -- --port 3001 --host 0.0.0.0`.
 
-## Requirements
-
-- Node.js 20 or newer
-- npm
-
-Search is built from the production output, so test it with `npm run build && npm run serve`.
-
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `npm run sync` | Copy `CXI.md` and `CHANGELOG.md` from the contextgw repository into the docs, and the console's plugin descriptions and the marketplace catalogue into `src/data` |
 | `npm start` | Sync, then start the development server |
 | `npm run build` | Sync, then build the static site into `build/` |
-| `npm run serve` | Serve the contents of `build/` |
-| `npm run clear` | Remove the Docusaurus caches |
+| `npm run serve` | Serve `build/`; search works only here |
 
-A broken link or broken Markdown link fails the build. A broken anchor only warns.
+Pages live in `docs/` and `src/pages/`; add every new docs page to `sidebars.js`. A broken link fails the build. The specification and releases pages are generated, so edit `CXI.md` or `CHANGELOG.md` in contextgw instead.
 
-## Layout
-
-| Path | Contents |
-|---|---|
-| `docs/` | Documentation pages |
-| `sidebars.js` | The sidebar; add every new page here |
-| `docusaurus.config.js` | Site settings, navbar and footer |
-| `src/pages/` | The company pages and the Marketplace |
-| `src/components/site/` | The company pages' layout, header, footer and shared pieces |
-| `src/data/plans.js` | The Cloud plans; keep it in step with `src/cp/catalog.py` in contextgw-cp |
-| `src/css/tokens.css` | Design tokens (colour, type, space, radius), shared with the documentation; dark is the default theme |
-| `src/components/site/Shot.js` | Console screenshots in the reader's theme; the pictures are in `static/img/shots/` and their sizes in `src/data/shots.json` |
-| `src/components/site/Streaks.js` | The diagonal light behind product pictures; it stays still for reduced motion |
-| `src/components/`, `src/plugins/` | Page components, and the plugins that build the Marketplace pages and the home page's topic list |
-| `src/data/` | The Marketplace catalog; `catalog.json` is written by `scripts/catalog.py`, `plugin-info.json` by sync |
-| `src/css/custom.css` | The documentation's styles |
-| `static/` | Files copied as they are: logos, icons, Open Graph images, console screenshots, `robots.txt` |
-| `scripts/brand-assets.mjs` | Regenerates the icons and Open Graph images (PNG and JPEG need macOS `sips`) |
-| `scripts/sync.mjs` | Generates the specification and releases pages |
-
-## Generated pages
-
-`docs/reference/specification.md`, `docs/releases.md` and `src/data/plugin-info.json` are generated and ignored by Git. Edit `CXI.md` or
-`CHANGELOG.md` at the repository root instead.
-
-## Console screenshots
-
-The pictures in `static/img/shots/` are the console's demo build (`VITE_DEMO=1`, customer persona, demo data only) at 1440
-pixels wide and twice the pixel density, in dark and light, cropped and saved as WebP. Retake them from a clean checkout of a
-release tag when the console changes, keep the names, and update the sizes in `src/data/shots.json`.
-
-## Writing pages
-
-- Pages are CommonMark with Docusaurus admonitions. Do not use JSX in `.md` files.
-- Give every page a `title` in its front matter.
-- Link between pages with relative `.md` paths.
-- Put placeholders such as `<name>` inside backticks, or they are read as HTML.
+Console screenshots in `static/img/shots/` come from the console's demo build (`VITE_DEMO=1`); retake them when the console changes and update `src/data/shots.json`.
 
 ## Deploy
 
