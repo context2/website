@@ -38,7 +38,7 @@ const ROWS = [
 ];
 
 const RUN = `docker run -d --name contextgw -p 8080:8080 \\
-  -e DB_DSN='postgresql://contextgw:***@db.example.com:5432/contextgw' \\
+  -e DSN='postgresql://contextgw:***@db.example.com:5432/contextgw' \\
   -v data:/data \\
   ghcr.io/context2/cxt2/gateway:latest`;
 

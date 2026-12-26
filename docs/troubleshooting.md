@@ -94,7 +94,7 @@ Settings changed in the console are saved in the data directory (spaces in `.con
 
 | Symptom | Cause and fix |
 |---|---|
-| Exits with `set DB_DSN: the store needs PostgreSQL with pgvector` | Set `DB_DSN` (or `storage.dsn`) |
+| Exits with `set DSN: the store needs PostgreSQL with pgvector` | Set `DSN` (or `storage.dsn`) |
 | Startup fails with `the database has no pgvector extension` | Run `CREATE EXTENSION vector` in the database as a user who may, or use PostgreSQL with pgvector |
 | Startup fails on the vector size | The `content` table holds vectors for another embedder. Start with the console enabled, which drops them and embeds every chunk again, or restore the earlier embedder |
 | Health shows `postgres` not `ok` | Check that the database is reachable from the gateway, and the DSN |
@@ -119,7 +119,7 @@ Settings changed in the console are saved in the data directory (spaces in `.con
 | `chat passthrough is not configured` (404) | Set `llm.upstream` |
 | Requests fail while limits are on and Valkey is unreachable | Restore Valkey, or unset `limits.rate_store` to count in process. The result cache treats an outage as a miss |
 | Health shows `events: connecting` | NATS is unreachable. Search keeps working and events resume when it returns |
-| `/cx/v1/health/ready` answers 503 | PostgreSQL is unreachable; the body says which. Check `DB_DSN` |
+| `/cx/v1/health/ready` answers 503 | PostgreSQL is unreachable; the body says which. Check `DSN` |
 | A document is found by keyword but never by meaning | Its vector is missing. Run `cx store check --repair` |
 
 ## Plans, skills and sign-in

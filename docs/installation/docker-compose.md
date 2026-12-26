@@ -20,10 +20,10 @@ From the repository root, with local databases:
 docker compose -f deploy/compose.yaml --profile local up --build -d --wait
 ```
 
-With your own databases, set `DB_DSN` and run without the profile:
+With your own databases, set `DSN` and run without the profile:
 
 ```bash
-export DB_DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw
+export DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw
 docker compose -f deploy/compose.yaml up --build -d --wait
 ```
 
@@ -62,7 +62,7 @@ Open the link it prints to sign in to the console once. For the admin API, `cx t
 - The named volume `data` is mounted at `/data`. It holds uploads, the audit log, console settings, the development keys, installed modules and model caches. No database lives there.
 - `values.yaml` and `examples/` are copied into the image. After you change them, run `up --build` again, or mount your own file over `/app/values.yaml`, or elsewhere with `GATEWAY_VALUES` set to it.
 - A folder source must exist inside the container. Copy it into the image or add a volume.
-- Compose passes `DB_DSN`, `OTLP_ENDPOINT` and `BLOB_URL`, `BLOB_ACCESS_KEY` and `BLOB_SECRET_KEY` (see [Data in a bucket](overview.md#data-in-a-bucket)) to the provider. `VALKEY_URL`, `NATS_URL` and `OPA_URL` default to the services inside the image.
+- Compose passes `DSN` and `OTLP_ENDPOINT` to the provider. `VALKEY_URL`, `NATS_URL` and `OPA_URL` default to the services inside the image.
 - Other environment variables, such as an LLM API key, are not passed through. Add them under `environment:` of the `provider` service.
 
 ## Traces

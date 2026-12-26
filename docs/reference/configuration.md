@@ -63,7 +63,7 @@ Anyone who can read the private key can mint any token. Keep it in a secret and 
 | `audit_retention_days` | `7` | Remove audit lines older than this many days. `0` keeps them. See [Retention](../administrator/storage.md#retention) |
 | `retention_interval_hours` | `24` | Hours between sweeps of old audit lines and memories past `memory_ttl_days`. Must be above `0` |
 
-`DB_DSN` takes precedence over `dsn`. Without a DSN, or without the pgvector extension in the database, the gateway exits at startup. See [Storage](../administrator/storage.md).
+`DSN` takes precedence over `dsn`. Without a DSN, or without the pgvector extension in the database, the gateway exits at startup. See [Storage](../administrator/storage.md).
 
 ## limits
 
@@ -349,7 +349,7 @@ access further inside its space.
 | `s3` | `bucket`, `access_key`, `secret_key` (required), `prefix`, `region` (`us-east-1`), `endpoint`, `session_token`, `prefixes`, `acl`, `extensions` |
 | `zendesk` | `base_url`, `email`, `token` (required), `segments`, `locale` |
 | `github-issues` | `repo` (required), `token`, `include` (`[issues, pulls]`), `days` (`365`), `comments` (`true`), `acl`, `api` |
-| `bookstack`, `outline`, `mediawiki`, `wikipedia`, `discourse`, `canvas`, `guru`, `linear`, `asana`, `clickup`, `freshdesk`, `testrail`, `youtrack`, `productboard`, `airtable`, `xenforo`, `zulip`, `discord`, `teams`, `outlook`, `gmail`, `email`, `zoom`, `fireflies`, `gong`, `hubspot`, `salesforce`, `bitbucket`, `braintrust`, `web`, `dropbox`, `box`, `egnyte`, `onedrive`, `google-storage`, `r2`, `oracle-storage` | Each with its own settings and `acl`: see [More connectors](../userguide/connectors.md#more-connectors) |
+| `bookstack`, `outline`, `mediawiki`, `wikipedia`, `discourse`, `canvas`, `guru`, `linear`, `asana`, `clickup`, `freshdesk`, `testrail`, `youtrack`, `productboard`, `airtable`, `xenforo`, `zulip`, `discord`, `teams`, `outlook`, `gmail`, `email`, `zoom`, `fireflies`, `gong`, `hubspot`, `salesforce`, `bitbucket`, `braintrust`, `web`, `dropbox`, `box`, `egnyte`, `onedrive`, `google-storage`, `oracle-storage` | Each with its own settings and `acl`: see [More connectors](../userguide/connectors.md#more-connectors) |
 
 `acl` has the form `{read: [grant, ...]}`. Without one, and without permissions from the source, documents are readable
 by everyone who may read the space. A space's `path` is the short form of a `files` connector.
@@ -457,4 +457,4 @@ spaces:
     path: knowledge/engineering
 ```
 
-Storage comes from `DB_DSN`; everything else takes its default.
+Storage comes from `DSN`; everything else takes its default.

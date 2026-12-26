@@ -21,7 +21,7 @@ On a hosted gateway, an organization may use only the connector types its plan l
 | `json` | Any JSON API, mapped with JSONPath |
 | `sharepoint` | Files in SharePoint or OneDrive, with their permissions |
 | `google-drive` | Files in Google Drive, with their permissions |
-| `s3` | Objects in S3, R2, MinIO or Cloud Storage |
+| `s3` | Objects in S3, MinIO or Cloud Storage |
 | `zendesk` | Help Center articles, with their user segments |
 | the connectors under [More connectors](#more-connectors) | Wikis, forums, tickets, chat, mail, meetings, CRMs and file storage |
 
@@ -191,7 +191,7 @@ connectors:
 
 Google Docs are exported as HTML, Sheets as CSV (the first sheet) and Slides as text. People become `user:<email>`, so user grants match only when your tokens identify users by email. Sharing with a domain or with anyone counts as everyone in the space only when the file is discoverable (it appears in search), unless `links: true`.
 
-## S3, R2, MinIO and Cloud Storage
+## S3, MinIO and Cloud Storage
 
 ```yaml
 connectors:
@@ -208,8 +208,8 @@ connectors:
 |---|---|
 | `bucket`, `access_key`, `secret_key` | required |
 | `prefix` | the whole bucket |
-| `region` | `us-east-1`. Use `auto` for R2 |
-| `endpoint` | Amazon S3. For other providers, for example `https://<account>.r2.cloudflarestorage.com`, `http://minio:9000` or `https://storage.googleapis.com` with an HMAC key |
+| `region` | `us-east-1`. Use `auto` for providers with no regions |
+| `endpoint` | Amazon S3. For other providers, for example `http://minio:9000` or `https://storage.googleapis.com` with an HMAC key |
 | `session_token` | none, for temporary credentials |
 | `prefixes` | `{}`. Key prefix to access list; the longest matching prefix wins |
 | `acl` | everyone in the space, for keys no prefix matches |
@@ -370,7 +370,6 @@ connectors:
 | `egnyte` | Files | `domain`, `token`, `path` (`/Shared`) |
 | `onedrive` | Files in one person's OneDrive or a drive, with their permissions | `user` or `drive`, and the SharePoint sign-in settings |
 | `google-storage` | Objects in a Cloud Storage bucket, with an HMAC key | `bucket`, `access_key`, `secret_key`, `prefix` |
-| `r2` | Objects in a Cloudflare R2 bucket | `account_id`, `bucket`, `access_key`, `secret_key`, `prefix` |
 | `oracle-storage` | Objects in an Oracle Cloud Storage bucket | `namespace`, `region`, `bucket`, `access_key`, `secret_key`, `prefix` |
 
 ServiceNow has no connector of its own. Point a `json` connector at its Table API.

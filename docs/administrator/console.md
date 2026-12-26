@@ -128,7 +128,7 @@ A role sees only the pages it may use (see [what each role sees](#what-each-role
 
 ## Dependencies
 
-The gateway tracks each service it relies on: PostgreSQL with pgvector always, and Valkey, NATS, the blob bucket, the language model and docling-serve when they are configured. Every 15 seconds the gateway times one light check of each (a `SELECT 1`, a `PING`, a small `GET`, never a write) with a 5-second limit, all at once so one slow service never holds the rest. A service is **slow** when the median of its last three checks is over its usual limit, and **down** when the last check failed. `GET /cx/v1/admin/console/dependencies` returns the same, with the last 40 checks of each. Targets are shown as host and port only, never credentials.
+The gateway tracks each service it relies on: PostgreSQL with pgvector always, and Valkey, NATS, the language model and docling-serve when they are configured. Every 15 seconds the gateway times one light check of each (a `SELECT 1`, a `PING`, a small `GET`, never a write) with a 5-second limit, all at once so one slow service never holds the rest. A service is **slow** when the median of its last three checks is over its usual limit, and **down** when the last check failed. `GET /cx/v1/admin/console/dependencies` returns the same, with the last 40 checks of each. Targets are shown as host and port only, never credentials.
 
 ## Spaces and documents
 

@@ -40,7 +40,7 @@ Context Gateway is a Python application. It needs PostgreSQL with pgvector, exte
 
 ```bash
 docker run -d --name contextgw -p 8080:8080 \
-  -e DB_DSN='postgresql://contextgw:***@pg.example.com:5432/contextgw?sslmode=require' \
+  -e DSN='postgresql://contextgw:***@pg.example.com:5432/contextgw?sslmode=require' \
   -v contextgw-data:/data \
   ghcr.io/context2/cxt2/gateway:latest
 ```
@@ -58,7 +58,6 @@ Optional variables:
 
 | Variable | Meaning |
 |---|---|
-| `BLOB_URL`, `BLOB_ACCESS_KEY`, `BLOB_SECRET_KEY` | Keep `/data` in an S3-compatible bucket instead of a volume. See [Data in a bucket](#data-in-a-bucket) |
 | `OTLP_ENDPOINT` | Forward traces through the bundled OpenTelemetry Collector. See [Observability](../administrator/observability.md) |
 
 Liveness is `/cx/v1/health/live`; readiness is `/cx/v1/health/ready`, which answers 503 while PostgreSQL is unreachable.
@@ -69,7 +68,7 @@ The image's `values.yaml` sets only the sample spaces. To use your own, mount it
 
 ```bash
 docker run -d --name contextgw -p 8080:8080 \
-  -e DB_DSN=... \
+  -e DSN=... \
   -v "$PWD/values.yaml:/app/values.yaml:ro" \
   ghcr.io/context2/cxt2/gateway:latest
 ```
@@ -78,31 +77,6 @@ Or mount it elsewhere and set `GATEWAY_VALUES`: `-v "$PWD/values.yaml:/config/va
 
 - Relative paths resolve beside the file. If nothing exists there, the same path under `/app` is used, so you do not need to make them absolute.
 - Keys you leave out take their [defaults](../reference/configuration.md). `VALKEY_URL`, `NATS_URL`, `OPA_URL` and `OTLP_ENDPOINT` still apply unless the file sets those keys.
-
-## Data in a bucket
-
-With `BLOB_URL` set, the image keeps its data in an S3-compatible bucket: Amazon S3, Cloudflare R2, MinIO or Google
-Cloud Storage. No volume is needed.
-
-| Variable | Meaning |
-|---|---|
-| `BLOB_URL` | `https://<endpoint>/<bucket>`, for example `https://<account-id>.r2.cloudflarestorage.com/contextgw-data` or `https://s3.ap-southeast-1.amazonaws.com/contextgw-data` |
-| `BLOB_ACCESS_KEY`, `BLOB_SECRET_KEY` | A key with read and write access to that bucket only |
-| `BLOB_REGION` | The signing region. Default: taken from an Amazon S3 URL, else `auto` |
-
-In the bucket:
-
-```text
-contextgw/
-  data/      uploads, the audit log, console settings and signing keys
-  modules/   modules installed from the console
-```
-
-At start, the container copies `contextgw/` into `/data`, then copies each change back within five seconds and once
-more when it stops. Model caches stay local and download again on a new container. Keep the bucket private: it
-holds your documents and the keys that sign tokens.
-
-Run one replica per bucket. Replicas sharing a bucket overwrite each other's files, such as the audit log.
 
 ## Ports
 
@@ -116,6 +90,6 @@ Run one replica per bucket. Replicas sharing a bucket overwrite each other's fil
 - Provide PostgreSQL with pgvector. See [Storage](../administrator/storage.md).
 - Review guardrails and limits. See [Guardrails](../administrator/guardrails.md) and [Limits](../administrator/limits.md).
 - Serve it over HTTPS, behind a proxy or ingress that terminates TLS, and set `identity.resource` to the public `https` address.
-- Plan for data at rest. The gateway does not encrypt what it stores: PostgreSQL holds documents, chunks and vectors, and `/data` (or the bucket) holds uploads, the audit log, console settings and the signing keys. Whether that is encrypted depends on the disks, the database service and the bucket you provide, so turn encryption on there if you need it.
+- Plan for data at rest. The gateway does not encrypt what it stores: PostgreSQL holds documents, chunks and vectors, and `/data` holds uploads, the audit log, console settings and the signing keys. Whether that is encrypted depends on the disks, and the database service you provide, so turn encryption on there if you need it.
 
 Context Gateway is before 1.0, so APIs and configuration may change.

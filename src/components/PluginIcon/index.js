@@ -6,7 +6,7 @@ import {
   PiLink, PiMagnifyingGlass, PiProhibit, PiRobot, PiRows, PiShieldCheck, PiSortAscending, PiUploadSimple, PiUserCircle, PiWarning,
 } from 'react-icons/pi';
 import {
-  SiAirtable, SiAsana, SiBitbucket, SiBookstack, SiBox, SiBraintrust, SiCanvas, SiClickup, SiCloudflare, SiConfluence, SiDiscord,
+  SiAirtable, SiAsana, SiBitbucket, SiBookstack, SiBox, SiBraintrust, SiCanvas, SiClickup, SiConfluence, SiDiscord,
   SiDiscourse, SiDropbox, SiEgnyte, SiGithub, SiGitlab, SiGmail, SiGooglecloud, SiGoogledrive, SiHubspot, SiJira,
   SiLinear, SiModelcontextprotocol, SiNatsdotio, SiNotion, SiOpentelemetry, SiOutline, SiPostgresql, SiTestrail,
   SiWikipedia, SiZendesk, SiZoom, SiZulip,
@@ -24,7 +24,7 @@ const BRANDS = {
   bitbucket: [SiBitbucket, '#0052cc'], dropbox: [SiDropbox, '#0061ff'], box: [SiBox, '#0061d5'], gmail: [SiGmail, '#ea4335'],
   discord: [SiDiscord, '#5865f2'], zoom: [SiZoom, '#0b5cff'], airtable: [SiAirtable, '#18bfff'], discourse: [SiDiscourse],
   outline: [SiOutline], bookstack: [SiBookstack, '#0288d1'], wikipedia: [SiWikipedia], canvas: [SiCanvas, '#e72429'],
-  zulip: [SiZulip, '#52c2af'], r2: [SiCloudflare, '#f38020'], 'google-storage': [SiGooglecloud, '#4285f4'],
+  zulip: [SiZulip, '#52c2af'], 'google-storage': [SiGooglecloud, '#4285f4'],
   egnyte: [SiEgnyte, '#00968f'], testrail: [SiTestrail, '#65c179'], braintrust: [SiBraintrust], salesforce: [FaSalesforce, '#00a1e0'],
   teams: [BsMicrosoftTeams, '#6264a7'], onedrive: [TbBrandOnedrive, '#0078d4'], sharepoint: [FaMicrosoft, '#0078d4'],
   outlook: [FaMicrosoft, '#0078d4'],

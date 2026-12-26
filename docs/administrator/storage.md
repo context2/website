@@ -12,14 +12,14 @@ The store is PostgreSQL with the pgvector extension. It is external and required
 
 The database needs the pgvector extension. Neon, Supabase, Amazon RDS and Aurora, Google Cloud SQL, Azure Database for PostgreSQL and the `pgvector/pgvector` image all have it. The gateway runs `CREATE EXTENSION vector` on first start when the role may; otherwise run it once yourself as a user who may. The PostgreSQL driver (`psycopg`) is part of the base install, and the gateway needs no client package for pgvector.
 
-The gateway does not encrypt the data it stores. Documents, chunks and vectors are in PostgreSQL, and uploads, the audit log, console settings and signing keys are in the data directory or its bucket. Encryption at rest is therefore whatever your database service, disks and bucket provide: turn it on there if you need it.
+The gateway does not encrypt the data it stores. Documents, chunks and vectors are in PostgreSQL, and uploads, the audit log, console settings and signing keys are in the data directory. Encryption at rest is therefore whatever your database service and disks provide: turn it on there if you need it.
 
 ## Configure
 
 Set the connection in the environment:
 
 ```bash
-DB_DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw
+DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw
 ```
 
 The `storage` keys in `values.yaml` are optional:
@@ -29,10 +29,10 @@ storage:
   audit: .contextgw/audit.jsonl
 ```
 
-`DB_DSN` takes precedence over `values.yaml`. If it is missing, the gateway exits at startup:
+`DSN` takes precedence over `values.yaml`. If it is missing, the gateway exits at startup:
 
 ```text
-set DB_DSN: the store needs PostgreSQL with pgvector
+set DSN: the store needs PostgreSQL with pgvector
 ```
 
 Without pgvector in the database, startup stops with a message that says how to install it. The Qdrant settings `storage.qdrant_url`, `qdrant_api_key` and `qdrant_collection` are gone, and a `values.yaml` that still sets them stops startup. The `QDRANT_*` environment variables are ignored.
@@ -53,7 +53,7 @@ The gateway creates its tables. The role needs permission to create them.
 
 Table and column names are upper case, for example `CONTENT.DOCUMENT_ID`, so quote them in SQL: `SELECT "DOCUMENT_ID" FROM "CONTENT"`. Without PostgreSQL (the in-process store) the intelligence data lives in files beside the audit log.
 
-The names are short and common, so keep the gateway in a schema of its own when the database is shared: add `?options=-csearch_path%3Dcontextgw` to `DB_DSN` after creating the schema. If the database already has a table with one of these names that is not the gateway's, startup stops with an error instead of using it. Tables made by earlier versions as `cx_*`, `contextgw_*` or in lower case (up to 0.9.3) are renamed on the first start, with their rows, columns and indexes. Stop the old replicas before starting the new version, since an old replica looks for the old names.
+The names are short and common, so keep the gateway in a schema of its own when the database is shared: add `?options=-csearch_path%3Dcontextgw` to `DSN` after creating the schema. If the database already has a table with one of these names that is not the gateway's, startup stops with an error instead of using it. Tables made by earlier versions as `cx_*`, `contextgw_*` or in lower case (up to 0.9.3) are renamed on the first start, with their rows, columns and indexes. Stop the old replicas before starting the new version, since an old replica looks for the old names.
 
 ## How vectors are stored
 
@@ -85,7 +85,7 @@ Paths under `.contextgw/` in `values.yaml` resolve against `DATA_DIR`, by defaul
 | `python/` | Modules installed from the console (in the image) |
 | `cache/huggingface`, `cache/tiktoken` | Model caches (in the image) |
 
-The data directory holds files only, so a blob storage CSI volume (Azure Blob, S3 Mountpoint, GCS FUSE) works on Kubernetes. Back it up. Pushed documents and memories exist only in PostgreSQL, so back itose up too.
+Back up the data directory. Pushed documents and memories exist only in PostgreSQL, so back itose up too.
 
 ## Retention
 

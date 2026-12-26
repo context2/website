@@ -23,20 +23,9 @@ These take precedence over the `storage` keys in `values.yaml`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DB_DSN` | none, required | PostgreSQL connection string, for example `postgresql://contextgw:***@pg.example.com:5432/contextgw` |
+| `DSN` | none, required | PostgreSQL connection string, for example `postgresql://contextgw:***@pg.example.com:5432/contextgw` |
 
-## Data in a bucket
-
-Read by the image's entrypoint. See [Data in a bucket](../installation/overview.md#data-in-a-bucket).
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `BLOB_URL` | none | `https://<endpoint>/<bucket>` of an S3-compatible bucket that keeps `/data` under `contextgw/` |
-| `BLOB_ACCESS_KEY` | none | Access key for the bucket |
-| `BLOB_SECRET_KEY` | none | Secret key for the bucket |
-| `BLOB_REGION` | from an Amazon S3 URL, else `auto` | Signing region |
-
-Without `DB_DSN`, the gateway exits at startup with `set DB_DSN: the store needs PostgreSQL with pgvector`, or names the one that is missing.
+Without `DSN`, the gateway exits at startup with `set DSN: the store needs PostgreSQL with pgvector`, or names the one that is missing.
 
 ## Outbound calls
 
@@ -116,7 +105,7 @@ The third AI gateway stack under `deploy/gateways/` takes its own variables, lis
 | Variable | Enables |
 |---|---|
 | `CX_TEST_STORE` | `memory` runs the tests on an in-process store even when PostgreSQL is up |
-| `DB_DSN` | PostgreSQL for the tests (default `postgresql://contextgw:contextgw@localhost:5432/contextgw`) |
+| `DSN` | PostgreSQL for the tests (default `postgresql://contextgw:contextgw@localhost:5432/contextgw`) |
 | `NATS_URL` | NATS round trip and audit stream |
 | `VALKEY_URL` | Rate limits and request counts shared across replicas |
 | `TRAIN_TEST` | `1` runs a real fine-tune, which downloads a model |

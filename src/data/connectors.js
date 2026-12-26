@@ -36,7 +36,7 @@ export default [
   },
   {
     name: 'S3 and compatible storage', icon: 's3', permissions: 'Access set per prefix',
-    reads: 'Objects in Amazon S3, Cloudflare R2, MinIO or Google Cloud Storage.',
+    reads: 'Objects in Amazon S3, MinIO or Google Cloud Storage.',
     yaml: `connectors:
   - type: s3
     bucket: acme-knowledge

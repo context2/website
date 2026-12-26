@@ -14,15 +14,15 @@ All resources are in namespace `contextgw`, with a network policy that denies al
 
 | Needs | How |
 |---|---|
-| PostgreSQL | `DB_DSN` in the `contextgw` Secret |
+| PostgreSQL | `DSN` in the `contextgw` Secret |
 | Files | ReadWriteMany PVC `data` on `/data`: uploads, the audit log, console settings, installed modules, model caches |
 
-The Secret reaches the container through `envFrom`. `/data` holds no database, so a blob storage CSI volume (Azure Blob, S3 Mountpoint, GCS FUSE) works. Set the PVC's `storageClassName` to it. The root filesystem is read-only and the container runs as non-root; the gateway writes only to `/data` and `/tmp`.
+The Secret reaches the container through `envFrom`. The root filesystem is read-only and the container runs as non-root; the gateway writes only to `/data` and `/tmp`.
 
 ## Requirements
 
 - `kubectl`
-- A cluster with a ReadWriteMany StorageClass, such as a blob storage CSI class
+- A cluster with a ReadWriteMany StorageClass, for the `data` volume
 - PostgreSQL with pgvector reachable from the cluster
 - Outbound HTTPS from the pod, to download the ONNX models from Hugging Face on first start
 
@@ -34,7 +34,7 @@ Edit the Secret in `deploy/k8s/provider.yaml`, or create it yourself and delete 
 
 ```bash
 kubectl -n contextgw create secret generic contextgw \
-  --from-literal=DB_DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw \
+  --from-literal=DSN=postgresql://contextgw:***@pg.example.com:5432/contextgw \
  
 ```
 

@@ -113,7 +113,7 @@ A runner with only the `self-hosted` label could be given the containerd deploy 
 
 ### Database
 
-PostgreSQL with the pgvector extension, reachable from the VM, with a user and database for the gateway. The gateway needs `CREATE EXTENSION vector` to have been allowed. Its address goes in the `DB_DSN` secret.
+PostgreSQL with the pgvector extension, reachable from the VM, with a user and database for the gateway. The gateway needs `CREATE EXTENSION vector` to have been allowed. Its address goes in the `DSN` secret.
 
 ### Repository settings
 
@@ -144,9 +144,8 @@ Actions, `deploy-kubernetes`, then Run workflow with **Use workflow from** set t
 
 | Repository secret | Value |
 |---|---|
-| `DB_DSN` | PostgreSQL connection string, for a database with the pgvector extension. Required |
+| `DSN` | PostgreSQL connection string, for a database with the pgvector extension. Required |
 | `IDP_CLIENT_ID`, `IDP_CLIENT_SECRET` | Your identity provider's client, if `values.yaml` uses `env:IDP_CLIENT_ID` |
-| `BLOB_URL`, `BLOB_ACCESS_KEY`, `BLOB_SECRET_KEY` | A bucket for `/data`, optional |
 | `GHCR_TOKEN` | A token that can read the package, if the image is private. Optional |
 | `GOOGLE_CHAT_WEBHOOK` | Receives OpenObserve's sign-in when it is made, optional |
 
@@ -178,7 +177,7 @@ Make the secrets, then apply the overlay you want:
 ```bash
 kubectl create namespace contextgw
 kubectl -n contextgw create secret generic contextgw \
-  --from-literal=DB_DSN='postgresql://contextgw:***@postgres:5432/contextgw' \
+  --from-literal=DSN='postgresql://contextgw:***@postgres:5432/contextgw' \
   --from-literal=IDP_CLIENT_ID='...' --from-literal=IDP_CLIENT_SECRET='...'
 deploy/kubernetes/create-secrets.sh          # OpenObserve's sign-in, printed once; skip without OpenObserve
 kubectl apply -k deploy/kubernetes-observability     # or deploy/kubernetes, without OpenObserve

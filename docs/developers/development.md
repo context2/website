@@ -76,7 +76,7 @@ checkout, `src/__init__.py` finds `modules/` beside it, and editable installs go
 
 ## Tests and checks
 
-Without PostgreSQL with pgvector the tests run on an in-process store (`CX_TEST_STORE=memory` forces it); `make test-local` starts the real services. With them, the tests default to `DB_DSN=postgresql://contextgw:contextgw@localhost:5432/contextgw` and
+Without PostgreSQL with pgvector the tests run on an in-process store (`CX_TEST_STORE=memory` forces it); `make test-local` starts the real services. With them, the tests default to `DSN=postgresql://contextgw:contextgw@localhost:5432/contextgw` and
 and each test uses its own throwaway schema. `make test-local` runs it, or start it yourself:
 
 ```bash
@@ -146,7 +146,7 @@ cd console && pnpm install && pnpm dev   # live reload on :3000, proxies /cx to 
 ## Benchmark a store
 
 ```bash
-.venv/bin/python scripts/bench.py --chunks 100000 --dsn "$DB_DSN"       # PostgreSQL
+.venv/bin/python scripts/bench.py --chunks 100000 --dsn "$DSN"       # PostgreSQL
 ```
 
 ## Publish marketplace modules
