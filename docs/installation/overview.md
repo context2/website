@@ -41,9 +41,7 @@ Context Gateway is a Python application. It needs PostgreSQL with pgvector, exte
 ```bash
 docker run -d --name contextgw -p 8080:8080 \
   -e DB_DSN='postgresql://contextgw:***@pg.example.com:5432/contextgw?sslmode=require' \
-  -e BLOB_URL=https://<account-id>.r2.cloudflarestorage.com/<bucket> \
-  -e BLOB_ACCESS_KEY=*** \
-  -e BLOB_SECRET_KEY=*** \
+  -v contextgw-data:/data \
   ghcr.io/context2/cxt2/gateway:latest
 ```
 
