@@ -147,6 +147,18 @@ curl -s https://contextgw.example.com/cx/v1/admin/console/skills \
        "skill_md": "---\nname: expense-report\ndescription: Fill in an expense report. Use when asked to file expenses.\n---\n\nAsk for the receipt first."}'
 ```
 
+## Keep a local skills folder in sync
+
+When an assistant is asked to list skills, it may answer with the skills on the computer instead of the ones the gateway serves. The `list_skills` tool says it returns the organization's skills, and the gateway's greeting names them, but a local folder removes the doubt: it holds the same skills the key may load.
+
+```bash
+export CONTEXTGW_URL=https://contextgw.example.com/mcp
+export CONTEXTGW_TOKEN=cxt_...
+cx skills sync --folder ~/.claude/skills --watch
+```
+
+The command downloads every skill the key may load, writes only the files that are new or changed, and with `--watch` stays connected and checks every 30 seconds (`--every`). A skill that is edited is rewritten, and a skill that is deleted, or that the key may no longer read, is removed from the folder. Only files the command wrote are removed, so skills of your own in the same folder are left alone. Run it once without `--watch` to sync and exit.
+
 ## Settings
 
 ```yaml
