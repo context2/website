@@ -182,7 +182,7 @@ export default function Home() {
               <div key={t} className="cx-reveal" style={{ '--i': i }}><dt>{t}</dt><dd>{d}</dd></div>
             ))}
           </dl>
-          <p className={styles.note}><Skills size={16} /> Skills are on the Standard and Ultimate plans. <Link to="/products#skills">How the registry works</Link></p>
+          <p className={styles.note}><Skills size={16} /> Skills are on every plan. <Link to="/products#skills">How the registry works</Link></p>
         </div>
       </Section>
 

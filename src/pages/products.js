@@ -27,7 +27,7 @@ const ROWS = [
   ['How people sign in', 'A CXT2 account', 'Your OpenID Connect provider'],
   ['Organizations', 'Up to 3 per account, each with its own plan', 'As many as you configure'],
   ['Sources', 'File uploads on every plan; every connector on Ultimate', 'Every connector'],
-  ['Skills registry', 'On Standard and Ultimate, within the plan', 'Included, with no plan limits'],
+  ['Skills registry', 'On every plan, within its limits', 'Included, with no plan limits'],
   ['Playground insights', 'On every plan', 'Included'],
   ['Guardrails', 'Request limits and a content chain per organization; secret masking always on', 'One gateway-wide chain you configure'],
   ['Plugins, models and runtime', 'Chosen and run by us', 'Installed and configured by you'],

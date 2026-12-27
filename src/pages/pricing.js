@@ -5,7 +5,7 @@ import { BoxLink, Button, Check, Head, PageHero, Section } from '@site/src/compo
 import Faq from '@site/src/components/site/Faq';
 import { CONSOLE, CONTROL } from '@site/src/components/site/links';
 import { softwareLd } from '@site/src/components/site/structured';
-import { limitNames, limitOrder, plans, skillFeatures } from '@site/src/data/plans';
+import { limitNames, limitOrder, plans } from '@site/src/data/plans';
 import styles from './pricing.module.css';
 import inner from './inner.module.css';
 
@@ -26,7 +26,9 @@ function included(p) {
     'Playground with insights',
     p.features.skills ? `Skills registry, ${n(l.skills)} skills and ${bytes(l.skill_bytes)}` : null,
     'Groups, guardrails, memory and audit log',
-    ...(p.features.intelligence ? [`Intelligence, ${n(l.intelligence_calls_per_day)} calls a day`, 'Skill security review and suggestions'] : []),
+    'Skill suggestions, health check and description helper',
+    ...(p.features.intelligence ? [`Intelligence, ${n(l.intelligence_calls_per_day)} calls a day`] : []),
+    ...(p.id === 'pro' ? ['Skill security review'] : []),
   ].filter(Boolean);
 }
 
@@ -35,13 +37,13 @@ const FAQ = [
   ['How do I start?', <>Sign up in the <a href={CONSOLE}>console</a> and create your first organization. It starts on Basic, which costs $0, so you can add documents, invite people and connect an agent before you choose a paid plan.</>],
   ['Is the price per account or per organization?', <>Per organization. Your account can hold up to three organizations, and each one has its own plan. You choose and change each one's plan in your account at <a href={CONTROL}>control.cxt2.xyz</a>.</>],
   ['Who pays, and what about invited members?', <>Only the account owner manages billing and pays, for each organization separately. People you invite join as members, developers or admins and never pay. They see the organization's plan and usage read-only. See <Link to="/docs/cloud/organizations-and-plans">Organizations and plans</Link>.</>],
-  ['Which plans have the skills registry?', <>Standard and Ultimate. Standard holds up to {n(plans[1].limits.skills)} skills and {bytes(plans[1].limits.skill_bytes)}; Ultimate up to {n(plans[2].limits.skills)} skills and {bytes(plans[2].limits.skill_bytes)}. Both scan every skill version the same way. Ultimate adds {skillFeatures.map((f) => f.toLowerCase()).join(', ')}.</>],
+  ['Which plans have the skills registry?', <>All of them. Basic holds up to {n(plans[0].limits.skills)} skills and {bytes(plans[0].limits.skill_bytes)}, Standard up to {n(plans[1].limits.skills)} skills and {bytes(plans[1].limits.skill_bytes)}, and Ultimate up to {n(plans[2].limits.skills)} skills and {bytes(plans[2].limits.skill_bytes)}. Every plan scans each skill version the same way and has skill suggestions, the health check and the description helper. The security review is on Ultimate.</>],
   ['Are Playground insights extra?', <>No. Insights under the Playground results are on every plan, with no daily cap.</>],
   ['Where do I see what an organization has used?', <>Request limits in the console shows what is used today against every limit, as plain figures, with a Near limit or Limit reached badge beside the label. See <Link to="/docs/cloud/plan-and-usage">Plan and usage</Link>.</>],
   ['How does Ultimate charge for searches?', <>Ultimate is $399 a month, plus {cents(plans[2].per1k)} for every 1,000 searches made in that month, added to the month's invoice. Basic and Standard have no usage charges.</>],
   ['What happens when I reach a limit?', <>The request is refused with a message that says which limit was reached and when to try again. Nothing is added to your bill. Daily limits are counted per organization and day, and your admins can set lower limits of their own.</>],
   ['What is a space, and what are context tokens?', <>A space is a collection of documents with its own readers and writers. Context tokens measure the text the gateway returns, so the daily allowance caps how much text answers and agents receive. See <Link to="/docs/core-concepts/concepts">Concepts</Link>.</>],
-  ['What are the intelligence features?', <>On Ultimate, the gateway can route a question to the right space, classify documents as they arrive, score how relevant each passage is, rewrite queries and curate memories. They only add evidence; who may read what is still decided by your permissions.</>],
+  ['What are the intelligence features?', <>On Standard and Ultimate, the gateway can route a question to the right space, classify documents as they arrive, score how relevant each passage is, rewrite queries and curate memories. They only add evidence; who may read what is still decided by your permissions.</>],
   ['How am I billed?', <>Paid plans are billed monthly in US dollars, through a secure checkout. Invoices are in your account at <a href={CONTROL}>control.cxt2.xyz</a>. Moving an organization back to Basic ends its paid plan.</>],
   ['Can I run Context Gateway myself instead?', <>Yes. The self-hosted gateway runs on your own infrastructure with your own PostgreSQL, and has no plans or plan limits. <Link to="/contact">Contact us</Link> about licensing, and read the <Link to="/docs/installation/overview">install guide</Link>.</>],
 ];
@@ -98,7 +100,8 @@ export default function Pricing() {
               ))}
               <tr><th scope="row">Sources</th>{plans.map((p) => <td key={p.id}>{connectors(p)}</td>)}</tr>
               <tr><th scope="row">Skills registry</th>{plans.map((p) => <td key={p.id}>{p.features.skills ? 'Included' : <span className={styles.off}>Not included</span>}</td>)}</tr>
-              <tr><th scope="row">Skill security review, suggestions, health check</th>{plans.map((p) => <td key={p.id}>{p.features.intelligence ? 'Included' : <span className={styles.off}>Not included</span>}</td>)}</tr>
+              <tr><th scope="row">Skill suggestions, health check and description helper</th>{plans.map((p) => <td key={p.id}>Included</td>)}</tr>
+              <tr><th scope="row">Skill security review</th>{plans.map((p) => <td key={p.id}>{p.id === 'pro' ? 'Included' : <span className={styles.off}>Not included</span>}</td>)}</tr>
               <tr><th scope="row">Playground insights</th>{plans.map((p) => <td key={p.id}>Included</td>)}</tr>
               <tr><th scope="row">Intelligence</th>{plans.map((p) => <td key={p.id}>{p.features.intelligence ? 'Included' : <span className={styles.off}>Not included</span>}</td>)}</tr>
               <tr><th scope="row">Memory</th>{plans.map((p) => <td key={p.id}>{p.features.memory ? 'Included' : <span className={styles.off}>Not included</span>}</td>)}</tr>

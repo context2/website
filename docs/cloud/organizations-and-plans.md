@@ -27,13 +27,13 @@ Every organization has its own plan: Basic, Standard or Ultimate. The limits app
 | Tokens a day | 50,000 | 500,000 | 20,000,000 |
 | Requests a minute | 30 | 60 | 600 |
 | Access tokens | 3 | 10 | 200 |
-| Skills held | None | 50 | 500 |
-| Skill storage | None | 200 MB | 2 GB |
+| Skills held | 10 | 50 | 500 |
+| Skill storage | 50 MB | 200 MB | 2 GB |
 | Connectors | File uploads | File uploads | Every connector |
 | Playground insights | Yes | Yes | Yes |
-| Intelligence | No | No | Yes, 5,000 calls a day |
+| Intelligence | No | Yes, 500 calls a day | Yes, 5,000 calls a day |
 
-Tokens a day counts the text returned to agents and the Playground. On Ultimate, intelligence includes the skill security review, skill suggestions, the skill health check and the description helper.
+Tokens a day counts the text returned to agents and the Playground. Skill suggestions, the skill health check and the description helper are on every plan. The skill security review is on Ultimate.
 
 A request over a limit is refused with `quota_exceeded` (HTTP 429, with `Retry-After`), and a feature the plan does not include with `plan_required` (HTTP 402). Both name the limit or feature and the plan, for example "Your plan allows up to 3 spaces." or "Skills are on the Standard plan and above.". See [Plan and usage](plan-and-usage.md) for what each organization has used.
 

@@ -69,7 +69,7 @@ A plan is data the control plane pushes: `{id, name, limits, features, models}`.
 |---|---|
 | `intelligence`, `memory` | `false` refuses those operations with `plan_required` |
 | `connectors` | a list of connector types, or `*` |
-| `skills` | `false` refuses the skills registry with `Skills are on the Standard plan and above.` A plan made before skills existed has them on for `basic` and `pro` |
+| `skills` | `false` refuses the skills registry with `Skills are on the Standard plan and above.` The default plans all have it on |
 | `intelligence_features` | Single intelligence features switched on or off for the plan's organizations. `playground_insights` stays on whatever `intelligence` says |
 
 The number of organizations a person may create is not a plan limit: it is the tenant's setting `identity.sso.tenants.max_orgs` (3 by default), and the fourth is refused with `429 quota_exceeded`, "You can create up to 3 organizations.".

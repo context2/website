@@ -5,7 +5,7 @@ description: Publish a skill once for your organization, choose who may use it, 
 
 A **skill** is a set of instructions, with any files they need, that an agent loads to do a task the way your company does it. For example: how to fill in an expense form, or how to write a release note. You publish it once in the console, and every agent you connect can load it over the connection it already uses.
 
-Skills are on the Standard and Ultimate plans of Context Gateway Cloud. On the Basic plan, the Skills page says **Skills are on the Standard plan and above.** Publishing needs the Developer or Admin role.
+Skills are on every plan of Context Gateway Cloud. Basic holds 10 skills, Standard 50 and Ultimate 500. Publishing needs the Developer or Admin role.
 
 ## What a skill looks like
 

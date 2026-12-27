@@ -16,19 +16,19 @@ On Context Gateway Cloud, every organization has its own plan: **Basic**, **Stan
 | Tokens a day (text returned to agents) | 50,000 | 500,000 | 20,000,000 |
 | Requests a minute | 30 | 60 | 600 |
 | Access tokens (keys) | 3 | 10 | 200 |
-| Skills | No | 50 skills, 200 MB | 500 skills, 2 GB |
+| Skills | 10 skills, 50 MB | 50 skills, 200 MB | 500 skills, 2 GB |
 | Sources | File uploads | File uploads | Every connector |
 | Playground insights | Yes | Yes | Yes |
-| Intelligence | No | No | Yes, 5,000 calls a day |
+| Intelligence | No | Yes, 500 calls a day | Yes, 5,000 calls a day |
 
-Intelligence covers features that make extra decisions, such as the skill suggestions and the skill health check on the Ultimate plan.
+Intelligence covers features that make extra decisions, such as routing a question to the right space. The skill suggestions, the skill health check and the description helper are on every plan. The skill security review is on Ultimate.
 
 ## See what you have used
 
 Open **Request limits** in the sidebar (under Configure).
 
-- The **Limits** tab shows each limit in force. A limit is marked **Custom** when your organization set it lower than the plan.
-- The **Usage** tab shows today's use against each limit, as figures: the amount used, of the limit.
+- The **Limits** tab shows each limit in force. A limit is marked **Custom** when your organization set it lower than the plan. It also shows today's use against each limit, as figures: the amount used, of the limit.
+- The **Usage** tab has an **Activity** section. Switch it between 24 hours, 7 days and 30 days to see requests, searches, tokens and, on Standard and Ultimate, intelligence calls, with a chart of requests.
 - When a figure gets close, a **Near limit** badge appears beside it. At the limit, the badge reads **Limit reached**.
 - The owner sees an **Upgrade plan** link. Everyone else is told whom to ask.
 
@@ -52,11 +52,11 @@ Change a value on the **Limits** tab. It saves by itself. A value above the plan
 - **A daily limit**, such as searches a day: requests of that kind are refused until the next day, or until the plan changes.
 - **Requests a minute**: requests are refused for a short time. Agents are told how many seconds to wait.
 - **Something you hold**, such as spaces, documents, keys or skill storage: adding one more is refused with a message such as "Your plan allows up to 3 spaces.". What you already have keeps working.
-- **A feature not on your plan**: the console says which plan has it, such as "Skills are on the Standard plan and above."
+- **A feature not on your plan**: the console says which plan has it, such as "Intelligence is on the Standard plan and above."
 
 ## Change the plan
 
-Only the organization's owner changes its plan:
+Only the organization's owner changes its plan. When the plan changes, the organization's limits move to the new plan's values, and any lower limits your admins set are cleared:
 
 1. Select **Upgrade plan** on the **Request limits** page or on the organization's page. Or open the account menu and select **Billing**.
 2. The account pages at [control.cxt2.xyz](https://control.cxt2.xyz) open. Pick the organization and the plan, and pay by card.
