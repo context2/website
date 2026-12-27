@@ -110,7 +110,7 @@ Every load (`get_skill`, `read_skill_file`, the `use_skill` prompt and `skill://
 
 | Plan | Skills | Skill storage |
 |---|---|---|
-| Basic | Not included: `Skills are on the Standard plan and above.` | |
+| Basic | 10 | 50 MB |
 | Standard | 50 | 200 MB |
 | Ultimate | 500 | 2 GB |
 

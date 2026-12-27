@@ -127,7 +127,7 @@ Settings changed in the console are saved in the data directory (spaces in `.con
 | Symptom | Cause and fix |
 |---|---|
 | `quota_exceeded` (429), "Your plan allows up to N ..." | A hosted organization reached a plan limit. `Retry-After` says when a daily or per-minute limit frees up. Held amounts (spaces, documents, tokens, skills) free up only when something is removed or the plan changes |
-| `plan_required` (402), such as "Skills are on the Standard plan and above." | The organization's plan does not include the feature |
+| `plan_required` (402), such as "Skills are not on this plan." | The organization's plan does not include the feature |
 | "You can create up to 3 organizations." | The account's organization cap, `identity.sso.tenants.max_orgs` |
 | `get_skill` refuses a version: "This version is blocked by a security check." | The version is quarantined. See its findings in the console, fix them and publish again, or accept a finding with a reason. See [Skill security](administrator/skill-security.md) |
 | An agent lists no skills | `skills.enabled` is off, the token lacks `cx:search` or `cx:read`, or no skill's `read` list matches the caller |
