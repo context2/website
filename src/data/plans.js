@@ -1,4 +1,4 @@
-// The Cloud plans, as the control plane's catalog (contextgw-cp, src/cp/catalog.py) defines them by default. Keep the two in step.
+// The Cloud plans, as the control plane's catalog (contextgw-control, src/cp/catalog.py) defines them by default. Keep the two in step.
 const plans = [
   {
     id: 'free', name: 'Basic', price: 0, per1k: 0, description: 'Try it on your own.',
